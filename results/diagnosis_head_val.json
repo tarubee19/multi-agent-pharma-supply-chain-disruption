@@ -1,0 +1,11 @@
+{
+ "n_val": 1313,
+ "duration_MAE_learned": 74.71266759676625,
+ "duration_MAE_prior": 102.17669459253618,
+ "duration_medAE_learned": 46.32722037006141,
+ "duration_medAE_prior": 56.0,
+ "duration_50pct_interval_coverage": 0.43183549124143183,
+ "severity_MAE_learned": 0.1880289898816267,
+ "severity_MAE_prior": 0.22446647648824888,
+ "severity_corr_learned": 0.5195603738323257
+}

@@ -1,0 +1,353 @@
+{
+ "calibration_from_val": {
+  "piml_ts": 31.192764282226562,
+  "thr_ts": -34.0,
+  "piml_te": 13.181472778320312,
+  "thr_te": -36.0
+ },
+ "test": {
+  "n_episodes": 779,
+  "piml": {
+   "detected": 1.0,
+   "onset_MAE": 36.68824584921762,
+   "onset_medAE": 13.4234619140625,
+   "onset_within_21d": 0.6469833119383825,
+   "duration_medAE": 22.914743423461914,
+   "duration_MAE": 40.91179832088509,
+   "end_MAE": 61.49872484813167,
+   "severity_MAE": 0.18648398692829685,
+   "PCR": 0.8280273855370133,
+   "end_interval_coverage(+-14d)": 0.5668896321070234
+  },
+  "thr": {
+   "detected": 0.9961489088575096,
+   "onset_MAE": 64.23969072164948,
+   "onset_medAE": 61.0,
+   "onset_within_21d": 0.14690721649484537,
+   "duration_medAE": 32.0,
+   "duration_MAE": 51.99159663865546,
+   "end_MAE": 86.53949579831932,
+   "severity_MAE": 0.17930244602249654,
+   "PCR": 0.4485042984401136
+  },
+  "raw_ratio": {
+   "PCR": 0.4932664254872214
+  },
+  "by_type": {
+   "quality_failure": {
+    "piml": {
+     "detected": 1.0,
+     "onset_MAE": 35.513554033890266,
+     "onset_medAE": 12.724197387695312,
+     "onset_within_21d": 0.6683006535947712,
+     "duration_medAE": 22.666467666625977,
+     "duration_MAE": 40.46150652827049,
+     "end_MAE": 60.74982251926344,
+     "severity_MAE": 0.18154838349248498,
+     "PCR": 0.8320905129728658,
+     "end_interval_coverage(+-14d)": 0.5693877551020409
+    },
+    "thr": {
+     "detected": 0.9950980392156863,
+     "onset_MAE": 63.8111658456486,
+     "onset_medAE": 61.0,
+     "onset_within_21d": 0.14285714285714285,
+     "duration_medAE": 32.0,
+     "duration_MAE": 52.51334702258727,
+     "end_MAE": 85.6694045174538,
+     "severity_MAE": 0.1842537771841155,
+     "PCR": 0.4572984749455338
+    },
+    "raw_ratio": {
+     "PCR": 0.4984452366805307
+    }
+   },
+   "regulatory_action": {
+    "piml": {
+     "detected": 1.0,
+     "onset_MAE": 46.21542716026306,
+     "onset_medAE": 21.735252380371094,
+     "onset_within_21d": 0.4875,
+     "duration_medAE": 46.03738594055176,
+     "duration_MAE": 69.1739912033081,
+     "end_MAE": 92.4431880604137,
+     "severity_MAE": 0.19141868871169657,
+     "PCR": 0.765719696969697,
+     "end_interval_coverage(+-14d)": 0.3409090909090909
+    },
+    "thr": {
+     "detected": 1.0,
+     "onset_MAE": 60.9375,
+     "onset_medAE": 62.5,
+     "onset_within_21d": 0.2125,
+     "duration_medAE": 57.5,
+     "duration_MAE": 70.88636363636364,
+     "end_MAE": 104.5909090909091,
+     "severity_MAE": 0.15172630510182122,
+     "PCR": 0.3616287878787879
+    },
+    "raw_ratio": {
+     "PCR": 0.48700757575757586
+    }
+   },
+   "natural_disaster": {
+    "piml": {
+     "detected": 1.0,
+     "onset_MAE": 36.19096867791538,
+     "onset_medAE": 13.029525756835938,
+     "onset_within_21d": 0.6436781609195402,
+     "duration_medAE": 19.834495544433594,
+     "duration_MAE": 24.92908725142479,
+     "end_MAE": 45.958189845085144,
+     "severity_MAE": 0.2166657473885832,
+     "PCR": 0.8567398119122258,
+     "end_interval_coverage(+-14d)": 0.703125
+    },
+    "thr": {
+     "detected": 1.0,
+     "onset_MAE": 70.27586206896552,
+     "onset_medAE": 66.0,
+     "onset_within_21d": 0.11494252873563218,
+     "duration_medAE": 24.0,
+     "duration_MAE": 35.03125,
+     "end_MAE": 80.75,
+     "severity_MAE": 0.16982976329540703,
+     "PCR": 0.46652734238941124
+    },
+    "raw_ratio": {
+     "PCR": 0.46259143155694876
+    }
+   }
+  }
+ },
+ "test_ood_severe": {
+  "n_episodes": 418,
+  "piml": {
+   "detected": 1.0,
+   "onset_MAE": 41.18341701452812,
+   "onset_medAE": 15.343433380126953,
+   "onset_within_21d": 0.5789473684210527,
+   "duration_medAE": 28.539207458496094,
+   "duration_MAE": 46.29973071794418,
+   "end_MAE": 65.85834994270104,
+   "severity_MAE": 0.2332313370022104,
+   "PCR": 0.7463534870233434,
+   "end_interval_coverage(+-14d)": 0.5305466237942122
+  },
+  "thr": {
+   "detected": 1.0,
+   "onset_MAE": 57.90909090909091,
+   "onset_medAE": 54.0,
+   "onset_within_21d": 0.21052631578947367,
+   "duration_medAE": 40.0,
+   "duration_MAE": 61.543408360128616,
+   "end_MAE": 88.48553054662379,
+   "severity_MAE": 0.17689938644242076,
+   "PCR": 0.37308974916630416
+  },
+  "raw_ratio": {
+   "PCR": 0.48122372045817025
+  },
+  "by_type": {
+   "quality_failure": {
+    "piml": {
+     "detected": 1.0,
+     "onset_MAE": 40.09771080364935,
+     "onset_medAE": 14.424659729003906,
+     "onset_within_21d": 0.5987841945288754,
+     "duration_medAE": 28.9447021484375,
+     "duration_MAE": 47.891299607688815,
+     "end_MAE": 66.42811169605774,
+     "severity_MAE": 0.2222470443960728,
+     "PCR": 0.7511927788523532,
+     "end_interval_coverage(+-14d)": 0.5330739299610895
+    },
+    "thr": {
+     "detected": 1.0,
+     "onset_MAE": 52.58966565349544,
+     "onset_medAE": 50.0,
+     "onset_within_21d": 0.23404255319148937,
+     "duration_medAE": 39.0,
+     "duration_MAE": 61.6147859922179,
+     "end_MAE": 87.6964980544747,
+     "severity_MAE": 0.17696527917597726,
+     "PCR": 0.3726443768996961
+    },
+    "raw_ratio": {
+     "PCR": 0.4768536428110896
+    }
+   },
+   "regulatory_action": {
+    "piml": {
+     "detected": 1.0,
+     "onset_MAE": 34.881176613472604,
+     "onset_medAE": 11.608596801757812,
+     "onset_within_21d": 0.6216216216216216,
+     "duration_medAE": 54.709678649902344,
+     "duration_MAE": 57.043895933363174,
+     "end_MAE": 71.35330563121371,
+     "severity_MAE": 0.14141480153699243,
+     "PCR": 0.836036036036036,
+     "end_interval_coverage(+-14d)": 0.4444444444444444
+    },
+    "thr": {
+     "detected": 1.0,
+     "onset_MAE": 76.83783783783784,
+     "onset_medAE": 66.0,
+     "onset_within_21d": 0.05405405405405406,
+     "duration_medAE": 104.0,
+     "duration_MAE": 90.5,
+     "end_MAE": 121.77777777777777,
+     "severity_MAE": 0.17904185758295105,
+     "PCR": 0.4055692055692056
+    },
+    "raw_ratio": {
+     "PCR": 0.6546273546273547
+    }
+   },
+   "natural_disaster": {
+    "piml": {
+     "detected": 1.0,
+     "onset_MAE": 52.53688313410832,
+     "onset_medAE": 24.054229736328125,
+     "onset_within_21d": 0.4230769230769231,
+     "duration_medAE": 18.991829872131348,
+     "duration_MAE": 29.565614647335476,
+     "end_MAE": 59.04340624809265,
+     "severity_MAE": 0.36805910776437073,
+     "PCR": 0.6519230769230769,
+     "end_interval_coverage(+-14d)": 0.5555555555555556
+    },
+    "thr": {
+     "detected": 1.0,
+     "onset_MAE": 78.09615384615384,
+     "onset_medAE": 72.5,
+     "onset_within_21d": 0.17307692307692307,
+     "duration_medAE": 29.0,
+     "duration_MAE": 46.55555555555556,
+     "end_MAE": 77.47222222222223,
+     "severity_MAE": 0.1749580375666571,
+     "PCR": 0.3527972027972028
+    },
+    "raw_ratio": {
+     "PCR": 0.3854895104895105
+    }
+   }
+  }
+ },
+ "test_ood_noise": {
+  "n_episodes": 458,
+  "piml": {
+   "detected": 1.0,
+   "onset_MAE": 46.25233671863006,
+   "onset_medAE": 16.13555908203125,
+   "onset_within_21d": 0.5807860262008734,
+   "duration_medAE": 24.07129669189453,
+   "duration_MAE": 45.037425109808396,
+   "end_MAE": 69.37802165532284,
+   "severity_MAE": 0.17398425635240294,
+   "PCR": 0.7976908826253803,
+   "end_interval_coverage(+-14d)": 0.6151079136690647
+  },
+  "thr": {
+   "detected": 1.0,
+   "onset_MAE": 62.07423580786026,
+   "onset_medAE": 56.5,
+   "onset_within_21d": 0.19213973799126638,
+   "duration_medAE": 31.5,
+   "duration_MAE": 55.26258992805755,
+   "end_MAE": 83.16187050359713,
+   "severity_MAE": 0.22127452783994017,
+   "PCR": 0.4063384941114199
+  },
+  "raw_ratio": {
+   "PCR": 0.4127894667195977
+  },
+  "by_type": {
+   "quality_failure": {
+    "piml": {
+     "detected": 1.0,
+     "onset_MAE": 46.42093516161098,
+     "onset_medAE": 16.47045135498047,
+     "onset_within_21d": 0.5802139037433155,
+     "duration_medAE": 23.664005279541016,
+     "duration_MAE": 44.604312319909376,
+     "end_MAE": 70.40672114203053,
+     "severity_MAE": 0.17283886754662564,
+     "PCR": 0.791646410630368,
+     "end_interval_coverage(+-14d)": 0.6129032258064516
+    },
+    "thr": {
+     "detected": 1.0,
+     "onset_MAE": 60.155080213903744,
+     "onset_medAE": 53.5,
+     "onset_within_21d": 0.21122994652406418,
+     "duration_medAE": 34.0,
+     "duration_MAE": 55.66129032258065,
+     "end_MAE": 83.55645161290323,
+     "severity_MAE": 0.22953137040602192,
+     "PCR": 0.4122346459244855
+    },
+    "raw_ratio": {
+     "PCR": 0.414195430238211
+    }
+   },
+   "regulatory_action": {
+    "piml": {
+     "detected": 1.0,
+     "onset_MAE": 39.93023055347044,
+     "onset_medAE": 12.624191284179688,
+     "onset_within_21d": 0.6119402985074627,
+     "duration_medAE": 24.020065307617188,
+     "duration_MAE": 41.53900623321533,
+     "end_MAE": 38.12213325500488,
+     "severity_MAE": 0.1779551674904131,
+     "PCR": 0.8325644504748982,
+     "end_interval_coverage(+-14d)": 0.75
+    },
+    "thr": {
+     "detected": 1.0,
+     "onset_MAE": 74.95522388059702,
+     "onset_medAE": 72.0,
+     "onset_within_21d": 0.1044776119402985,
+     "duration_medAE": 37.0,
+     "duration_MAE": 43.5625,
+     "end_MAE": 77.9375,
+     "severity_MAE": 0.18389508874716023,
+     "PCR": 0.3847580280416101
+    },
+    "raw_ratio": {
+     "PCR": 0.4156942559927634
+    }
+   },
+   "natural_disaster": {
+    "piml": {
+     "detected": 1.0,
+     "onset_MAE": 67.45970703573788,
+     "onset_medAE": 40.175811767578125,
+     "onset_within_21d": 0.47058823529411764,
+     "duration_medAE": 36.587703704833984,
+     "duration_MAE": 56.70790181841169,
+     "end_MAE": 86.87636034829276,
+     "severity_MAE": 0.18353274853558132,
+     "PCR": 0.7932263814616757,
+     "end_interval_coverage(+-14d)": 0.5
+    },
+    "thr": {
+     "detected": 1.0,
+     "onset_MAE": 53.529411764705884,
+     "onset_medAE": 60.0,
+     "onset_within_21d": 0.11764705882352941,
+     "duration_medAE": 14.0,
+     "duration_MAE": 61.57142857142857,
+     "end_MAE": 82.14285714285714,
+     "severity_MAE": 0.18694295722239168,
+     "PCR": 0.36167557932263816
+    },
+    "raw_ratio": {
+     "PCR": 0.37040998217468807
+    }
+   }
+  }
+ }
+}

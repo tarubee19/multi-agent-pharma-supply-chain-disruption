@@ -1,0 +1,79 @@
+{
+ "diag:prior": {
+  "n": 1315,
+  "cost_vs_no_action": 0.7501330383915596,
+  "cost_reduction_vs_paper": 0.0,
+  "ci95_cost_change_vs_paper": [
+   0.0,
+   0.0
+  ],
+  "median_rel_cost": 0.8800840593309933,
+  "service_level": 0.40787093737353564,
+  "critical_unmet_vs_no_action": 0.713224924738985,
+  "infeasible_share": 0.02501864580278079,
+  "mean_solve_s": 0.047530798479087456
+ },
+ "diag:piml": {
+  "n": 1315,
+  "cost_vs_no_action": 0.8706649280884114,
+  "cost_reduction_vs_paper": -0.160680683996131,
+  "ci95_cost_change_vs_paper": [
+   0.10309622573933098,
+   0.24870430374809918
+  ],
+  "median_rel_cost": 0.9695845401941372,
+  "service_level": 0.2667232356280945,
+  "critical_unmet_vs_no_action": 0.8869721932492904,
+  "infeasible_share": 0.014166982391359256,
+  "mean_solve_s": 0.019852471482889735
+ },
+ "diag:learned": {
+  "n": 1315,
+  "cost_vs_no_action": 0.7613452075881026,
+  "cost_reduction_vs_paper": -0.014946907578666568,
+  "ci95_cost_change_vs_paper": [
+   0.0020103787890583128,
+   0.02945195662878468
+  ],
+  "median_rel_cost": 0.879886780968614,
+  "service_level": 0.3806215516983513,
+  "critical_unmet_vs_no_action": 0.7507284203136784,
+  "infeasible_share": 0.023575453518766606,
+  "mean_solve_s": 0.038339163498098856
+ },
+ "diag:oracle": {
+  "n": 1315,
+  "cost_vs_no_action": 0.7680706966450642,
+  "cost_reduction_vs_paper": -0.02391263593984161,
+  "ci95_cost_change_vs_paper": [
+   0.002704725622892502,
+   0.04827609938506723
+  ],
+  "median_rel_cost": 0.9245224508890901,
+  "service_level": 0.36097958843436684,
+  "critical_unmet_vs_no_action": 0.7652863919451371,
+  "infeasible_share": 0.021791355019838483,
+  "mean_solve_s": 0.030066920152091257
+ },
+ "Oracle (perfect information)": {
+  "n": 1315,
+  "cost_vs_no_action": 0.5597749792174339,
+  "cost_reduction_vs_paper": 0.253765731452507,
+  "ci95_cost_change_vs_paper": [
+   -0.32825086668857467,
+   -0.19417146811751354
+  ],
+  "median_rel_cost": 0.4534560013443595,
+  "service_level": 0.5833626567506727,
+  "critical_unmet_vs_no_action": 0.4752290652644552,
+  "infeasible_share": 0.0,
+  "mean_solve_s": 0.0
+ },
+ "_decision_days": {
+  "n_disruptions": 1315,
+  "detected_piml": 0.8699619771863117,
+  "detected_agent1": 0.9391634980988594,
+  "median_td_minus_start_piml": 11.5,
+  "median_td_minus_start_agent1": 6.0
+ }
+}

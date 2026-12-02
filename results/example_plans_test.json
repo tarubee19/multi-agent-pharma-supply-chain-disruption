@@ -1,0 +1,2002 @@
+[
+ {
+  "scenario": "test-00000",
+  "event": 0,
+  "explanation": "Day 251: disruption at MFR-US-00 (likely regulatory_action, severity ~85%, duration 114-407 days). Order 132,927 units of product 4 from MFR-EU-01 (first arrival week 11). Order 57,461 units of product 0 from MFR-EU-01 (first arrival week 18). Order 34,913 units of product 8 from MFR-EU-01 (first arrival week 9).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 251,
+     "links": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "regulatory_action",
+     "severity": 0.85,
+     "duration_q": [
+      114,
+      218,
+      407
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "0@MFR-EU-01",
+      "1@MFR-EU-01",
+      "2@MFR-EU-01",
+      "3@MFR-EU-01",
+      "4@MFR-EU-01",
+      "5@MFR-EU-01",
+      "6@MFR-EU-01",
+      "7@MFR-EU-01",
+      "8@MFR-EU-01"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": [
+      "0@MFR-US-00: recent supply alerts about this site",
+      "1@MFR-US-00: shares the implicated API supplier; recent supply alerts about this site",
+      "1@MFR-EU-01: shares the implicated API supplier",
+      "2@MFR-US-00: shares the implicated API supplier; recent supply alerts about this site",
+      "2@MFR-EU-01: shares the implicated API supplier",
+      "3@MFR-US-00: shares the implicated API supplier; recent supply alerts about this site",
+      "3@MFR-EU-01: shares the implicated API supplier",
+      "4@MFR-US-00: recent supply alerts about this site",
+      "5@MFR-US-00: recent supply alerts about this site",
+      "5@MFR-EU-01: shares the implicated API supplier",
+      "6@MFR-US-00: recent supply alerts about this site",
+      "6@MFR-EU-01: shares the implicated API supplier",
+      "7@MFR-US-00: recent supply alerts about this site",
+      "7@MFR-EU-01: shares the implicated API supplier",
+      "8@MFR-US-00: shares the implicated API supplier; recent supply alerts about this site"
+     ]
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 3,
+     "seconds": 0.079
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": [
+      "(2, 'MFR-EU-01'): critical medicine concentrated on a high-risk alternative"
+     ]
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 1,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00001",
+  "event": 0,
+  "explanation": "Day 211: disruption at MFR-US-00 (likely unknown, severity ~73%, duration 34-188 days). Order 5,846 units of product 4 from MFR-IN-04 (first arrival week 20). Order 3,892 units of product 5 from MFR-IN-04 (first arrival week 21).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 211,
+     "links": [
+      6,
+      7
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "4@MFR-US-01",
+      "4@MFR-CN-03",
+      "4@MFR-IN-04",
+      "5@MFR-US-01",
+      "5@MFR-CN-03",
+      "5@MFR-IN-04"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": [
+      "4@MFR-US-00: regional event in US",
+      "4@MFR-US-01: regional event in US",
+      "5@MFR-US-00: regional event in US",
+      "5@MFR-US-01: regional event in US"
+     ]
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 2,
+     "seconds": 0.064
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00001",
+  "event": 1,
+  "explanation": "Day 279: disruption at MFR-US-00 (likely unknown, severity ~73%, duration 34-188 days). Order 8,036 units of product 4 from MFR-IN-04 (first arrival week 14). Order 4,931 units of product 5 from MFR-IN-04 (first arrival week 15). Order 276 units of product 5 from MFR-US-01 (first arrival week 12).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 279,
+     "links": [
+      6,
+      7
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "4@MFR-US-01",
+      "4@MFR-CN-03",
+      "4@MFR-IN-04",
+      "5@MFR-US-01",
+      "5@MFR-CN-03",
+      "5@MFR-IN-04"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 3,
+     "seconds": 0.079
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00001",
+  "event": 2,
+  "explanation": "Day 499: disruption at MFR-US-00 (likely unknown, severity ~73%, duration 34-188 days). Order 8,088 units of product 4 from MFR-IN-04 (first arrival week 14). Order 5,030 units of product 5 from MFR-IN-04 (first arrival week 15). Order 276 units of product 5 from MFR-US-01 (first arrival week 12).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 499,
+     "links": [
+      6,
+      7
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "4@MFR-US-01",
+      "4@MFR-CN-03",
+      "4@MFR-IN-04",
+      "5@MFR-US-01",
+      "5@MFR-CN-03",
+      "5@MFR-IN-04"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 3,
+     "seconds": 0.076
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00001",
+  "event": 3,
+  "explanation": "Day 579: disruption at MFR-US-01 (likely unknown, severity ~73%, duration 34-188 days). Order 10,158 units of product 1 from MFR-IN-04 (first arrival week 14). Order 585 units of product 1 from MFR-US-00 (first arrival week 12).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 579,
+     "links": [
+      1
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "1@MFR-US-00",
+      "1@MFR-CN-03",
+      "1@MFR-IN-04"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 2,
+     "seconds": 0.018
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00001",
+  "event": 4,
+  "explanation": "Day 230: disruption at MFR-US-01 (likely unknown, severity ~73%, duration 34-188 days). Order 3,854 units of product 1 from MFR-CN-03 (first arrival week 20). Order 585 units of product 1 from MFR-US-00 (first arrival week 18).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 230,
+     "links": [
+      1
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "1@MFR-US-00",
+      "1@MFR-CN-03",
+      "1@MFR-IN-04"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": [
+      "1@MFR-US-00: regional event in US",
+      "1@MFR-US-01: regional event in US"
+     ]
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 2,
+     "seconds": 0.021
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00001",
+  "event": 5,
+  "explanation": "Day 329: disruption at MFR-US-01 (likely unknown, severity ~73%, duration 34-188 days). Order 5,693 units of product 1 from MFR-IN-04 (first arrival week 14). Order 585 units of product 1 from MFR-US-00 (first arrival week 12).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 329,
+     "links": [
+      1
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "1@MFR-US-00",
+      "1@MFR-CN-03",
+      "1@MFR-IN-04"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 2,
+     "seconds": 0.029
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00001",
+  "event": 7,
+  "explanation": "Day 346: disruption at MFR-CN-03 (likely unknown, severity ~73%, duration 34-188 days). Order 28,542 units of product 3 from MFR-IN-04 (first arrival week 16).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 346,
+     "links": [
+      2,
+      4
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "2@MFR-US-00",
+      "2@MFR-US-01",
+      "2@MFR-IN-04",
+      "3@MFR-US-00",
+      "3@MFR-US-01",
+      "3@MFR-IN-04"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": [
+      "2@MFR-US-00: recent supply alerts about this site",
+      "3@MFR-US-00: recent supply alerts about this site"
+     ]
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 1,
+     "seconds": 0.008
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00001",
+  "event": 11,
+  "explanation": "Day 65: disruption at MFR-IN-04 (likely discontinuation, severity ~100%, duration 175-551 days). Order 21,737 units of product 3 from MFR-CN-03 (first arrival week 9). Order 4,202 units of product 2 from MFR-US-00 (first arrival week 19). Order 1,746 units of product 0 from MFR-US-01 (first arrival week 15). Order 1,060 units of product 0 from MFR-US-00 (first arrival week 16). Order 31 units of product 2 from MFR-CN-03 (first arrival week 31).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 65,
+     "links": [
+      0,
+      3,
+      5
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "discontinuation",
+     "severity": 1.0,
+     "duration_q": [
+      175,
+      361,
+      551
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "0@MFR-US-00",
+      "0@MFR-US-01",
+      "0@MFR-CN-03",
+      "2@MFR-US-00",
+      "2@MFR-US-01",
+      "2@MFR-CN-03",
+      "3@MFR-US-00",
+      "3@MFR-US-01",
+      "3@MFR-CN-03"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 5,
+     "seconds": 0.032
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00001",
+  "event": 12,
+  "explanation": "Day 321: disruption at MFR-CN-03, MFR-IN-04, MFR-US-00, MFR-US-01 (likely unknown, severity ~73%, duration 34-188 days). No replacement orders: stock on hand is expected to cover the gap, or no qualified alternative exists.",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 321,
+     "links": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": []
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": [
+      "1@MFR-US-00: shares the implicated API supplier",
+      "1@MFR-US-01: shares the implicated API supplier",
+      "1@MFR-IN-02: shares the implicated API supplier",
+      "1@MFR-CN-03: shares the implicated API supplier",
+      "1@MFR-IN-04: shares the implicated API supplier",
+      "2@MFR-US-00: shares the implicated API supplier",
+      "2@MFR-US-01: shares the implicated API supplier",
+      "2@MFR-IN-02: shares the implicated API supplier",
+      "2@MFR-CN-03: shares the implicated API supplier",
+      "2@MFR-IN-04: shares the implicated API supplier",
+      "3@MFR-US-00: shares the implicated API supplier",
+      "3@MFR-US-01: shares the implicated API supplier",
+      "3@MFR-IN-02: shares the implicated API supplier",
+      "3@MFR-CN-03: shares the implicated API supplier",
+      "3@MFR-IN-04: shares the implicated API supplier",
+      "4@MFR-US-00: shares the implicated API supplier",
+      "4@MFR-US-01: shares the implicated API supplier",
+      "4@MFR-IN-02: shares the implicated API supplier",
+      "4@MFR-CN-03: shares the implicated API supplier",
+      "4@MFR-IN-04: shares the implicated API supplier",
+      "5@MFR-US-00: shares the implicated API supplier",
+      "5@MFR-US-01: shares the implicated API supplier",
+      "5@MFR-IN-02: shares the implicated API supplier",
+      "5@MFR-CN-03: shares the implicated API supplier",
+      "5@MFR-IN-04: shares the implicated API supplier"
+     ]
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 0,
+     "seconds": 0.0
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00001",
+  "event": 13,
+  "explanation": "Day 379: disruption at MFR-CN-03, MFR-IN-04, MFR-US-00, MFR-US-01 (likely quality_failure, severity ~70%, duration 43-179 days). No replacement orders: stock on hand is expected to cover the gap, or no qualified alternative exists.",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 379,
+     "links": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "quality_failure",
+     "severity": 0.7,
+     "duration_q": [
+      43,
+      90,
+      179
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": []
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": [
+      "1@MFR-US-00: shares the implicated API supplier; recent supply alerts about this site",
+      "1@MFR-US-01: shares the implicated API supplier; recent supply alerts about this site",
+      "1@MFR-IN-02: shares the implicated API supplier",
+      "1@MFR-CN-03: shares the implicated API supplier",
+      "1@MFR-IN-04: shares the implicated API supplier",
+      "2@MFR-US-00: shares the implicated API supplier; recent supply alerts about this site",
+      "2@MFR-US-01: shares the implicated API supplier; recent supply alerts about this site",
+      "2@MFR-IN-02: shares the implicated API supplier",
+      "2@MFR-CN-03: shares the implicated API supplier",
+      "2@MFR-IN-04: shares the implicated API supplier",
+      "3@MFR-US-00: shares the implicated API supplier; recent supply alerts about this site",
+      "3@MFR-US-01: shares the implicated API supplier; recent supply alerts about this site",
+      "3@MFR-IN-02: shares the implicated API supplier",
+      "3@MFR-CN-03: shares the implicated API supplier",
+      "3@MFR-IN-04: shares the implicated API supplier",
+      "4@MFR-US-00: shares the implicated API supplier; recent supply alerts about this site",
+      "4@MFR-US-01: shares the implicated API supplier; recent supply alerts about this site",
+      "4@MFR-IN-02: shares the implicated API supplier",
+      "4@MFR-CN-03: shares the implicated API supplier",
+      "4@MFR-IN-04: shares the implicated API supplier",
+      "5@MFR-US-00: shares the implicated API supplier; recent supply alerts about this site",
+      "5@MFR-US-01: shares the implicated API supplier; recent supply alerts about this site",
+      "5@MFR-IN-02: shares the implicated API supplier",
+      "5@MFR-CN-03: shares the implicated API supplier",
+      "5@MFR-IN-04: shares the implicated API supplier"
+     ]
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 0,
+     "seconds": 0.0
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00001",
+  "event": 15,
+  "explanation": "Day 137: disruption at MFR-IN-04 (likely unknown, severity ~73%, duration 34-188 days). Order 17,414 units of product 0 from MFR-CN-03 (first arrival week 14). Order 3,915 units of product 0 from MFR-US-00 (first arrival week 12).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 137,
+     "links": [
+      0
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "0@MFR-US-00",
+      "0@MFR-US-01",
+      "0@MFR-CN-03"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 2,
+     "seconds": 0.008
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00002",
+  "event": 0,
+  "explanation": "Day 98: disruption at MFR-US-00 (likely unknown, severity ~73%, duration 34-188 days). Order 30,129 units of product 2 from MFR-US-02 (first arrival week 20). Order 437 units of product 3 from MFR-US-02 (first arrival week 19).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 98,
+     "links": [
+      4,
+      5
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "2@MFR-EU-01",
+      "2@MFR-US-02",
+      "3@MFR-EU-01",
+      "3@MFR-US-02"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 2,
+     "seconds": 0.008
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00003",
+  "event": 0,
+  "explanation": "Day 557: disruption at MFR-IN-00 (likely unknown, severity ~73%, duration 34-188 days). Order 5,344 units of product 1 from MFR-IN-01 (first arrival week 8). Order 3,461 units of product 2 from MFR-IN-01 (first arrival week 6). Order 1,725 units of product 0 from MFR-IN-01 (first arrival week 7). Order 499 units of product 3 from MFR-IN-01 (first arrival week 10).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 557,
+     "links": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "0@MFR-IN-01",
+      "1@MFR-IN-01",
+      "2@MFR-IN-01",
+      "3@MFR-IN-01"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 4,
+     "seconds": 0.009
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00003",
+  "event": 1,
+  "explanation": "Day 420: disruption at MFR-IN-00 (likely unknown, severity ~73%, duration 34-188 days). Order 7,321 units of product 2 from MFR-IN-01 (first arrival week 21). Order 7,176 units of product 1 from MFR-IN-01 (first arrival week 28). Order 2,416 units of product 0 from MFR-IN-01 (first arrival week 27). Order 980 units of product 3 from MFR-IN-01 (first arrival week 27).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 420,
+     "links": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "0@MFR-IN-01",
+      "1@MFR-IN-01",
+      "2@MFR-IN-01",
+      "3@MFR-IN-01"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 4,
+     "seconds": 0.008
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00003",
+  "event": 5,
+  "explanation": "Day 95: disruption at MFR-IN-01 (likely quality_failure, severity ~70%, duration 43-179 days). Order 12,635 units of product 1 from MFR-IN-00 (first arrival week 15). Order 665 units of product 0 from MFR-IN-00 (first arrival week 14).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 95,
+     "links": [
+      1,
+      3,
+      5,
+      7
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "quality_failure",
+     "severity": 0.7,
+     "duration_q": [
+      43,
+      90,
+      179
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "0@MFR-IN-00",
+      "1@MFR-IN-00",
+      "2@MFR-IN-00",
+      "3@MFR-IN-00"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": [
+      "0@MFR-IN-00: recent supply alerts about this site",
+      "0@MFR-IN-01: recent supply alerts about this site",
+      "1@MFR-IN-00: recent supply alerts about this site",
+      "1@MFR-IN-01: recent supply alerts about this site",
+      "2@MFR-IN-00: recent supply alerts about this site",
+      "2@MFR-IN-01: recent supply alerts about this site",
+      "3@MFR-IN-00: recent supply alerts about this site",
+      "3@MFR-IN-01: recent supply alerts about this site"
+     ]
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 2,
+     "seconds": 0.008
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00004",
+  "event": 0,
+  "explanation": "Day 589: disruption at MFR-US-00 (likely unknown, severity ~73%, duration 34-188 days). Order 15,120 units of product 2 from MFR-US-01 (first arrival week 9). Order 605 units of product 1 from MFR-US-01 (first arrival week 8).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 589,
+     "links": [
+      1,
+      3,
+      5
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "1@MFR-US-01",
+      "2@MFR-US-01",
+      "3@MFR-US-01"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 2,
+     "seconds": 0.011
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00004",
+  "event": 4,
+  "explanation": "Day 583: disruption at MFR-US-01 (likely unknown, severity ~73%, duration 34-188 days). No replacement orders: stock on hand is expected to cover the gap, or no qualified alternative exists.",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 583,
+     "links": [
+      0,
+      2,
+      4
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "1@MFR-US-00",
+      "2@MFR-US-00"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 0,
+     "seconds": 0.006
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00005",
+  "event": 0,
+  "explanation": "Day 347: disruption at MFR-US-00 (likely unknown, severity ~73%, duration 34-188 days). Order 53,325 units of product 7 from MFR-EU-01 (first arrival week 10). Order 2,777 units of product 5 from MFR-EU-01 (first arrival week 11). Order 2,404 units of product 2 from MFR-EU-01 (first arrival week 9). Order 1,601 units of product 3 from MFR-EU-01 (first arrival week 14).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 347,
+     "links": [
+      0,
+      3,
+      5,
+      7,
+      9,
+      11,
+      12
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "0@MFR-EU-01",
+      "2@MFR-EU-01",
+      "3@MFR-EU-01",
+      "4@MFR-EU-01",
+      "5@MFR-EU-01",
+      "6@MFR-EU-01",
+      "7@MFR-EU-01"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 4,
+     "seconds": 0.025
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00005",
+  "event": 1,
+  "explanation": "Day 347: disruption at MFR-US-00 (likely unknown, severity ~73%, duration 34-188 days). Order 57,864 units of product 7 from MFR-EU-01 (first arrival week 9). Order 3,045 units of product 5 from MFR-EU-01 (first arrival week 8). Order 1,601 units of product 3 from MFR-EU-01 (first arrival week 12).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 347,
+     "links": [
+      0,
+      3,
+      5,
+      7,
+      9,
+      11,
+      12
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "0@MFR-EU-01",
+      "2@MFR-EU-01",
+      "3@MFR-EU-01",
+      "4@MFR-EU-01",
+      "5@MFR-EU-01",
+      "6@MFR-EU-01",
+      "7@MFR-EU-01"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 3,
+     "seconds": 0.039
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00005",
+  "event": 2,
+  "explanation": "Day 215: disruption at MFR-EU-01 (likely unknown, severity ~73%, duration 34-188 days). Order 48,285 units of product 7 from MFR-US-00 (first arrival week 21). Order 5,820 units of product 5 from MFR-US-00 (first arrival week 18). Order 2,697 units of product 1 from MFR-US-00 (first arrival week 18). Order 2,090 units of product 0 from MFR-US-00 (first arrival week 23). Order 1,123 units of product 3 from MFR-US-00 (first arrival week 18). Order 138 units of product 2 from MFR-US-00 (first arrival week 33).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 215,
+     "links": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      10,
+      13
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "0@MFR-US-00",
+      "1@MFR-US-00",
+      "2@MFR-US-00",
+      "3@MFR-US-00",
+      "4@MFR-US-00",
+      "5@MFR-US-00",
+      "7@MFR-US-00"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": [
+      "0@MFR-EU-01: regional event in EU",
+      "1@MFR-EU-01: regional event in EU",
+      "2@MFR-EU-01: regional event in EU",
+      "3@MFR-EU-01: regional event in EU",
+      "4@MFR-EU-01: regional event in EU",
+      "5@MFR-EU-01: regional event in EU",
+      "7@MFR-EU-01: regional event in EU"
+     ]
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 6,
+     "seconds": 0.026
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00006",
+  "event": 1,
+  "explanation": "Day 545: disruption at MFR-PR-01 (likely unknown, severity ~73%, duration 34-188 days). Order 113,963 units of product 2 from MFR-EU-02 (first arrival week 15). Order 1,168 units of product 6 from MFR-EU-02 (first arrival week 25).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 545,
+     "links": [
+      3,
+      10
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "2@MFR-IN-00",
+      "2@MFR-EU-02",
+      "2@MFR-CN-03",
+      "2@MFR-CN-04",
+      "6@MFR-IN-00",
+      "6@MFR-EU-02",
+      "6@MFR-CN-03",
+      "6@MFR-CN-04"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 2,
+     "seconds": 0.026
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00006",
+  "event": 5,
+  "explanation": "Day 450: disruption at MFR-CN-04 (likely quality_failure, severity ~70%, duration 43-179 days). Order 71,899 units of product 8 from MFR-EU-02 (first arrival week 18). Order 60,335 units of product 4 from MFR-CN-03 (first arrival week 11). Order 13,053 units of product 4 from MFR-EU-02 (first arrival week 28). Order 12,130 units of product 5 from MFR-EU-02 (first arrival week 20). Order 5,954 units of product 1 from MFR-CN-03 (first arrival week 20).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 450,
+     "links": [
+      2,
+      8,
+      9,
+      14
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "quality_failure",
+     "severity": 0.7,
+     "duration_q": [
+      43,
+      90,
+      179
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "1@MFR-IN-00",
+      "1@MFR-PR-01",
+      "1@MFR-EU-02",
+      "1@MFR-CN-03",
+      "4@MFR-EU-02",
+      "4@MFR-CN-03",
+      "5@MFR-IN-00",
+      "5@MFR-PR-01",
+      "5@MFR-EU-02",
+      "5@MFR-CN-03",
+      "8@MFR-IN-00",
+      "8@MFR-PR-01",
+      "8@MFR-EU-02",
+      "8@MFR-CN-03"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": [
+      "1@MFR-CN-04: recent supply alerts about this site",
+      "4@MFR-CN-04: recent supply alerts about this site",
+      "5@MFR-CN-04: recent supply alerts about this site",
+      "8@MFR-CN-04: recent supply alerts about this site"
+     ]
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 5,
+     "seconds": 0.087
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00007",
+  "event": 0,
+  "explanation": "Day 147: disruption at MFR-US-01 (likely unknown, severity ~73%, duration 34-188 days). Order 69,300 units of product 0 from MFR-IN-03 (first arrival week 18). Order 51,899 units of product 2 from MFR-IN-03 (first arrival week 16). Order 24,270 units of product 0 from MFR-US-00 (first arrival week 9).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 147,
+     "links": [
+      1,
+      3
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "0@MFR-US-00",
+      "0@MFR-IN-02",
+      "0@MFR-IN-03",
+      "2@MFR-US-00",
+      "2@MFR-IN-02",
+      "2@MFR-IN-03"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 3,
+     "seconds": 0.049
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ },
+ {
+  "scenario": "test-00007",
+  "event": 5,
+  "explanation": "Day 425: disruption at MFR-IN-02 (likely unknown, severity ~73%, duration 34-188 days). Order 40,624 units of product 3 from MFR-IN-03 (first arrival week 27).",
+  "log": [
+   {
+    "sender": "early_warning",
+    "receiver": "orchestrator",
+    "kind": "alert",
+    "content": {
+     "day": 425,
+     "links": [
+      6
+     ]
+    }
+   },
+   {
+    "sender": "diagnosis",
+    "receiver": "orchestrator",
+    "kind": "diagnosis",
+    "content": {
+     "cause": "unknown",
+     "severity": 0.73,
+     "duration_q": [
+      34,
+      78,
+      188
+     ]
+    }
+   },
+   {
+    "sender": "pharma_knowledge",
+    "receiver": "orchestrator",
+    "kind": "eligibility",
+    "content": {
+     "eligible": [
+      "3@MFR-US-00",
+      "3@MFR-US-01",
+      "3@MFR-IN-03"
+     ]
+    }
+   },
+   {
+    "sender": "supplier_intel",
+    "receiver": "orchestrator",
+    "kind": "risk",
+    "content": {
+     "risky": []
+    }
+   },
+   {
+    "sender": "optimizer",
+    "receiver": "orchestrator",
+    "kind": "plan",
+    "content": {
+     "method": "stochastic",
+     "pairs": 1,
+     "seconds": 0.007
+    }
+   },
+   {
+    "sender": "validator",
+    "receiver": "orchestrator",
+    "kind": "verdict",
+    "content": {
+     "round": 0,
+     "violations": []
+    }
+   }
+  ]
+ }
+]

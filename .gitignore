@@ -1,0 +1,7 @@
+data/
+cache/
+__pycache__/
+*.pkl
+*.npz
+results/*.parquet
+results/*.log

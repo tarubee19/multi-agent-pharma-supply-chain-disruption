@@ -1,0 +1,303 @@
+{
+ "A. Paper: PIML detect + PIML diagnosis + greedy": {
+  "n": 1235,
+  "cost_vs_no_action": 0.9775395060441264,
+  "cost_reduction_vs_paper": 0.0,
+  "ci95_cost_change_vs_paper": [
+   0.0,
+   0.0
+  ],
+  "median_rel_cost": 1.0,
+  "service_level": 0.22306994894374388,
+  "critical_unmet_vs_no_action": 0.970281112935012,
+  "infeasible_share": 0.022053041705827982,
+  "mean_solve_s": 8.906882591093116e-06
+ },
+ "B. + Global optimiser (MILP)": {
+  "n": 1235,
+  "cost_vs_no_action": 0.9849425465390921,
+  "cost_reduction_vs_paper": -0.007573136890317578,
+  "ci95_cost_change_vs_paper": [
+   0.004586255687966848,
+   0.011356318754123946
+  ],
+  "median_rel_cost": 1.0,
+  "service_level": 0.21113099474953545,
+  "critical_unmet_vs_no_action": 0.9818218969500573,
+  "infeasible_share": 0.012271638396603442,
+  "mean_solve_s": 0.0025417004048582997
+ },
+ "C. + Early Warning agent": {
+  "n": 1235,
+  "cost_vs_no_action": 0.9876327342744489,
+  "cost_reduction_vs_paper": -0.01032513588240258,
+  "ci95_cost_change_vs_paper": [
+   -0.004819395138732112,
+   0.030723191397883196
+  ],
+  "median_rel_cost": 1.0,
+  "service_level": 0.20814517450479453,
+  "critical_unmet_vs_no_action": 0.9925071788783283,
+  "infeasible_share": 0.013674445855619843,
+  "mean_solve_s": 0.0025862348178137652
+ },
+ "D. + Pharma Knowledge agent": {
+  "n": 1235,
+  "cost_vs_no_action": 0.9854698898735853,
+  "cost_reduction_vs_paper": -0.00811259675995224,
+  "ci95_cost_change_vs_paper": [
+   -0.007335705218709615,
+   0.02819200594146418
+  ],
+  "median_rel_cost": 1.0,
+  "service_level": 0.2134916707008786,
+  "critical_unmet_vs_no_action": 0.9842151426168514,
+  "infeasible_share": 0.011431581779274528,
+  "mean_solve_s": 0.0048
+ },
+ "E. + Supplier Intelligence agent": {
+  "n": 1235,
+  "cost_vs_no_action": 0.9849262779048815,
+  "cost_reduction_vs_paper": -0.007556494458876184,
+  "ci95_cost_change_vs_paper": [
+   -0.007819625032397979,
+   0.027631296269390232
+  ],
+  "median_rel_cost": 1.0,
+  "service_level": 0.2144057212604885,
+  "critical_unmet_vs_no_action": 0.983960022499858,
+  "infeasible_share": 0.011427093928556245,
+  "mean_solve_s": 0.004795141700404858
+ },
+ "F. + Alert-conditioned diagnosis (Agent 2 decision mode)": {
+  "n": 1235,
+  "cost_vs_no_action": 0.9106672956504862,
+  "cost_reduction_vs_paper": 0.06840870366892526,
+  "ci95_cost_change_vs_paper": [
+   -0.0926896598397917,
+   -0.046856447552325646
+  ],
+  "median_rel_cost": 0.9325312527762797,
+  "service_level": 0.3243138719030184,
+  "critical_unmet_vs_no_action": 0.8537440796980527,
+  "infeasible_share": 0.019423777554479216,
+  "mean_solve_s": 0.011495546558704453
+ },
+ "G. + Uncertainty (stochastic MILP)": {
+  "n": 1235,
+  "cost_vs_no_action": 0.8230488721780805,
+  "cost_reduction_vs_paper": 0.1580402970016357,
+  "ci95_cost_change_vs_paper": [
+   -0.20316047423398922,
+   -0.12031056631574975
+  ],
+  "median_rel_cost": 0.8358334497655526,
+  "service_level": 0.42610815692235093,
+  "critical_unmet_vs_no_action": 0.7191221168171846,
+  "infeasible_share": 0.02221915313541466,
+  "mean_solve_s": 0.03305748987854252
+ },
+ "H. + Validator = FULL multi-agent": {
+  "n": 1235,
+  "cost_vs_no_action": 0.8337447651614547,
+  "cost_reduction_vs_paper": 0.14709864920403626,
+  "ci95_cost_change_vs_paper": [
+   -0.19042394990475717,
+   -0.10978257559973133
+  ],
+  "median_rel_cost": 0.8601844317431556,
+  "service_level": 0.4183835460786526,
+  "critical_unmet_vs_no_action": 0.7339606178917587,
+  "infeasible_share": 0.021953931481534173,
+  "mean_solve_s": 0.03269068825910931
+ },
+ "opt:none": {
+  "n": 1235,
+  "cost_vs_no_action": 1.0,
+  "cost_reduction_vs_paper": -0.02297655881629357,
+  "ci95_cost_change_vs_paper": [
+   0.0052068404898126175,
+   0.04591874977313274
+  ],
+  "median_rel_cost": 1.0,
+  "service_level": 0.20064054765843498,
+  "critical_unmet_vs_no_action": 1.0,
+  "infeasible_share": 0.0,
+  "mean_solve_s": 0.0
+ },
+ "opt:greedy": {
+  "n": 1235,
+  "cost_vs_no_action": 0.9028880795815362,
+  "cost_reduction_vs_paper": 0.07636665935342823,
+  "ci95_cost_change_vs_paper": [
+   -0.10214519143529129,
+   -0.05377030587406813
+  ],
+  "median_rel_cost": 0.9266753089893369,
+  "service_level": 0.33497935523518274,
+  "critical_unmet_vs_no_action": 0.8421880209733077,
+  "infeasible_share": 0.022484092476025744,
+  "mean_solve_s": 0.00014898785425101213
+ },
+ "opt:milp": {
+  "n": 1235,
+  "cost_vs_no_action": 0.9143346603553246,
+  "cost_reduction_vs_paper": 0.0646570755432454,
+  "ci95_cost_change_vs_paper": [
+   -0.08911281542580773,
+   -0.04336407883567908
+  ],
+  "median_rel_cost": 0.9405342082822505,
+  "service_level": 0.32075736099861996,
+  "critical_unmet_vs_no_action": 0.8610241334614244,
+  "infeasible_share": 0.019186887615824728,
+  "mean_solve_s": 0.01168097165991903
+ },
+ "opt:stochastic": {
+  "n": 1235,
+  "cost_vs_no_action": 0.8337447651614547,
+  "cost_reduction_vs_paper": 0.14709864920403626,
+  "ci95_cost_change_vs_paper": [
+   -0.19042394990475717,
+   -0.10978257559973133
+  ],
+  "median_rel_cost": 0.8601844317431556,
+  "service_level": 0.4183835460786526,
+  "critical_unmet_vs_no_action": 0.7339606178917587,
+  "infeasible_share": 0.021953931481534173,
+  "mean_solve_s": 0.033544939271255056
+ },
+ "know:generic": {
+  "n": 1235,
+  "cost_vs_no_action": 0.8227322149968544,
+  "cost_reduction_vs_paper": 0.15836422987521082,
+  "ci95_cost_change_vs_paper": [
+   -0.20514206890594514,
+   -0.11987012787770003
+  ],
+  "median_rel_cost": 0.8489659268033376,
+  "service_level": 0.4099630236114372,
+  "critical_unmet_vs_no_action": 0.7395226141106804,
+  "infeasible_share": 0.1103753607210312,
+  "mean_solve_s": 0.06629230769230769
+ },
+ "know:generic+validator": {
+  "n": 1235,
+  "cost_vs_no_action": 0.8631184884425547,
+  "cost_reduction_vs_paper": 0.11705001884231447,
+  "ci95_cost_change_vs_paper": [
+   -0.15541587242195873,
+   -0.08713462240265543
+  ],
+  "median_rel_cost": 0.9209591534183095,
+  "service_level": 0.3817278231685963,
+  "critical_unmet_vs_no_action": 0.7942148650888528,
+  "infeasible_share": 0.023879889188472093,
+  "mean_solve_s": 0.06562348178137652
+ },
+ "know:approved_only": {
+  "n": 1235,
+  "cost_vs_no_action": 0.8880966199952246,
+  "cost_reduction_vs_paper": 0.09149797578090357,
+  "ci95_cost_change_vs_paper": [
+   -0.12488661858341805,
+   -0.06498019333648333
+  ],
+  "median_rel_cost": 0.9546949944979044,
+  "service_level": 0.3450486085558018,
+  "critical_unmet_vs_no_action": 0.8432561235511021,
+  "infeasible_share": 0.028759540686222752,
+  "mean_solve_s": 0.0062186234817813765
+ },
+ "know:pharma": {
+  "n": 1235,
+  "cost_vs_no_action": 0.8230844306485399,
+  "cost_reduction_vs_paper": 0.1580039215198883,
+  "ci95_cost_change_vs_paper": [
+   -0.20322015449622774,
+   -0.12089943529836614
+  ],
+  "median_rel_cost": 0.8348133175237843,
+  "service_level": 0.4250191481517138,
+  "critical_unmet_vs_no_action": 0.7204516376980488,
+  "infeasible_share": 0.0222773485675475,
+  "mean_solve_s": 0.03372307692307693
+ },
+ "single-agent detector: PIML detect + full decision stack": {
+  "n": 1235,
+  "cost_vs_no_action": 0.8423022260765163,
+  "cost_reduction_vs_paper": 0.1383445672849415,
+  "ci95_cost_change_vs_paper": [
+   -0.17969464640601138,
+   -0.10558179219105614
+  ],
+  "median_rel_cost": 0.9340888461554462,
+  "service_level": 0.40599848923070314,
+  "critical_unmet_vs_no_action": 0.7439219645058015,
+  "infeasible_share": 0.0192395979692886,
+  "mean_solve_s": 0.03196032388663968
+ },
+ "diag:piml": {
+  "n": 1235,
+  "cost_vs_no_action": 0.9258084922217944,
+  "cost_reduction_vs_paper": 0.05291961450404736,
+  "ci95_cost_change_vs_paper": [
+   -0.0778557375681008,
+   -0.030600083946779936
+  ],
+  "median_rel_cost": 0.9662375909616434,
+  "service_level": 0.2930050859321297,
+  "critical_unmet_vs_no_action": 0.8935448008639993,
+  "infeasible_share": 0.018402423160110003,
+  "mean_solve_s": 0.015664777327935222
+ },
+ "diag:learned": {
+  "n": 1235,
+  "cost_vs_no_action": 0.8399204765075605,
+  "cost_reduction_vs_paper": 0.1407810412629541,
+  "ci95_cost_change_vs_paper": [
+   -0.18447775585835066,
+   -0.10548667804226532
+  ],
+  "median_rel_cost": 0.8586409784117884,
+  "service_level": 0.4018505064334609,
+  "critical_unmet_vs_no_action": 0.7518524491812207,
+  "infeasible_share": 0.019678997607735706,
+  "mean_solve_s": 0.028967611336032394
+ },
+ "diag:oracle": {
+  "n": 1235,
+  "cost_vs_no_action": 0.8549701206782403,
+  "cost_reduction_vs_paper": 0.1253856080578224,
+  "ci95_cost_change_vs_paper": [
+   -0.16799227215253998,
+   -0.09010445766526265
+  ],
+  "median_rel_cost": 0.9334476408205967,
+  "service_level": 0.3722759238641178,
+  "critical_unmet_vs_no_action": 0.790060899806252,
+  "infeasible_share": 0.01728286589420992,
+  "mean_solve_s": 0.018055870445344128
+ },
+ "Oracle (perfect information)": {
+  "n": 1235,
+  "cost_vs_no_action": 0.678410975477393,
+  "cost_reduction_vs_paper": 0.3060014748429315,
+  "ci95_cost_change_vs_paper": [
+   -0.3910996729484497,
+   -0.24005826487568824
+  ],
+  "median_rel_cost": 0.4634291172602649,
+  "service_level": 0.5946880064486337,
+  "critical_unmet_vs_no_action": 0.5047707676359229,
+  "infeasible_share": 0.0,
+  "mean_solve_s": 0.0
+ },
+ "_decision_days": {
+  "n_disruptions": 1235,
+  "detected_piml": 0.8672064777327935,
+  "detected_agent1": 0.9352226720647774,
+  "median_td_minus_start_piml": 12.0,
+  "median_td_minus_start_agent1": 8.0
+ }
+}

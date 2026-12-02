@@ -1,0 +1,7 @@
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+scipy>=1.11        # scipy.optimize.milp (HiGHS) for the global optimiser
+scikit-learn>=1.4
+torch>=2.1         # PIML fitting and the GRU baseline (CPU is enough)
+matplotlib>=3.8
