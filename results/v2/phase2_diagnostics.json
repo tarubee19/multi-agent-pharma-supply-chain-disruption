@@ -1,0 +1,1328 @@
+{
+ "trend_pre_vs_control": {
+  "composite": {
+   "api_shortage": {
+    "pre_m60_m31": -0.045931458473205566,
+    "pre_m14_m1": 0.034243687987327576,
+    "post_p7_p30": 0.06413382291793823
+   },
+   "quality_failure": {
+    "pre_m60_m31": -0.015429934486746788,
+    "pre_m14_m1": 0.05575159564614296,
+    "post_p7_p30": 0.6173235774040222
+   },
+   "discontinuation": {
+    "pre_m60_m31": 0.020731693133711815,
+    "pre_m14_m1": 0.10474137216806412,
+    "post_p7_p30": 0.04758660867810249
+   },
+   "regulatory_action": {
+    "pre_m60_m31": -0.04092034325003624,
+    "pre_m14_m1": -0.011163054965436459,
+    "post_p7_p30": 0.4886784255504608
+   },
+   "natural_disaster": {
+    "pre_m60_m31": -0.09763658046722412,
+    "pre_m14_m1": -0.10825411230325699,
+    "post_p7_p30": 0.18395526707172394
+   },
+   "logistics_disruption": {
+    "pre_m60_m31": -0.10003887861967087,
+    "pre_m14_m1": -0.11097802966833115,
+    "post_p7_p30": -0.11177683621644974
+   },
+   "control (no onset within 150 d)": {
+    "pre_m60_m31": -0.12021441012620926,
+    "pre_m14_m1": -0.12152960151433945,
+    "post_p7_p30": -0.13294611871242523
+   },
+   "_mean_all_onsets": {
+    "pre_m60_m31": 0.01270346064120531,
+    "pre_m14_m1": 0.05208912119269371,
+    "post_p7_p30": 0.3194701373577118
+   }
+  },
+  "batch_reject_rate": {
+   "api_shortage": {
+    "pre_m60_m31": -0.21805867552757263,
+    "pre_m14_m1": -0.17112572491168976,
+    "post_p7_p30": -0.12756766378879547
+   },
+   "quality_failure": {
+    "pre_m60_m31": 0.0085127679631114,
+    "pre_m14_m1": 0.02959972247481346,
+    "post_p7_p30": 0.6137155890464783
+   },
+   "discontinuation": {
+    "pre_m60_m31": 0.1215800791978836,
+    "pre_m14_m1": 0.13456085324287415,
+    "post_p7_p30": -0.02828189730644226
+   },
+   "regulatory_action": {
+    "pre_m60_m31": 0.13957184553146362,
+    "pre_m14_m1": 0.1420067846775055,
+    "post_p7_p30": 0.03811226785182953
+   },
+   "natural_disaster": {
+    "pre_m60_m31": -0.1468440592288971,
+    "pre_m14_m1": -0.17794059216976166,
+    "post_p7_p30": -0.16977791488170624
+   },
+   "logistics_disruption": {
+    "pre_m60_m31": 0.06008393317461014,
+    "pre_m14_m1": 0.008758896961808205,
+    "post_p7_p30": -0.05838882923126221
+   },
+   "control (no onset within 150 d)": {
+    "pre_m60_m31": -0.121994748711586,
+    "pre_m14_m1": -0.16148845851421356,
+    "post_p7_p30": -0.1909177303314209
+   },
+   "_mean_all_onsets": {
+    "pre_m60_m31": -0.03162036091089249,
+    "pre_m14_m1": -0.02558194100856781,
+    "post_p7_p30": 0.1400894671678543
+   }
+  },
+  "credit_risk_score": {
+   "api_shortage": {
+    "pre_m60_m31": 0.1620110422372818,
+    "pre_m14_m1": 0.31608590483665466,
+    "post_p7_p30": 0.31118276715278625
+   },
+   "quality_failure": {
+    "pre_m60_m31": 0.01188838854432106,
+    "pre_m14_m1": 0.12895141541957855,
+    "post_p7_p30": 0.12983717024326324
+   },
+   "discontinuation": {
+    "pre_m60_m31": 0.3237369656562805,
+    "pre_m14_m1": 0.5640733242034912,
+    "post_p7_p30": 0.5537915825843811
+   },
+   "regulatory_action": {
+    "pre_m60_m31": -0.11220472306013107,
+    "pre_m14_m1": -0.015367145650088787,
+    "post_p7_p30": -0.10987862944602966
+   },
+   "natural_disaster": {
+    "pre_m60_m31": -0.12427334487438202,
+    "pre_m14_m1": -0.1470877230167389,
+    "post_p7_p30": -0.010452724993228912
+   },
+   "logistics_disruption": {
+    "pre_m60_m31": -0.11034917086362839,
+    "pre_m14_m1": -0.09578905254602432,
+    "post_p7_p30": -0.12239480018615723
+   },
+   "control (no onset within 150 d)": {
+    "pre_m60_m31": -0.03805394098162651,
+    "pre_m14_m1": -0.04485222324728966,
+    "post_p7_p30": -0.042840730398893356
+   },
+   "_mean_all_onsets": {
+    "pre_m60_m31": 0.09147597849369049,
+    "pre_m14_m1": 0.1780603677034378,
+    "post_p7_p30": 0.19882959127426147
+   }
+  },
+  "lead_time_dev_days": {
+   "api_shortage": {
+    "pre_m60_m31": NaN,
+    "pre_m14_m1": NaN,
+    "post_p7_p30": NaN
+   },
+   "quality_failure": {
+    "pre_m60_m31": -0.2119453102350235,
+    "pre_m14_m1": -0.18974728882312775,
+    "post_p7_p30": 1.7440638542175293
+   },
+   "discontinuation": {
+    "pre_m60_m31": -0.19181455671787262,
+    "pre_m14_m1": -0.2705565094947815,
+    "post_p7_p30": -0.3010793626308441
+   },
+   "regulatory_action": {
+    "pre_m60_m31": -0.26529544591903687,
+    "pre_m14_m1": -0.3070618808269501,
+    "post_p7_p30": 1.8844555616378784
+   },
+   "natural_disaster": {
+    "pre_m60_m31": -0.26416823267936707,
+    "pre_m14_m1": -0.3298266530036926,
+    "post_p7_p30": 1.561294674873352
+   },
+   "logistics_disruption": {
+    "pre_m60_m31": -0.25735434889793396,
+    "pre_m14_m1": -0.2510402798652649,
+    "post_p7_p30": -0.2837629020214081
+   },
+   "control (no onset within 150 d)": {
+    "pre_m60_m31": -0.27114829421043396,
+    "pre_m14_m1": -0.2906770706176758,
+    "post_p7_p30": -0.30046504735946655
+   },
+   "_mean_all_onsets": {
+    "pre_m60_m31": -0.14260461926460266,
+    "pre_m14_m1": -0.18242335319519043,
+    "post_p7_p30": 1.1162863969802856
+   }
+  },
+  "lead_alerts_90d": {
+   "api_shortage": {
+    "pre_m60_m31": 0.115906432748538,
+    "pre_m14_m1": 0.13107769423558896,
+    "post_p7_p30": 0.11988304093567252
+   },
+   "quality_failure": {
+    "pre_m60_m31": 0.32709725315515953,
+    "pre_m14_m1": 0.38084632516703787,
+    "post_p7_p30": 0.42585374907201184
+   },
+   "discontinuation": {
+    "pre_m60_m31": 0.8294444444444444,
+    "pre_m14_m1": 0.8744047619047618,
+    "post_p7_p30": 0.7649305555555556
+   },
+   "regulatory_action": {
+    "pre_m60_m31": 0.690864197530864,
+    "pre_m14_m1": 0.833862433862434,
+    "post_p7_p30": 0.9043209876543209
+   },
+   "natural_disaster": {
+    "pre_m60_m31": 0.1679425837320574,
+    "pre_m14_m1": 0.16951469583048534,
+    "post_p7_p30": 0.20175438596491227
+   },
+   "logistics_disruption": {
+    "pre_m60_m31": 0.33158813263525305,
+    "pre_m14_m1": 0.30441286462228867,
+    "post_p7_p30": 0.2822862129144852
+   },
+   "control (no onset within 150 d)": {
+    "pre_m60_m31": 0.18905555555555556,
+    "pre_m14_m1": 0.17342857142857143,
+    "post_p7_p30": 0.1676388888888889
+   },
+   "_mean_all_onsets": {
+    "pre_m60_m31": 0.3391888648908088,
+    "pre_m14_m1": 0.37395865473619244,
+    "post_p7_p30": 0.38540916726661867
+   }
+  },
+  "open_forecast_prob": {
+   "api_shortage": {
+    "pre_m60_m31": 0.0033168985974043608,
+    "pre_m14_m1": 0.0010312155354768038,
+    "post_p7_p30": 0.002712817629799247
+   },
+   "quality_failure": {
+    "pre_m60_m31": 0.006267131306231022,
+    "pre_m14_m1": 0.0006251887534745038,
+    "post_p7_p30": 0.003524644998833537
+   },
+   "discontinuation": {
+    "pre_m60_m31": 0.004780284129083157,
+    "pre_m14_m1": 0.0015881563303992152,
+    "post_p7_p30": 0.0072274357080459595
+   },
+   "regulatory_action": {
+    "pre_m60_m31": 0.0016274437075480819,
+    "pre_m14_m1": 0.0028577710036188364,
+    "post_p7_p30": 0.003569006687030196
+   },
+   "natural_disaster": {
+    "pre_m60_m31": 0.00222699879668653,
+    "pre_m14_m1": 0.1684047281742096,
+    "post_p7_p30": 0.0
+   },
+   "logistics_disruption": {
+    "pre_m60_m31": 0.00939429271966219,
+    "pre_m14_m1": 0.1590813249349594,
+    "post_p7_p30": 0.0020397475454956293
+   },
+   "control (no onset within 150 d)": {
+    "pre_m60_m31": 0.002221590606495738,
+    "pre_m14_m1": 0.002011890523135662,
+    "post_p7_p30": 0.0014671710086986423
+   },
+   "_mean_all_onsets": {
+    "pre_m60_m31": 0.004904500208795071,
+    "pre_m14_m1": 0.048043277114629745,
+    "post_p7_p30": 0.0029477456118911505
+   }
+  }
+ },
+ "false_positive_warnings_test": {
+  "corrective_action": {
+   "n": 257,
+   "followed_by_onset_within_120d": 0.16731517509727625
+  },
+  "financial_distress": {
+   "n": 936,
+   "followed_by_onset_within_120d": 0.13354700854700854
+  },
+  "inspection_findings": {
+   "n": 663,
+   "followed_by_onset_within_120d": 0.2096530920060332
+  },
+  "quality_deviation": {
+   "n": 1013,
+   "followed_by_onset_within_120d": 0.14215202369200394
+  },
+  "warning_letter": {
+   "n": 741,
+   "followed_by_onset_within_120d": 0.17408906882591094
+  },
+  "port_congestion_forecast": {
+   "n": 533,
+   "materialised": 0.2401500938086304
+  },
+  "storm_forecast": {
+   "n": 432,
+   "materialised": 0.2962962962962963
+  },
+  "unverified_report": {
+   "n": 1622,
+   "true_false_alarm_share": 1.0
+  }
+ },
+ "alert_delays_test": {
+  "CDC surveillance report": {
+   "pub_delay": 14.0,
+   "ing_delay": 1.0,
+   "act_delay": 1.5
+  },
+  "FDA Form 483": {
+   "pub_delay": 52.0,
+   "ing_delay": 1.0,
+   "act_delay": 1.0
+  },
+  "FDA discontinuation notice": {
+   "pub_delay": -84.0,
+   "ing_delay": 1.0,
+   "act_delay": 1.0
+  },
+  "FDA enforcement report": {
+   "pub_delay": 27.0,
+   "ing_delay": 1.0,
+   "act_delay": 1.0
+  },
+  "FDA recall notice": {
+   "pub_delay": 19.0,
+   "ing_delay": 0.0,
+   "act_delay": 1.0
+  },
+  "FDA warning letter": {
+   "pub_delay": 94.0,
+   "ing_delay": 1.0,
+   "act_delay": 1.0
+  },
+  "carrier notice": {
+   "pub_delay": 3.0,
+   "ing_delay": 1.0,
+   "act_delay": 2.0
+  },
+  "credit agency": {
+   "pub_delay": 17.0,
+   "ing_delay": 1.0,
+   "act_delay": 2.0
+  },
+  "government emergency notice": {
+   "pub_delay": 1.0,
+   "ing_delay": 1.0,
+   "act_delay": 1.0
+  },
+  "national shortage list": {
+   "pub_delay": 14.0,
+   "ing_delay": 1.0,
+   "act_delay": 2.0
+  },
+  "news": {
+   "pub_delay": 2.0,
+   "ing_delay": 1.0,
+   "act_delay": 1.0
+  },
+  "port authority": {
+   "pub_delay": -7.0,
+   "ing_delay": 1.0,
+   "act_delay": 1.0
+  },
+  "regulatory news": {
+   "pub_delay": 28.0,
+   "ing_delay": 2.0,
+   "act_delay": 2.0
+  },
+  "supplier allocation notice": {
+   "pub_delay": 4.0,
+   "ing_delay": 2.0,
+   "act_delay": 2.0
+  },
+  "supplier notification": {
+   "pub_delay": 10.0,
+   "ing_delay": 2.0,
+   "act_delay": 2.0
+  },
+  "trade press": {
+   "pub_delay": 28.5,
+   "ing_delay": 3.0,
+   "act_delay": 4.0
+  },
+  "unverified report": {
+   "pub_delay": 0.0,
+   "ing_delay": 2.0,
+   "act_delay": 2.0
+  },
+  "weather service": {
+   "pub_delay": -3.0,
+   "ing_delay": 0.0,
+   "act_delay": 0.0
+  }
+ },
+ "signal_delays_test": {
+  "pub_delay|median": {
+   "external": 5.0,
+   "financial": 4.0,
+   "operational": 0.0,
+   "quality": 10.0
+  },
+  "pub_delay|max": {
+   "external": 5,
+   "financial": 15,
+   "operational": 71,
+   "quality": 202
+  },
+  "obs_delay|median": {
+   "external": 2.0,
+   "financial": 2.0,
+   "operational": 1.0,
+   "quality": 2.0
+  },
+  "obs_delay|max": {
+   "external": 2,
+   "financial": 43,
+   "operational": 44,
+   "quality": 44
+  }
+ },
+ "propagation_test": {
+  "same_region": {
+   "onsets": 753,
+   "partner_onset_within_30d": 0.20717131474103587
+  },
+  "same_parent": {
+   "onsets": 410,
+   "partner_onset_within_30d": 0.12439024390243902
+  },
+  "api_to_customer": {
+   "onsets": 2275,
+   "partner_onset_within_30d": 0.06505494505494505
+  },
+  "unrelated": {
+   "onsets": 2284,
+   "partner_onset_within_30d": 0.06348511383537653
+  },
+  "api_shortage_to_downstream_link_impact_days": {
+   "n": 293,
+   "median": 1.0,
+   "p90": 101.80000000000001
+  }
+ },
+ "pathways_test": {
+  "api_shortage|health_hazard": 342,
+  "discontinuation|financial": 197,
+  "logistics_disruption|forecast_port": 168,
+  "logistics_disruption|unforecast": 123,
+  "natural_disaster|forecast_storm": 128,
+  "natural_disaster|unforecast": 30,
+  "quality_failure|health_hazard": 634,
+  "regulatory_action|inspection": 179,
+  "regulatory_action|unwarned": 34
+ },
+ "per_split": {
+  "val": {
+   "nodes": 2595,
+   "onsets": 1754,
+   "onsets_by_type": {
+    "quality_failure": 561,
+    "api_shortage": 371,
+    "natural_disaster": 289,
+    "logistics_disruption": 198,
+    "regulatory_action": 197,
+    "discontinuation": 138
+   },
+   "H7": {
+    "base_rate": 0.007474716695520331,
+    "auroc_auprc_numeric_composite": [
+     0.5814600476178942,
+     0.00980892979267312
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6647165409703408,
+     0.020008745445771872
+    ]
+   },
+   "H14": {
+    "base_rate": 0.014927445671040755,
+    "auroc_auprc_numeric_composite": [
+     0.5769727034635135,
+     0.019173730082179118
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.644366695473304,
+     0.03452003563309064
+    ]
+   },
+   "H30": {
+    "base_rate": 0.031926157943470375,
+    "auroc_auprc_numeric_composite": [
+     0.5724408020596123,
+     0.03966090598258089
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6211924203087092,
+     0.06042994481264339
+    ]
+   },
+   "H60": {
+    "base_rate": 0.06379493268324532,
+    "auroc_auprc_numeric_composite": [
+     0.5695184056413174,
+     0.07680847767854537
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6052837591991521,
+     0.10299362587932034
+    ]
+   },
+   "theoretically_predictable_share": {
+    "H7": {
+     "overall": 0.4400230680507497,
+     "by_type": {
+      "api_shortage": 0.226,
+      "discontinuation": 0.746,
+      "logistics_disruption": 0.575,
+      "natural_disaster": 0.413,
+      "quality_failure": 0.39,
+      "regulatory_action": 0.677
+     },
+     "by_channel": {
+      "alert": 0.3419838523644752,
+      "forecast": 0.09342560553633218,
+      "numeric": 0.058246828143021914
+     }
+    },
+    "H14": {
+     "overall": 0.3966121495327103,
+     "by_type": {
+      "api_shortage": 0.227,
+      "discontinuation": 0.732,
+      "logistics_disruption": 0.466,
+      "natural_disaster": 0.25,
+      "quality_failure": 0.393,
+      "regulatory_action": 0.645
+     },
+     "by_channel": {
+      "alert": 0.3358644859813084,
+      "forecast": 0.037967289719626166,
+      "numeric": 0.0630841121495327
+     }
+    },
+    "H30": {
+     "overall": 0.36036036036036034,
+     "by_type": {
+      "api_shortage": 0.215,
+      "discontinuation": 0.672,
+      "logistics_disruption": 0.315,
+      "natural_disaster": 0.236,
+      "quality_failure": 0.371,
+      "regulatory_action": 0.613
+     },
+     "by_channel": {
+      "alert": 0.3225225225225225,
+      "forecast": 0.00960960960960961,
+      "numeric": 0.05885885885885886
+     }
+    },
+    "H60": {
+     "overall": 0.3425,
+     "by_type": {
+      "api_shortage": 0.184,
+      "discontinuation": 0.657,
+      "logistics_disruption": 0.318,
+      "natural_disaster": 0.228,
+      "quality_failure": 0.371,
+      "regulatory_action": 0.532
+     },
+     "by_channel": {
+      "alert": 0.30875,
+      "forecast": 0.01375,
+      "numeric": 0.051875
+     }
+    }
+   },
+   "same_rule_on_negative_node_days": 0.18191858441919076,
+   "missing": {
+    "weekly_operational_rows_observed_share": 0.9513484599691496,
+    "monthly_quality_rows_observed_share": 0.8152956869719875,
+    "alerts_with_ingestion_outage": 0.04004039383993941,
+    "link_daily_gap_share": 0.022192700965000058
+   }
+  },
+  "test": {
+   "nodes": 2585,
+   "onsets": 1656,
+   "onsets_by_type": {
+    "quality_failure": 550,
+    "api_shortage": 334,
+    "natural_disaster": 247,
+    "logistics_disruption": 228,
+    "regulatory_action": 168,
+    "discontinuation": 129
+   },
+   "H7": {
+    "base_rate": 0.007025297406896989,
+    "auroc_auprc_numeric_composite": [
+     0.5812859252714215,
+     0.008905933192418329
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6660055332643091,
+     0.01701775919063065
+    ],
+    "auroc_auprc_ORACLE_true_hazard_hidden": [
+     0.7321367658757894,
+     0.035331789417067896
+    ]
+   },
+   "H14": {
+    "base_rate": 0.014064868812730311,
+    "auroc_auprc_numeric_composite": [
+     0.580970577983646,
+     0.01780811999277164
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6501248128991193,
+     0.02949362572543315
+    ],
+    "auroc_auprc_ORACLE_true_hazard_hidden": [
+     0.7308567911356756,
+     0.06482152798259115
+    ]
+   },
+   "H30": {
+    "base_rate": 0.030112341497062326,
+    "auroc_auprc_numeric_composite": [
+     0.577606664801728,
+     0.037474035590835446
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.62840381166859,
+     0.05333604990683029
+    ],
+    "auroc_auprc_ORACLE_true_hazard_hidden": [
+     0.7293426555517161,
+     0.11766413432606385
+    ]
+   },
+   "H60": {
+    "base_rate": 0.06030035283788062,
+    "auroc_auprc_numeric_composite": [
+     0.5682768951885575,
+     0.0718451703036575
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.609133864049246,
+     0.09380677364151893
+    ],
+    "auroc_auprc_ORACLE_true_hazard_hidden": [
+     0.7256900171633944,
+     0.19444090137371706
+    ]
+   },
+   "theoretically_predictable_share": {
+    "H7": {
+     "overall": 0.443161094224924,
+     "by_type": {
+      "api_shortage": 0.219,
+      "discontinuation": 0.822,
+      "logistics_disruption": 0.59,
+      "natural_disaster": 0.386,
+      "quality_failure": 0.387,
+      "regulatory_action": 0.667
+     },
+     "by_channel": {
+      "alert": 0.3580547112462006,
+      "forecast": 0.07537993920972644,
+      "numeric": 0.056534954407294835
+     }
+    },
+    "H14": {
+     "overall": 0.40196681007990165,
+     "by_type": {
+      "api_shortage": 0.23,
+      "discontinuation": 0.783,
+      "logistics_disruption": 0.467,
+      "natural_disaster": 0.25,
+      "quality_failure": 0.385,
+      "regulatory_action": 0.644
+     },
+     "by_channel": {
+      "alert": 0.3484941610325753,
+      "forecast": 0.03073140749846343,
+      "numeric": 0.054701905347264906
+     }
+    },
+    "H30": {
+     "overall": 0.3728706624605678,
+     "by_type": {
+      "api_shortage": 0.204,
+      "discontinuation": 0.76,
+      "logistics_disruption": 0.348,
+      "natural_disaster": 0.25,
+      "quality_failure": 0.373,
+      "regulatory_action": 0.616
+     },
+     "by_channel": {
+      "alert": 0.3331230283911672,
+      "forecast": 0.010725552050473186,
+      "numeric": 0.05488958990536277
+     }
+    },
+    "H60": {
+     "overall": 0.35949868073878627,
+     "by_type": {
+      "api_shortage": 0.196,
+      "discontinuation": 0.68,
+      "logistics_disruption": 0.362,
+      "natural_disaster": 0.274,
+      "quality_failure": 0.358,
+      "regulatory_action": 0.562
+     },
+     "by_channel": {
+      "alert": 0.31464379947229554,
+      "forecast": 0.013192612137203167,
+      "numeric": 0.06200527704485488
+     }
+    }
+   },
+   "same_rule_on_negative_node_days": 0.1807698960675738,
+   "missing": {
+    "weekly_operational_rows_observed_share": 0.9505717932035433,
+    "monthly_quality_rows_observed_share": 0.8117839607201309,
+    "alerts_with_ingestion_outage": 0.04000417253429302,
+    "link_daily_gap_share": 0.02248958759660062
+   }
+  },
+  "test_ood_severe": {
+   "nodes": 1305,
+   "onsets": 1380,
+   "onsets_by_type": {
+    "quality_failure": 449,
+    "api_shortage": 330,
+    "natural_disaster": 207,
+    "logistics_disruption": 195,
+    "discontinuation": 110,
+    "regulatory_action": 89
+   },
+   "H7": {
+    "base_rate": 0.012698920218753955,
+    "auroc_auprc_numeric_composite": [
+     0.5929051901601387,
+     0.016484871378633296
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6507402355271541,
+     0.02659990656442837
+    ],
+    "auroc_auprc_ORACLE_true_hazard_hidden": [
+     0.7371626736289074,
+     0.06221878929657457
+    ]
+   },
+   "H14": {
+    "base_rate": 0.02518814169757566,
+    "auroc_auprc_numeric_composite": [
+     0.593402982715857,
+     0.032607718327725105
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6387383164772003,
+     0.04899737313690682
+    ],
+    "auroc_auprc_ORACLE_true_hazard_hidden": [
+     0.7352691840323466,
+     0.10933464817948226
+    ]
+   },
+   "H30": {
+    "base_rate": 0.05362778187521077,
+    "auroc_auprc_numeric_composite": [
+     0.5903359773916023,
+     0.0685900750829211
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6198415609051293,
+     0.08975877811950711
+    ],
+    "auroc_auprc_ORACLE_true_hazard_hidden": [
+     0.7330942649583692,
+     0.1948721123672451
+    ]
+   },
+   "H60": {
+    "base_rate": 0.10558970880385891,
+    "auroc_auprc_numeric_composite": [
+     0.5886565350631042,
+     0.13208312888821327
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.609178282828297,
+     0.15831989875938504
+    ],
+    "auroc_auprc_ORACLE_true_hazard_hidden": [
+     0.731846932609098,
+     0.3115288258777734
+    ]
+   },
+   "theoretically_predictable_share": {
+    "H7": {
+     "overall": 0.4179543782192789,
+     "by_type": {
+      "api_shortage": 0.216,
+      "discontinuation": 0.764,
+      "logistics_disruption": 0.592,
+      "natural_disaster": 0.386,
+      "quality_failure": 0.382,
+      "regulatory_action": 0.614
+     },
+     "by_channel": {
+      "alert": 0.30610743193524653,
+      "forecast": 0.10007358351729213,
+      "numeric": 0.08682855040470934
+     }
+    },
+    "H14": {
+     "overall": 0.37853949329359166,
+     "by_type": {
+      "api_shortage": 0.215,
+      "discontinuation": 0.782,
+      "logistics_disruption": 0.505,
+      "natural_disaster": 0.254,
+      "quality_failure": 0.356,
+      "regulatory_action": 0.609
+     },
+     "by_channel": {
+      "alert": 0.30178837555886734,
+      "forecast": 0.05439642324888227,
+      "numeric": 0.08867362146050671
+     }
+    },
+    "H30": {
+     "overall": 0.36045627376425854,
+     "by_type": {
+      "api_shortage": 0.204,
+      "discontinuation": 0.773,
+      "logistics_disruption": 0.349,
+      "natural_disaster": 0.252,
+      "quality_failure": 0.386,
+      "regulatory_action": 0.57
+     },
+     "by_channel": {
+      "alert": 0.29581749049429656,
+      "forecast": 0.02129277566539924,
+      "numeric": 0.09581749049429658
+     }
+    },
+    "H60": {
+     "overall": 0.364951768488746,
+     "by_type": {
+      "api_shortage": 0.205,
+      "discontinuation": 0.752,
+      "logistics_disruption": 0.38,
+      "natural_disaster": 0.269,
+      "quality_failure": 0.379,
+      "regulatory_action": 0.59
+     },
+     "by_channel": {
+      "alert": 0.2909967845659164,
+      "forecast": 0.01929260450160772,
+      "numeric": 0.10530546623794212
+     }
+    }
+   },
+   "same_rule_on_negative_node_days": 0.18466751039824977,
+   "missing": {
+    "weekly_operational_rows_observed_share": 0.9499114565399184,
+    "monthly_quality_rows_observed_share": 0.8120837017388741,
+    "alerts_with_ingestion_outage": 0.04095491458975077,
+    "link_daily_gap_share": 0.022097085593454076
+   }
+  },
+  "test_ood_network": {
+   "nodes": 2411,
+   "onsets": 1682,
+   "onsets_by_type": {
+    "quality_failure": 621,
+    "api_shortage": 278,
+    "logistics_disruption": 238,
+    "natural_disaster": 230,
+    "regulatory_action": 168,
+    "discontinuation": 147
+   },
+   "H7": {
+    "base_rate": 0.007741893536192307,
+    "auroc_auprc_numeric_composite": [
+     0.5804446359205702,
+     0.010181040966022199
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.667548683432828,
+     0.01983148059538326
+    ]
+   },
+   "H14": {
+    "base_rate": 0.015494248656479994,
+    "auroc_auprc_numeric_composite": [
+     0.578998789112706,
+     0.02014796907832518
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6531699772166712,
+     0.035029131637395364
+    ]
+   },
+   "H30": {
+    "base_rate": 0.033154208833375935,
+    "auroc_auprc_numeric_composite": [
+     0.5775427367497256,
+     0.04224374325330652
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6328672512777215,
+     0.06313513138376602
+    ]
+   },
+   "H60": {
+    "base_rate": 0.06611889829321745,
+    "auroc_auprc_numeric_composite": [
+     0.5730169056665457,
+     0.08153525491791051
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6178795980898575,
+     0.11083730434801753
+    ]
+   },
+   "theoretically_predictable_share": {
+    "H7": {
+     "overall": 0.4608904933814681,
+     "by_type": {
+      "api_shortage": 0.241,
+      "discontinuation": 0.694,
+      "logistics_disruption": 0.603,
+      "natural_disaster": 0.426,
+      "quality_failure": 0.407,
+      "regulatory_action": 0.661
+     },
+     "by_channel": {
+      "alert": 0.3561973525872443,
+      "forecast": 0.09807460890493382,
+      "numeric": 0.06979542719614922
+     }
+    },
+    "H14": {
+     "overall": 0.41201456310679613,
+     "by_type": {
+      "api_shortage": 0.235,
+      "discontinuation": 0.707,
+      "logistics_disruption": 0.534,
+      "natural_disaster": 0.209,
+      "quality_failure": 0.384,
+      "regulatory_action": 0.656
+     },
+     "by_channel": {
+      "alert": 0.3470873786407767,
+      "forecast": 0.04550970873786408,
+      "numeric": 0.06432038834951456
+     }
+    },
+    "H30": {
+     "overall": 0.36785938480853736,
+     "by_type": {
+      "api_shortage": 0.204,
+      "discontinuation": 0.687,
+      "logistics_disruption": 0.344,
+      "natural_disaster": 0.232,
+      "quality_failure": 0.359,
+      "regulatory_action": 0.606
+     },
+     "by_channel": {
+      "alert": 0.33019460138104206,
+      "forecast": 0.009416195856873822,
+      "numeric": 0.05963590709353421
+     }
+    },
+    "H60": {
+     "overall": 0.35046113306982873,
+     "by_type": {
+      "api_shortage": 0.181,
+      "discontinuation": 0.683,
+      "logistics_disruption": 0.336,
+      "natural_disaster": 0.213,
+      "quality_failure": 0.347,
+      "regulatory_action": 0.541
+     },
+     "by_channel": {
+      "alert": 0.31357048748353095,
+      "forecast": 0.009881422924901186,
+      "numeric": 0.06324110671936758
+     }
+    }
+   },
+   "same_rule_on_negative_node_days": 0.16800415289282933,
+   "missing": {
+    "weekly_operational_rows_observed_share": 0.9505759459326131,
+    "monthly_quality_rows_observed_share": 0.8245541269182912,
+    "alerts_with_ingestion_outage": 0.04167144331078757,
+    "link_daily_gap_share": 0.02188664824504674
+   }
+  },
+  "test_ood_noise": {
+   "nodes": 1314,
+   "onsets": 928,
+   "onsets_by_type": {
+    "quality_failure": 293,
+    "api_shortage": 205,
+    "natural_disaster": 172,
+    "logistics_disruption": 114,
+    "regulatory_action": 77,
+    "discontinuation": 67
+   },
+   "H7": {
+    "base_rate": 0.007871034251946383,
+    "auroc_auprc_numeric_composite": [
+     0.5417045977423008,
+     0.009095937865496881
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6328601424985021,
+     0.016241947439144193
+    ]
+   },
+   "H14": {
+    "base_rate": 0.01575600989095786,
+    "auroc_auprc_numeric_composite": [
+     0.5399910304509741,
+     0.017915603781493088
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6113832990965247,
+     0.027581935867503626
+    ]
+   },
+   "H30": {
+    "base_rate": 0.03394106007280637,
+    "auroc_auprc_numeric_composite": [
+     0.5380675604970524,
+     0.03795652188489332
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.588291111037784,
+     0.050928255788118534
+    ]
+   },
+   "H60": {
+    "base_rate": 0.06812150348849236,
+    "auroc_auprc_numeric_composite": [
+     0.5361922701435615,
+     0.07516549875152147
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.5763298500529874,
+     0.09368647560808882
+    ]
+   },
+   "theoretically_predictable_share": {
+    "H7": {
+     "overall": 0.4532608695652174,
+     "by_type": {
+      "api_shortage": 0.265,
+      "discontinuation": 0.731,
+      "logistics_disruption": 0.58,
+      "natural_disaster": 0.424,
+      "quality_failure": 0.412,
+      "regulatory_action": 0.75
+     },
+     "by_channel": {
+      "alert": 0.33260869565217394,
+      "forecast": 0.09130434782608696,
+      "numeric": 0.11739130434782609
+     }
+    },
+    "H14": {
+     "overall": 0.412472647702407,
+     "by_type": {
+      "api_shortage": 0.244,
+      "discontinuation": 0.746,
+      "logistics_disruption": 0.509,
+      "natural_disaster": 0.308,
+      "quality_failure": 0.399,
+      "regulatory_action": 0.711
+     },
+     "by_channel": {
+      "alert": 0.3304157549234136,
+      "forecast": 0.038293216630196934,
+      "numeric": 0.1061269146608315
+     }
+    },
+    "H30": {
+     "overall": 0.39174107142857145,
+     "by_type": {
+      "api_shortage": 0.247,
+      "discontinuation": 0.791,
+      "logistics_disruption": 0.348,
+      "natural_disaster": 0.335,
+      "quality_failure": 0.377,
+      "regulatory_action": 0.671
+     },
+     "by_channel": {
+      "alert": 0.3236607142857143,
+      "forecast": 0.002232142857142857,
+      "numeric": 0.11160714285714286
+     }
+    },
+    "H60": {
+     "overall": 0.37662337662337664,
+     "by_type": {
+      "api_shortage": 0.218,
+      "discontinuation": 0.667,
+      "logistics_disruption": 0.364,
+      "natural_disaster": 0.333,
+      "quality_failure": 0.401,
+      "regulatory_action": 0.567
+     },
+     "by_channel": {
+      "alert": 0.29515938606847697,
+      "forecast": 0.01652892561983471,
+      "numeric": 0.10861865407319952
+     }
+    }
+   },
+   "same_rule_on_negative_node_days": 0.19297774830492043,
+   "missing": {
+    "weekly_operational_rows_observed_share": 0.9006556580864498,
+    "monthly_quality_rows_observed_share": 0.5954513523006674,
+    "alerts_with_ingestion_outage": 0.08096618357487922,
+    "link_daily_gap_share": 0.06557574826984876
+   }
+  },
+  "test_ood_signal": {
+   "nodes": 1333,
+   "onsets": 808,
+   "onsets_by_type": {
+    "quality_failure": 263,
+    "api_shortage": 166,
+    "natural_disaster": 130,
+    "regulatory_action": 93,
+    "logistics_disruption": 87,
+    "discontinuation": 69
+   },
+   "H7": {
+    "base_rate": 0.006600360384158192,
+    "auroc_auprc_numeric_composite": [
+     0.567952337057007,
+     0.007979455628873354
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6517159420220152,
+     0.01812889900157383
+    ],
+    "auroc_auprc_ORACLE_true_hazard_hidden": [
+     0.7227568509880469,
+     0.03586988426039984
+    ]
+   },
+   "H14": {
+    "base_rate": 0.013184846115302538,
+    "auroc_auprc_numeric_composite": [
+     0.5654708627209907,
+     0.015839899755411516
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6342821872069101,
+     0.02890797874102217
+    ],
+    "auroc_auprc_ORACLE_true_hazard_hidden": [
+     0.7216851673277401,
+     0.06513839247550274
+    ]
+   },
+   "H30": {
+    "base_rate": 0.02824531139258357,
+    "auroc_auprc_numeric_composite": [
+     0.5631085099339046,
+     0.033471914586967334
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.6165808557469435,
+     0.050183519827339866
+    ],
+    "auroc_auprc_ORACLE_true_hazard_hidden": [
+     0.7203948098811747,
+     0.1189725359253807
+    ]
+   },
+   "H60": {
+    "base_rate": 0.05657394621564118,
+    "auroc_auprc_numeric_composite": [
+     0.5535616678769171,
+     0.06423557964473907
+    ],
+    "auroc_auprc_composite_plus_alerts": [
+     0.5959938571068969,
+     0.0854345073615417
+    ],
+    "auroc_auprc_ORACLE_true_hazard_hidden": [
+     0.7180382190696933,
+     0.19545020824227663
+    ]
+   },
+   "theoretically_predictable_share": {
+    "H7": {
+     "overall": 0.4321608040201005,
+     "by_type": {
+      "api_shortage": 0.274,
+      "discontinuation": 0.696,
+      "logistics_disruption": 0.57,
+      "natural_disaster": 0.315,
+      "quality_failure": 0.397,
+      "regulatory_action": 0.645
+     },
+     "by_channel": {
+      "alert": 0.3542713567839196,
+      "forecast": 0.05778894472361809,
+      "numeric": 0.08165829145728644
+     }
+    },
+    "H14": {
+     "overall": 0.41878172588832485,
+     "by_type": {
+      "api_shortage": 0.302,
+      "discontinuation": 0.71,
+      "logistics_disruption": 0.482,
+      "natural_disaster": 0.268,
+      "quality_failure": 0.391,
+      "regulatory_action": 0.63
+     },
+     "by_channel": {
+      "alert": 0.35786802030456855,
+      "forecast": 0.0266497461928934,
+      "numeric": 0.08121827411167512
+     }
+    },
+    "H30": {
+     "overall": 0.38809831824062097,
+     "by_type": {
+      "api_shortage": 0.266,
+      "discontinuation": 0.696,
+      "logistics_disruption": 0.357,
+      "natural_disaster": 0.262,
+      "quality_failure": 0.394,
+      "regulatory_action": 0.556
+     },
+     "by_channel": {
+      "alert": 0.3350582147477361,
+      "forecast": 0.0129366106080207,
+      "numeric": 0.08408796895213454
+     }
+    },
+    "H60": {
+     "overall": 0.3662162162162162,
+     "by_type": {
+      "api_shortage": 0.25,
+      "discontinuation": 0.691,
+      "logistics_disruption": 0.309,
+      "natural_disaster": 0.26,
+      "quality_failure": 0.373,
+      "regulatory_action": 0.506
+     },
+     "by_channel": {
+      "alert": 0.30405405405405406,
+      "forecast": 0.004054054054054054,
+      "numeric": 0.10405405405405406
+     }
+    }
+   },
+   "same_rule_on_negative_node_days": 0.1872741932670855,
+   "missing": {
+    "weekly_operational_rows_observed_share": 0.9000629600929873,
+    "monthly_quality_rows_observed_share": 0.5872525823763634,
+    "alerts_with_ingestion_outage": 0.0836026269154592,
+    "link_daily_gap_share": 0.02248326117301914
+   }
+  }
+ },
+ "iid_vs_ood_table": {
+  "val": {
+   "onsets/node": 0.6759,
+   "base_rate_H30": 0.0319,
+   "AUROC_numeric_H30": 0.5724,
+   "AUROC_numeric+alerts_H30": 0.6212,
+   "AUROC_oracle_H30": NaN,
+   "predictable_H30": 0.3604,
+   "rule_on_negatives": 0.1819,
+   "weekly_rows_observed": 0.9513
+  },
+  "test": {
+   "onsets/node": 0.6406,
+   "base_rate_H30": 0.0301,
+   "AUROC_numeric_H30": 0.5776,
+   "AUROC_numeric+alerts_H30": 0.6284,
+   "AUROC_oracle_H30": 0.7293,
+   "predictable_H30": 0.3729,
+   "rule_on_negatives": 0.1808,
+   "weekly_rows_observed": 0.9506
+  },
+  "test_ood_severe": {
+   "onsets/node": 1.0575,
+   "base_rate_H30": 0.0536,
+   "AUROC_numeric_H30": 0.5903,
+   "AUROC_numeric+alerts_H30": 0.6198,
+   "AUROC_oracle_H30": 0.7331,
+   "predictable_H30": 0.3605,
+   "rule_on_negatives": 0.1847,
+   "weekly_rows_observed": 0.9499
+  },
+  "test_ood_network": {
+   "onsets/node": 0.6976,
+   "base_rate_H30": 0.0332,
+   "AUROC_numeric_H30": 0.5775,
+   "AUROC_numeric+alerts_H30": 0.6329,
+   "AUROC_oracle_H30": NaN,
+   "predictable_H30": 0.3679,
+   "rule_on_negatives": 0.168,
+   "weekly_rows_observed": 0.9506
+  },
+  "test_ood_noise": {
+   "onsets/node": 0.7062,
+   "base_rate_H30": 0.0339,
+   "AUROC_numeric_H30": 0.5381,
+   "AUROC_numeric+alerts_H30": 0.5883,
+   "AUROC_oracle_H30": NaN,
+   "predictable_H30": 0.3917,
+   "rule_on_negatives": 0.193,
+   "weekly_rows_observed": 0.9007
+  },
+  "test_ood_signal": {
+   "onsets/node": 0.6062,
+   "base_rate_H30": 0.0282,
+   "AUROC_numeric_H30": 0.5631,
+   "AUROC_numeric+alerts_H30": 0.6166,
+   "AUROC_oracle_H30": 0.7204,
+   "predictable_H30": 0.3881,
+   "rule_on_negatives": 0.1873,
+   "weekly_rows_observed": 0.9001
+  }
+ }
+}
