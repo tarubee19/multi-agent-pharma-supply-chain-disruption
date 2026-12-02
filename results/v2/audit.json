@@ -1,0 +1,390 @@
+{
+ "v1_link_target": {
+  "definition": "disrupted now OR within 14 days (link level)",
+  "positive_link_days": 546926,
+  "share_of_positives_already_disrupted": 0.8892464428460157,
+  "share_of_positives_future_onset_only": 0.11075355715398427
+ },
+ "v1_agent1_alarm_timing_test": {
+  "events": 1521,
+  "first_alarm_in_14d_before_onset": 0.3826429980276134,
+  "first_alarm_after_onset": 0.48520710059171596,
+  "no_alarm_within_60d": 0.13214990138067062,
+  "note": "pre-onset alarms on a link may still be caused by an earlier ongoing event"
+ },
+ "alert_timing_by_type_train": {
+  "api_shortage": {
+   "n": 439,
+   "share_published_before_onset": 0.0,
+   "share_at_or_after_onset": 1.0,
+   "median_lag_days": 57.0
+  },
+  "demand_surge": {
+   "n": 1252,
+   "share_published_before_onset": 0.0,
+   "share_at_or_after_onset": 1.0,
+   "median_lag_days": 18.0
+  },
+  "discontinuation": {
+   "n": 523,
+   "share_published_before_onset": 0.9866156787762906,
+   "share_at_or_after_onset": 0.01338432122370937,
+   "median_lag_days": -83.0
+  },
+  "logistics_disruption": {
+   "n": 416,
+   "share_published_before_onset": 0.0,
+   "share_at_or_after_onset": 1.0,
+   "median_lag_days": 5.0
+  },
+  "natural_disaster": {
+   "n": 550,
+   "share_published_before_onset": 0.0,
+   "share_at_or_after_onset": 1.0,
+   "median_lag_days": 2.0
+  },
+  "planned_maintenance": {
+   "n": 990,
+   "share_published_before_onset": 0.9707070707070707,
+   "share_at_or_after_onset": 0.029292929292929294,
+   "median_lag_days": -14.0
+  },
+  "quality_failure": {
+   "n": 1513,
+   "share_published_before_onset": 0.0,
+   "share_at_or_after_onset": 1.0,
+   "median_lag_days": 33.0
+  },
+  "regulatory_action": {
+   "n": 662,
+   "share_published_before_onset": 0.0,
+   "share_at_or_after_onset": 1.0,
+   "median_lag_days": 16.0
+  }
+ },
+ "alert_sources_without_event_link": {
+  "supplier allocation notice": 16999,
+  "national shortage list": 6974,
+  "unverified report": 6053
+ },
+ "alert_timestamps": "single `day` column only: no separate publication vs ingestion timestamp",
+ "allocation_notice_check_one_shard": {
+  "notices": 862,
+  "issued_before_condition_first_true": 0,
+  "issues": [
+   "centred 14-day convolution (mode='same') looks up to 7 days ahead",
+   "backlog normalised by the full-horizon mean of orders (future information)"
+  ],
+  "share": 0.0,
+  "method": "notice counted early if no link of that manufacturer had backlog/mean-orders > 21 on any day <= notice day"
+ },
+ "v1_feature_leakage": [
+  {
+   "feature": "c_hat (and w_c_hat)",
+   "issue": "normalised by share.mean over all 730 days -> uses future sourcing shares",
+   "severity": "mild; fix: expanding (past-only) mean"
+  },
+  {
+   "feature": "alerts30 / alerts_off30",
+   "issue": "alerts are almost all published at/after onset (see B): they are concurrent/lagging indicators, valid for detection, not evidence of advance prediction"
+  },
+  {
+   "feature": "link y target",
+   "issue": "mixes ongoing (already started) and future events; event metric is delay AFTER onset"
+  }
+ ],
+ "phase1_label_stats": {
+  "train": {
+   "nodes": 12951,
+   "onsets": 7692,
+   "onsets_by_type": {
+    "quality_failure": 2686,
+    "api_shortage": 1748,
+    "logistics_disruption": 1139,
+    "natural_disaster": 947,
+    "discontinuation": 605,
+    "regulatory_action": 567
+   },
+   "share_node_days_ongoing": 0.10042837967766809,
+   "H7": {
+    "eligible_labelled": 8426687,
+    "positives": 53426,
+    "base_rate": 0.006340095461003832,
+    "censored_or_ineligible": 0.10868605904447004
+   },
+   "H14": {
+    "eligible_labelled": 8349084,
+    "positives": 105871,
+    "base_rate": 0.012680552740875525,
+    "censored_or_ineligible": 0.11689434253239027
+   },
+   "H30": {
+    "eligible_labelled": 8173313,
+    "positives": 222027,
+    "base_rate": 0.027164871821255345,
+    "censored_or_ineligible": 0.13548612631594534
+   },
+   "H60": {
+    "eligible_labelled": 7849637,
+    "positives": 425821,
+    "base_rate": 0.0542472218779034,
+    "censored_or_ineligible": 0.1697222301551792
+   }
+  },
+  "val": {
+   "nodes": 2595,
+   "onsets": 1509,
+   "onsets_by_type": {
+    "quality_failure": 562,
+    "api_shortage": 319,
+    "logistics_disruption": 239,
+    "natural_disaster": 167,
+    "discontinuation": 114,
+    "regulatory_action": 108
+   },
+   "share_node_days_ongoing": 0.09864755720959696,
+   "H7": {
+    "eligible_labelled": 1691515,
+    "positives": 10479,
+    "base_rate": 0.006195038175836455,
+    "censored_or_ineligible": 0.10707366642911817
+   },
+   "H14": {
+    "eligible_labelled": 1675642,
+    "positives": 20812,
+    "base_rate": 0.012420314124377402,
+    "censored_or_ineligible": 0.11545279383429673
+   },
+   "H30": {
+    "eligible_labelled": 1639559,
+    "positives": 43611,
+    "base_rate": 0.026599225767416725,
+    "censored_or_ineligible": 0.13450048829413783
+   },
+   "H60": {
+    "eligible_labelled": 1573285,
+    "positives": 83027,
+    "base_rate": 0.05277301951013326,
+    "censored_or_ineligible": 0.1694855755272257
+   }
+  },
+  "test": {
+   "nodes": 2585,
+   "onsets": 1450,
+   "onsets_by_type": {
+    "quality_failure": 514,
+    "api_shortage": 317,
+    "logistics_disruption": 225,
+    "natural_disaster": 168,
+    "discontinuation": 133,
+    "regulatory_action": 93
+   },
+   "share_node_days_ongoing": 0.09714263003100077,
+   "H7": {
+    "eligible_labelled": 1687921,
+    "positives": 10097,
+    "base_rate": 0.005981915030383531,
+    "censored_or_ineligible": 0.10552396597864391
+   },
+   "H14": {
+    "eligible_labelled": 1672208,
+    "positives": 20042,
+    "base_rate": 0.011985351104647268,
+    "censored_or_ineligible": 0.11385071937680506
+   },
+   "H30": {
+    "eligible_labelled": 1636666,
+    "positives": 42135,
+    "base_rate": 0.025744409671857302,
+    "censored_or_ineligible": 0.1326854084417477
+   },
+   "H60": {
+    "eligible_labelled": 1571295,
+    "positives": 80976,
+    "base_rate": 0.051534562255973575,
+    "censored_or_ineligible": 0.16732730982220928
+   }
+  },
+  "test_ood_severe": {
+   "nodes": 1305,
+   "onsets": 1331,
+   "onsets_by_type": {
+    "quality_failure": 443,
+    "api_shortage": 364,
+    "logistics_disruption": 179,
+    "natural_disaster": 163,
+    "regulatory_action": 97,
+    "discontinuation": 85
+   },
+   "share_node_days_ongoing": 0.1864682727129586,
+   "H7": {
+    "eligible_labelled": 768203,
+    "positives": 9233,
+    "base_rate": 0.01201895853049259,
+    "censored_or_ineligible": 0.19361465386028448
+   },
+   "H14": {
+    "eligible_labelled": 761476,
+    "positives": 18216,
+    "base_rate": 0.023921962084162862,
+    "censored_or_ineligible": 0.20067600902744975
+   },
+   "H30": {
+    "eligible_labelled": 746343,
+    "positives": 37913,
+    "base_rate": 0.05079835946742985,
+    "censored_or_ineligible": 0.21656117146905998
+   },
+   "H60": {
+    "eligible_labelled": 719000,
+    "positives": 71923,
+    "base_rate": 0.10003198887343533,
+    "censored_or_ineligible": 0.2452632131422873
+   }
+  },
+  "test_ood_network": {
+   "nodes": 2411,
+   "onsets": 1358,
+   "onsets_by_type": {
+    "quality_failure": 489,
+    "api_shortage": 284,
+    "logistics_disruption": 210,
+    "natural_disaster": 157,
+    "regulatory_action": 118,
+    "discontinuation": 100
+   },
+   "share_node_days_ongoing": 0.09540235109628813,
+   "H7": {
+    "eligible_labelled": 1577477,
+    "positives": 9449,
+    "base_rate": 0.005989944702838774,
+    "censored_or_ineligible": 0.10372152747396352
+   },
+   "H14": {
+    "eligible_labelled": 1562895,
+    "positives": 18740,
+    "base_rate": 0.011990568784211352,
+    "censored_or_ineligible": 0.11200661352363311
+   },
+   "H30": {
+    "eligible_labelled": 1529895,
+    "positives": 39255,
+    "base_rate": 0.0256586236310335,
+    "censored_or_ineligible": 0.13075629392680807
+   },
+   "H60": {
+    "eligible_labelled": 1469083,
+    "positives": 75507,
+    "base_rate": 0.05139736829028721,
+    "censored_or_ineligible": 0.16530797770492547
+   }
+  },
+  "test_ood_noise": {
+   "nodes": 1314,
+   "onsets": 777,
+   "onsets_by_type": {
+    "quality_failure": 307,
+    "api_shortage": 168,
+    "logistics_disruption": 122,
+    "discontinuation": 71,
+    "natural_disaster": 59,
+    "regulatory_action": 50
+   },
+   "share_node_days_ongoing": 0.10042534559329455,
+   "H7": {
+    "eligible_labelled": 855006,
+    "positives": 5387,
+    "base_rate": 0.0063005405810017704,
+    "censored_or_ineligible": 0.10864452367548633
+   },
+   "H14": {
+    "eligible_labelled": 847174,
+    "positives": 10639,
+    "base_rate": 0.012558222986068977,
+    "censored_or_ineligible": 0.11680949104480724
+   },
+   "H30": {
+    "eligible_labelled": 829421,
+    "positives": 22293,
+    "base_rate": 0.026877785828909564,
+    "censored_or_ineligible": 0.13531723692166553
+   },
+   "H60": {
+    "eligible_labelled": 796756,
+    "positives": 42808,
+    "base_rate": 0.053727866498652035,
+    "censored_or_ineligible": 0.16937094722795604
+   }
+  },
+  "train_overlap_note": {
+   "disruption_events": 8900,
+   "node_onsets": 7692,
+   "explanation": "node onsets differ from events: region events hit several nodes; overlapping events at one node merge into one episode"
+  }
+ },
+ "observable_signal_shift_around_onset_test": {
+  "note": "median change vs days -90..-30 baseline, over links of the hit node; pre = days -14..-1, post = days +7..+20",
+  "table": {
+   "api_shortage": {
+    "recv7_nom_pre_minus_base": 0.009999999776482582,
+    "cover_pre_minus_base": 0.10000000149011612,
+    "cancel28_pre_minus_base": 0.0,
+    "alerts30_pre_minus_base": 0.0,
+    "recv7_nom_post_minus_base": 0.008999999612569809,
+    "cover_post_minus_base": 0.10100000351667404,
+    "cancel28_post_minus_base": 0.0,
+    "alerts30_post_minus_base": 0.0
+   },
+   "discontinuation": {
+    "recv7_nom_pre_minus_base": -0.04100000113248825,
+    "cover_pre_minus_base": -0.02800000086426735,
+    "cancel28_pre_minus_base": 0.0,
+    "alerts30_pre_minus_base": -0.00800000037997961,
+    "recv7_nom_post_minus_base": -0.07900000363588333,
+    "cover_post_minus_base": -0.2290000021457672,
+    "cancel28_post_minus_base": 0.02500000037252903,
+    "alerts30_post_minus_base": -0.08299999684095383
+   },
+   "logistics_disruption": {
+    "recv7_nom_pre_minus_base": 0.020999999716877937,
+    "cover_pre_minus_base": 0.01600000075995922,
+    "cancel28_pre_minus_base": 0.0,
+    "alerts30_pre_minus_base": 0.0,
+    "recv7_nom_post_minus_base": -0.1459999978542328,
+    "cover_post_minus_base": 0.18199999630451202,
+    "cancel28_post_minus_base": 0.0,
+    "alerts30_post_minus_base": 0.0
+   },
+   "natural_disaster": {
+    "recv7_nom_pre_minus_base": 0.01600000075995922,
+    "cover_pre_minus_base": 0.004000000189989805,
+    "cancel28_pre_minus_base": 0.0,
+    "alerts30_pre_minus_base": 0.0,
+    "recv7_nom_post_minus_base": 0.006000000052154064,
+    "cover_post_minus_base": -0.0020000000949949026,
+    "cancel28_post_minus_base": 0.0,
+    "alerts30_post_minus_base": 1.0
+   },
+   "quality_failure": {
+    "recv7_nom_pre_minus_base": 0.009999999776482582,
+    "cover_pre_minus_base": -0.006000000052154064,
+    "cancel28_pre_minus_base": 0.0,
+    "alerts30_pre_minus_base": 0.0,
+    "recv7_nom_post_minus_base": 0.004999999888241291,
+    "cover_post_minus_base": 0.04100000113248825,
+    "cancel28_post_minus_base": 0.0,
+    "alerts30_post_minus_base": 0.0
+   },
+   "regulatory_action": {
+    "recv7_nom_pre_minus_base": 0.004000000189989805,
+    "cover_pre_minus_base": -0.017999999225139618,
+    "cancel28_pre_minus_base": 0.0,
+    "alerts30_pre_minus_base": 0.0,
+    "recv7_nom_post_minus_base": 0.0729999989271164,
+    "cover_post_minus_base": -0.050999999046325684,
+    "cancel28_post_minus_base": 0.0,
+    "alerts30_post_minus_base": 0.28600001335144043
+   }
+  }
+ }
+}
