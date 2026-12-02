@@ -1,0 +1,56 @@
+{
+ "seed": 0,
+ "prediction_days": "eval: 6..727 step 7; train: 6..720 step 14",
+ "train_rows_total": 588440,
+ "lr_rows": 588440,
+ "rf_rows": 300000,
+ "feature_count": 150,
+ "data_manifest_sha256": "5761b7be2943379d118b28aa781042d7cbeb0821ffef7e34f2a60bd9b87f6386",
+ "splits": {
+  "train": "data_v2/train (2000 networks)",
+  "val": "data_v2/val (400)",
+  "test": "data_v2/test (400)",
+  "ood": [
+   "test_ood_severe",
+   "test_ood_network",
+   "test_ood_noise",
+   "test_ood_signal"
+  ]
+ },
+ "selected": {
+  "7": "logistic",
+  "14": "hgb",
+  "30": "lightgbm",
+  "60": "logistic"
+ },
+ "configs": {
+  "7": {
+   "base_rate": "base_rate",
+   "logistic": "lr_C0.1",
+   "hgb": "hgb_l31",
+   "random_forest": "rf_100",
+   "lightgbm": "lgb_l63"
+  },
+  "14": {
+   "base_rate": "base_rate",
+   "logistic": "lr_C0.1",
+   "hgb": "hgb_l31",
+   "random_forest": "rf_100",
+   "lightgbm": "lgb_l63"
+  },
+  "30": {
+   "base_rate": "base_rate",
+   "logistic": "lr_C0.1",
+   "hgb": "hgb_l31",
+   "random_forest": "rf_100",
+   "lightgbm": "lgb_l63"
+  },
+  "60": {
+   "base_rate": "base_rate",
+   "logistic": "lr_C0.01",
+   "hgb": "hgb_l31",
+   "random_forest": "rf_100",
+   "lightgbm": "lgb_l63"
+  }
+ }
+}

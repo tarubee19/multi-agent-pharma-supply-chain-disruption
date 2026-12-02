@@ -6,3 +6,7 @@ __pycache__/
 results/*.parquet
 results/*.log
 data_v2
+# Phase 3 bulky artefacts (regenerable): all candidate models and per-row predictions
+results/v2/phase3_predictions/
+results/v2/models/H*/
+!results/v2/models/selected/

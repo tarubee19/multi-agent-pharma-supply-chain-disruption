@@ -1,0 +1,258 @@
+{
+ "train": {
+  "split": "train",
+  "nodes": 12951,
+  "prediction_days": 104,
+  "node_days": 1346904,
+  "removed_active": 171180,
+  "y7": {
+   "usable": 1165096,
+   "censored": 10628,
+   "positives": 8617,
+   "base_rate": 0.007395957071348627
+  },
+  "y14": {
+   "usable": 1154553,
+   "censored": 21171,
+   "positives": 17072,
+   "base_rate": 0.014786675016218397
+  },
+  "y30": {
+   "usable": 1133644,
+   "censored": 42080,
+   "positives": 35847,
+   "base_rate": 0.03162103799781942
+  },
+  "y60": {
+   "usable": 1082581,
+   "censored": 93143,
+   "positives": 68759,
+   "base_rate": 0.06351395415216043
+  },
+  "rows_kept": 1175724
+ },
+ "val": {
+  "split": "val",
+  "nodes": 2595,
+  "prediction_days": 104,
+  "node_days": 269880,
+  "removed_active": 36041,
+  "y7": {
+   "usable": 231732,
+   "censored": 2107,
+   "positives": 1731,
+   "base_rate": 0.007469835844855264
+  },
+  "y14": {
+   "usable": 229644,
+   "censored": 4195,
+   "positives": 3419,
+   "base_rate": 0.01488826183135636
+  },
+  "y30": {
+   "usable": 225493,
+   "censored": 8346,
+   "positives": 7162,
+   "base_rate": 0.03176151809590542
+  },
+  "y60": {
+   "usable": 215385,
+   "censored": 18454,
+   "positives": 13803,
+   "base_rate": 0.06408524270492374
+  },
+  "rows_kept": 233839
+ },
+ "test": {
+  "split": "test",
+  "nodes": 2585,
+  "prediction_days": 104,
+  "node_days": 268840,
+  "removed_active": 33024,
+  "y7": {
+   "usable": 233692,
+   "censored": 2124,
+   "positives": 1639,
+   "base_rate": 0.007013504955240231
+  },
+  "y14": {
+   "usable": 231582,
+   "censored": 4234,
+   "positives": 3253,
+   "base_rate": 0.014046860291387069
+  },
+  "y30": {
+   "usable": 227407,
+   "censored": 8409,
+   "positives": 6829,
+   "base_rate": 0.0300298583596811
+  },
+  "y60": {
+   "usable": 217167,
+   "censored": 18649,
+   "positives": 13149,
+   "base_rate": 0.060547873295666466
+  },
+  "rows_kept": 235816
+ },
+ "test_ood_severe": {
+  "split": "test_ood_severe",
+  "nodes": 1305,
+  "prediction_days": 104,
+  "node_days": 135720,
+  "removed_active": 27949,
+  "y7": {
+   "usable": 106834,
+   "censored": 937,
+   "positives": 1351,
+   "base_rate": 0.012645786921766478
+  },
+  "y14": {
+   "usable": 105906,
+   "censored": 1865,
+   "positives": 2661,
+   "base_rate": 0.025126055181009573
+  },
+  "y30": {
+   "usable": 104064,
+   "censored": 3707,
+   "positives": 5584,
+   "base_rate": 0.05365928659286593
+  },
+  "y60": {
+   "usable": 99679,
+   "censored": 8092,
+   "positives": 10572,
+   "base_rate": 0.10606045405752465
+  },
+  "rows_kept": 107771
+ },
+ "test_ood_network": {
+  "split": "test_ood_network",
+  "nodes": 2411,
+  "prediction_days": 104,
+  "node_days": 250744,
+  "removed_active": 34225,
+  "y7": {
+   "usable": 214561,
+   "censored": 1958,
+   "positives": 1655,
+   "base_rate": 0.007713424154436268
+  },
+  "y14": {
+   "usable": 212614,
+   "censored": 3905,
+   "positives": 3286,
+   "base_rate": 0.015455238131073213
+  },
+  "y30": {
+   "usable": 208776,
+   "censored": 7743,
+   "positives": 6878,
+   "base_rate": 0.03294439973943365
+  },
+  "y60": {
+   "usable": 199400,
+   "censored": 17119,
+   "positives": 13174,
+   "base_rate": 0.06606820461384152
+  },
+  "rows_kept": 216519
+ },
+ "test_ood_noise": {
+  "split": "test_ood_noise",
+  "nodes": 1314,
+  "prediction_days": 104,
+  "node_days": 136656,
+  "removed_active": 19073,
+  "y7": {
+   "usable": 116513,
+   "censored": 1070,
+   "positives": 917,
+   "base_rate": 0.00787036639688275
+  },
+  "y14": {
+   "usable": 115447,
+   "censored": 2136,
+   "positives": 1819,
+   "base_rate": 0.015756147842733027
+  },
+  "y30": {
+   "usable": 113339,
+   "censored": 4244,
+   "positives": 3815,
+   "base_rate": 0.03366008170179726
+  },
+  "y60": {
+   "usable": 108228,
+   "censored": 9355,
+   "positives": 7353,
+   "base_rate": 0.06793990464574787
+  },
+  "rows_kept": 117583
+ },
+ "test_ood_signal": {
+  "split": "test_ood_signal",
+  "nodes": 1333,
+  "prediction_days": 104,
+  "node_days": 138632,
+  "removed_active": 16782,
+  "y7": {
+   "usable": 120732,
+   "censored": 1118,
+   "positives": 792,
+   "base_rate": 0.00655998409700825
+  },
+  "y14": {
+   "usable": 119619,
+   "censored": 2231,
+   "positives": 1572,
+   "base_rate": 0.013141724976801345
+  },
+  "y30": {
+   "usable": 117411,
+   "censored": 4439,
+   "positives": 3312,
+   "base_rate": 0.028208600557017655
+  },
+  "y60": {
+   "usable": 111991,
+   "censored": 9859,
+   "positives": 6346,
+   "base_rate": 0.056665267744729485
+  },
+  "rows_kept": 121850
+ },
+ "val_stress": {
+  "split": "val",
+  "nodes": 2595,
+  "prediction_days": 104,
+  "node_days": 269880,
+  "removed_active": 36041,
+  "y7": {
+   "usable": 231732,
+   "censored": 2107,
+   "positives": 1731,
+   "base_rate": 0.007469835844855264
+  },
+  "y14": {
+   "usable": 229644,
+   "censored": 4195,
+   "positives": 3419,
+   "base_rate": 0.01488826183135636
+  },
+  "y30": {
+   "usable": 225493,
+   "censored": 8346,
+   "positives": 7162,
+   "base_rate": 0.03176151809590542
+  },
+  "y60": {
+   "usable": 215385,
+   "censored": 18454,
+   "positives": 13803,
+   "base_rate": 0.06408524270492374
+  },
+  "rows_kept": 233839
+ }
+}

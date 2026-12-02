@@ -1,0 +1,1202 @@
+[
+ {
+  "feature": "otif_rate__last",
+  "family": "operational",
+  "source": "signals.otif_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "last",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "otif_rate__age",
+  "family": "operational",
+  "source": "signals.otif_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "otif_rate__z",
+  "family": "operational",
+  "source": "signals.otif_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "z",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "otif_rate__d30",
+  "family": "operational",
+  "source": "signals.otif_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "d30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "otif_rate__mean30",
+  "family": "operational",
+  "source": "signals.otif_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "otif_rate__mean90",
+  "family": "operational",
+  "source": "signals.otif_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "otif_rate__n90",
+  "family": "operational",
+  "source": "signals.otif_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "otif_rate__trend",
+  "family": "operational",
+  "source": "signals.otif_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "trend",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "otif_rate__never",
+  "family": "operational",
+  "source": "signals.otif_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "never",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "lead_time_dev_days__last",
+  "family": "operational",
+  "source": "signals.lead_time_dev_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "last",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "lead_time_dev_days__age",
+  "family": "operational",
+  "source": "signals.lead_time_dev_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "lead_time_dev_days__z",
+  "family": "operational",
+  "source": "signals.lead_time_dev_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "z",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "lead_time_dev_days__d30",
+  "family": "operational",
+  "source": "signals.lead_time_dev_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "d30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "lead_time_dev_days__mean30",
+  "family": "operational",
+  "source": "signals.lead_time_dev_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "lead_time_dev_days__mean90",
+  "family": "operational",
+  "source": "signals.lead_time_dev_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "lead_time_dev_days__n90",
+  "family": "operational",
+  "source": "signals.lead_time_dev_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "lead_time_dev_days__trend",
+  "family": "operational",
+  "source": "signals.lead_time_dev_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "trend",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "lead_time_dev_days__never",
+  "family": "operational",
+  "source": "signals.lead_time_dev_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "never",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "fulfil_cv__last",
+  "family": "operational",
+  "source": "signals.fulfil_cv",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "last",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "fulfil_cv__age",
+  "family": "operational",
+  "source": "signals.fulfil_cv",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "fulfil_cv__z",
+  "family": "operational",
+  "source": "signals.fulfil_cv",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "z",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "fulfil_cv__d30",
+  "family": "operational",
+  "source": "signals.fulfil_cv",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "d30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "fulfil_cv__mean30",
+  "family": "operational",
+  "source": "signals.fulfil_cv",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "fulfil_cv__mean90",
+  "family": "operational",
+  "source": "signals.fulfil_cv",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "fulfil_cv__n90",
+  "family": "operational",
+  "source": "signals.fulfil_cv",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "fulfil_cv__trend",
+  "family": "operational",
+  "source": "signals.fulfil_cv",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "trend",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "fulfil_cv__never",
+  "family": "operational",
+  "source": "signals.fulfil_cv",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "never",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "responsiveness_days__last",
+  "family": "operational",
+  "source": "signals.responsiveness_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "last",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "responsiveness_days__age",
+  "family": "operational",
+  "source": "signals.responsiveness_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "responsiveness_days__z",
+  "family": "operational",
+  "source": "signals.responsiveness_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "z",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "responsiveness_days__d30",
+  "family": "operational",
+  "source": "signals.responsiveness_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "d30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "responsiveness_days__mean30",
+  "family": "operational",
+  "source": "signals.responsiveness_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "responsiveness_days__mean90",
+  "family": "operational",
+  "source": "signals.responsiveness_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "responsiveness_days__n90",
+  "family": "operational",
+  "source": "signals.responsiveness_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "responsiveness_days__trend",
+  "family": "operational",
+  "source": "signals.responsiveness_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "trend",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "responsiveness_days__never",
+  "family": "operational",
+  "source": "signals.responsiveness_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "never",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "utilisation__last",
+  "family": "operational",
+  "source": "signals.utilisation",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "last",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "utilisation__age",
+  "family": "operational",
+  "source": "signals.utilisation",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "utilisation__z",
+  "family": "operational",
+  "source": "signals.utilisation",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "z",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "utilisation__d30",
+  "family": "operational",
+  "source": "signals.utilisation",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "d30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "utilisation__mean30",
+  "family": "operational",
+  "source": "signals.utilisation",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "utilisation__mean90",
+  "family": "operational",
+  "source": "signals.utilisation",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "utilisation__n90",
+  "family": "operational",
+  "source": "signals.utilisation",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "utilisation__trend",
+  "family": "operational",
+  "source": "signals.utilisation",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "trend",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "utilisation__never",
+  "family": "operational",
+  "source": "signals.utilisation",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "never",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "batch_reject_rate__last",
+  "family": "quality",
+  "source": "signals.batch_reject_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "last",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "batch_reject_rate__age",
+  "family": "quality",
+  "source": "signals.batch_reject_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "batch_reject_rate__z",
+  "family": "quality",
+  "source": "signals.batch_reject_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "z",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "batch_reject_rate__d30",
+  "family": "quality",
+  "source": "signals.batch_reject_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "d30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "batch_reject_rate__mean30",
+  "family": "quality",
+  "source": "signals.batch_reject_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "batch_reject_rate__mean90",
+  "family": "quality",
+  "source": "signals.batch_reject_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "batch_reject_rate__n90",
+  "family": "quality",
+  "source": "signals.batch_reject_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "batch_reject_rate__trend",
+  "family": "quality",
+  "source": "signals.batch_reject_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "trend",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "batch_reject_rate__never",
+  "family": "quality",
+  "source": "signals.batch_reject_rate",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "never",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "deviations__last",
+  "family": "quality",
+  "source": "signals.deviations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "last",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "deviations__age",
+  "family": "quality",
+  "source": "signals.deviations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "deviations__z",
+  "family": "quality",
+  "source": "signals.deviations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "z",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "deviations__d30",
+  "family": "quality",
+  "source": "signals.deviations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "d30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "deviations__mean30",
+  "family": "quality",
+  "source": "signals.deviations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "deviations__mean90",
+  "family": "quality",
+  "source": "signals.deviations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "deviations__n90",
+  "family": "quality",
+  "source": "signals.deviations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "deviations__trend",
+  "family": "quality",
+  "source": "signals.deviations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "trend",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "deviations__never",
+  "family": "quality",
+  "source": "signals.deviations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "never",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "open_investigations__last",
+  "family": "quality",
+  "source": "signals.open_investigations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "last",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "open_investigations__age",
+  "family": "quality",
+  "source": "signals.open_investigations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "open_investigations__z",
+  "family": "quality",
+  "source": "signals.open_investigations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "z",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "open_investigations__d30",
+  "family": "quality",
+  "source": "signals.open_investigations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "d30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "open_investigations__mean30",
+  "family": "quality",
+  "source": "signals.open_investigations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "open_investigations__mean90",
+  "family": "quality",
+  "source": "signals.open_investigations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "open_investigations__n90",
+  "family": "quality",
+  "source": "signals.open_investigations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "open_investigations__trend",
+  "family": "quality",
+  "source": "signals.open_investigations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "trend",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "open_investigations__never",
+  "family": "quality",
+  "source": "signals.open_investigations",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "never",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "release_delay_days__last",
+  "family": "quality",
+  "source": "signals.release_delay_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "last",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "release_delay_days__age",
+  "family": "quality",
+  "source": "signals.release_delay_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "release_delay_days__z",
+  "family": "quality",
+  "source": "signals.release_delay_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "z",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "release_delay_days__d30",
+  "family": "quality",
+  "source": "signals.release_delay_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "d30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "release_delay_days__mean30",
+  "family": "quality",
+  "source": "signals.release_delay_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "release_delay_days__mean90",
+  "family": "quality",
+  "source": "signals.release_delay_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "release_delay_days__n90",
+  "family": "quality",
+  "source": "signals.release_delay_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "release_delay_days__trend",
+  "family": "quality",
+  "source": "signals.release_delay_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "trend",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "release_delay_days__never",
+  "family": "quality",
+  "source": "signals.release_delay_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "never",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "credit_risk_score__last",
+  "family": "financial",
+  "source": "signals.credit_risk_score",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "last",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "credit_risk_score__age",
+  "family": "financial",
+  "source": "signals.credit_risk_score",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "credit_risk_score__z",
+  "family": "financial",
+  "source": "signals.credit_risk_score",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "z",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "credit_risk_score__d30",
+  "family": "financial",
+  "source": "signals.credit_risk_score",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "d30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "credit_risk_score__mean30",
+  "family": "financial",
+  "source": "signals.credit_risk_score",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "credit_risk_score__mean90",
+  "family": "financial",
+  "source": "signals.credit_risk_score",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "credit_risk_score__n90",
+  "family": "financial",
+  "source": "signals.credit_risk_score",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "credit_risk_score__trend",
+  "family": "financial",
+  "source": "signals.credit_risk_score",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "trend",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "credit_risk_score__never",
+  "family": "financial",
+  "source": "signals.credit_risk_score",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "never",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "payment_terms_stress_days__last",
+  "family": "financial",
+  "source": "signals.payment_terms_stress_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "last",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "payment_terms_stress_days__age",
+  "family": "financial",
+  "source": "signals.payment_terms_stress_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "payment_terms_stress_days__z",
+  "family": "financial",
+  "source": "signals.payment_terms_stress_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "z",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "payment_terms_stress_days__d30",
+  "family": "financial",
+  "source": "signals.payment_terms_stress_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "d30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "payment_terms_stress_days__mean30",
+  "family": "financial",
+  "source": "signals.payment_terms_stress_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "payment_terms_stress_days__mean90",
+  "family": "financial",
+  "source": "signals.payment_terms_stress_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "payment_terms_stress_days__n90",
+  "family": "financial",
+  "source": "signals.payment_terms_stress_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "payment_terms_stress_days__trend",
+  "family": "financial",
+  "source": "signals.payment_terms_stress_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "trend",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "payment_terms_stress_days__never",
+  "family": "financial",
+  "source": "signals.payment_terms_stress_days",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "never",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_trade_risk__last",
+  "family": "external_index",
+  "source": "signals trade_risk_index",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "last",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_trade_risk__d90",
+  "family": "external_index",
+  "source": "signals trade_risk_index",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "d90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_trade_risk__age",
+  "family": "external_index",
+  "source": "signals trade_risk_index",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_storm__prob",
+  "family": "external_forecast",
+  "source": "alerts_v2 storm/port forecasts",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "prob",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_storm__n_open",
+  "family": "external_forecast",
+  "source": "alerts_v2 storm/port forecasts",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n_open",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_storm__age",
+  "family": "external_forecast",
+  "source": "alerts_v2 storm/port forecasts",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_storm__revisions",
+  "family": "external_forecast",
+  "source": "alerts_v2 storm/port forecasts",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "revisions",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_storm__cancelled30",
+  "family": "external_forecast",
+  "source": "alerts_v2 storm/port forecasts",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "cancelled30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_port__prob",
+  "family": "external_forecast",
+  "source": "alerts_v2 storm/port forecasts",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "prob",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_port__n_open",
+  "family": "external_forecast",
+  "source": "alerts_v2 storm/port forecasts",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n_open",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_port__age",
+  "family": "external_forecast",
+  "source": "alerts_v2 storm/port forecasts",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "age",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_port__revisions",
+  "family": "external_forecast",
+  "source": "alerts_v2 storm/port forecasts",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "revisions",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "ext_port__cancelled30",
+  "family": "external_forecast",
+  "source": "alerts_v2 storm/port forecasts",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "cancelled30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_warning_letter__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_warning_letter__n180",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n180",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_form483__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_form483__n180",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n180",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_capa__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_capa__n180",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n180",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_qdev__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_qdev__n180",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n180",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_distress__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_distress__n180",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n180",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_disc_notice__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_disc_notice__n180",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n180",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_planned__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_planned__n180",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n180",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_allocation__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_allocation__n180",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n180",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_resolved__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_resolved__n180",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n180",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_rumour__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_rumour__n180",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n180",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_eventrep__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low: counts of post-onset reports about PAST events (node is eligible at t)"
+ },
+ {
+  "feature": "al_eventrep__n180",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n180",
+  "leakage_risk": "low: counts of post-onset reports about PAST events (node is eligible at t)"
+ },
+ {
+  "feature": "al_sources__n90",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_dups__n90",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n90",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_res_conf__mean180",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "mean180",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_region_vague__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "al_region_eventrep__n30",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "n30",
+  "leakage_risk": "low: counts of post-onset reports about PAST events (node is eligible at t)"
+ },
+ {
+  "feature": "al_days_since_leading",
+  "family": "alerts",
+  "source": "alerts_v2 (entity resolved from entity_text)",
+  "availability": "records with observation_time <= t; windows (t-W, t] on observation_time",
+  "transformation": "raw",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "net_is_api",
+  "family": "network",
+  "source": "nodes_v2 / nodes.headroom / links / products (static)",
+  "availability": "static, known at t",
+  "transformation": "raw",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "net_headroom",
+  "family": "network",
+  "source": "nodes_v2 / nodes.headroom / links / products (static)",
+  "availability": "static, known at t",
+  "transformation": "raw",
+  "leakage_risk": "medium: declared headroom also drives the hidden capacity-pressure factor"
+ },
+ {
+  "feature": "net_n_links",
+  "family": "network",
+  "source": "nodes_v2 / nodes.headroom / links / products (static)",
+  "availability": "static, known at t",
+  "transformation": "raw",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "net_n_partners",
+  "family": "network",
+  "source": "nodes_v2 / nodes.headroom / links / products (static)",
+  "availability": "static, known at t",
+  "transformation": "raw",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "net_n_single_source",
+  "family": "network",
+  "source": "nodes_v2 / nodes.headroom / links / products (static)",
+  "availability": "static, known at t",
+  "transformation": "raw",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "net_sterile_share",
+  "family": "network",
+  "source": "nodes_v2 / nodes.headroom / links / products (static)",
+  "availability": "static, known at t",
+  "transformation": "raw",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "net_n_sisters",
+  "family": "network",
+  "source": "nodes_v2 / nodes.headroom / links / products (static)",
+  "availability": "static, known at t",
+  "transformation": "raw",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "net_n_region_nodes",
+  "family": "network",
+  "source": "nodes_v2 / nodes.headroom / links / products (static)",
+  "availability": "static, known at t",
+  "transformation": "raw",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "tier",
+  "family": "network",
+  "source": "nodes_v2 / nodes.headroom / links / products (static)",
+  "availability": "static, known at t",
+  "transformation": "raw",
+  "leakage_risk": "low"
+ },
+ {
+  "feature": "region",
+  "family": "network",
+  "source": "nodes_v2 / nodes.headroom / links / products (static)",
+  "availability": "static, known at t",
+  "transformation": "raw",
+  "leakage_risk": "low"
+ }
+]

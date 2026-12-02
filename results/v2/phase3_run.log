@@ -1,0 +1,126 @@
+[     63s] fit H7 rf_100 rows=300000 49s
+[    106s] fit H7 lgb_l31 rows=588440 40s
+[    163s] fit H7 lgb_l63 rows=588440 54s
+[    174s] H7 base_rate      base_rate  val AUROC 0.605 AUPRC 0.0097 LL 0.0433 ECE 0.0001 cal=raw stress AUPRC 0.0097
+[    188s] H7 logistic       lr_C0.1    val AUROC 0.723 AUPRC 0.1136 LL 0.0390 ECE 0.0005 cal=raw stress AUPRC 0.0209
+[    203s] H7 hgb            hgb_l31    val AUROC 0.724 AUPRC 0.0738 LL 0.0394 ECE 0.0008 cal=raw stress AUPRC 0.0219
+[    218s] H7 random_forest  rf_100     val AUROC 0.713 AUPRC 0.1004 LL 0.0397 ECE 0.0012 cal=raw stress AUPRC 0.0213
+[    238s] H7 lightgbm       lgb_l63    val AUROC 0.706 AUPRC 0.1130 LL 0.0395 ECE 0.0010 cal=raw stress AUPRC 0.0179
+[    239s] H7 SELECTED logistic mean ranks {'logistic': 1.5, 'hgb': 1.875, 'lightgbm': 2.625}
+[    274s] fit H14 lr_C0.01 rows=577897 34s
+[    297s] fit H14 lr_C0.1 rows=577897 22s
+[    323s] fit H14 lr_C1.0 rows=577897 24s
+[    354s] fit H14 hgb_l31 rows=577897 31s
+[    388s] fit H14 hgb_l63 rows=577897 31s
+[    432s] fit H14 rf_100 rows=294602 42s
+[    471s] fit H14 lgb_l31 rows=577897 36s
+[    520s] fit H14 lgb_l63 rows=577897 46s
+[    529s] H14 base_rate      base_rate  val AUROC 0.605 AUPRC 0.0192 LL 0.0761 ECE 0.0001 cal=raw stress AUPRC 0.0192
+[    542s] H14 logistic       lr_C0.1    val AUROC 0.700 AUPRC 0.1124 LL 0.0704 ECE 0.0007 cal=raw stress AUPRC 0.0389
+[    558s] H14 hgb            hgb_l31    val AUROC 0.702 AUPRC 0.0858 LL 0.0707 ECE 0.0007 cal=raw stress AUPRC 0.0428
+[    573s] H14 random_forest  rf_100     val AUROC 0.699 AUPRC 0.0995 LL 0.0711 ECE 0.0013 cal=platt stress AUPRC 0.0401
+[    592s] H14 lightgbm       lgb_l63    val AUROC 0.696 AUPRC 0.1171 LL 0.0704 ECE 0.0013 cal=raw stress AUPRC 0.0429
+[    595s] H14 SELECTED hgb mean ranks {'logistic': 2.375, 'hgb': 2.25, 'random_forest': 3.0, 'lightgbm': 2.375}
+[    628s] fit H30 lr_C0.01 rows=567472 32s
+[    651s] fit H30 lr_C0.1 rows=567472 22s
+[    674s] fit H30 lr_C1.0 rows=567472 21s
+[    751s] fit H30 hgb_l31 rows=567472 76s
+[    857s] fit H30 hgb_l63 rows=567472 99s
+[    907s] fit H30 rf_100 rows=289342 41s
+[    946s] fit H30 lgb_l31 rows=567472 36s
+[    993s] fit H30 lgb_l63 rows=567472 44s
+[   1003s] H30 base_rate      base_rate  val AUROC 0.606 AUPRC 0.0410 LL 0.1380 ECE 0.0002 cal=raw stress AUPRC 0.0410
+[   1016s] H30 logistic       lr_C0.1    val AUROC 0.682 AUPRC 0.1278 LL 0.1305 ECE 0.0010 cal=raw stress AUPRC 0.0732
+[   1042s] H30 hgb            hgb_l31    val AUROC 0.679 AUPRC 0.1169 LL 0.1310 ECE 0.0019 cal=raw stress AUPRC 0.0794
+[   1057s] H30 random_forest  rf_100     val AUROC 0.682 AUPRC 0.1073 LL 0.1316 ECE 0.0033 cal=raw stress AUPRC 0.0735
+[   1075s] H30 lightgbm       lgb_l63    val AUROC 0.679 AUPRC 0.1332 LL 0.1305 ECE 0.0020 cal=raw stress AUPRC 0.0783
+[   1079s] H30 SELECTED lightgbm mean ranks {'logistic': 2.0, 'hgb': 2.125, 'lightgbm': 1.875}
+[   1116s] fit H60 lr_C0.01 rows=547042 36s
+[   1139s] fit H60 lr_C0.1 rows=547042 22s
+[   1165s] fit H60 lr_C1.0 rows=547042 24s
+[   1240s] fit H60 hgb_l31 rows=547042 75s
+[   1343s] fit H60 hgb_l63 rows=547042 95s
+[   1389s] fit H60 rf_100 rows=278967 38s
+[   1425s] fit H60 lgb_l31 rows=547042 34s
+[   1472s] fit H60 lgb_l63 rows=547042 44s
+[   1481s] H60 base_rate      base_rate  val AUROC 0.608 AUPRC 0.0822 LL 0.2324 ECE 0.0012 cal=raw stress AUPRC 0.0822
+[   1492s] H60 logistic       lr_C0.01   val AUROC 0.671 AUPRC 0.1799 LL 0.2219 ECE 0.0024 cal=raw stress AUPRC 0.1286
+[   1515s] H60 hgb            hgb_l31    val AUROC 0.666 AUPRC 0.1760 LL 0.2231 ECE 0.0037 cal=raw stress AUPRC 0.1388
+[   1529s] H60 random_forest  rf_100     val AUROC 0.668 AUPRC 0.1646 LL 0.2245 ECE 0.0062 cal=raw stress AUPRC 0.1358
+[   1546s] H60 lightgbm       lgb_l63    val AUROC 0.666 AUPRC 0.1828 LL 0.2226 ECE 0.0042 cal=raw stress AUPRC 0.1396
+[   1547s] H60 SELECTED logistic mean ranks {'logistic': 1.875, 'hgb': 2.25, 'lightgbm': 1.875}
+[   1650s] eval test H7 base_rate:0.0093/0.613 logistic:0.1034/0.731 hgb:0.0718/0.735 random_forest:0.0899/0.721 lightgbm:0.1039/0.719
+[   1738s] eval test H14 base_rate:0.0186/0.614 logistic:0.1042/0.711 hgb:0.0866/0.714 random_forest:0.0959/0.706 lightgbm:0.1103/0.706
+[   1830s] eval test H30 base_rate:0.0396/0.614 logistic:0.1269/0.691 hgb:0.1191/0.688 random_forest:0.1084/0.690 lightgbm:0.1309/0.690
+[   1915s] eval test H60 base_rate:0.0794/0.615 logistic:0.1822/0.678 hgb:0.1815/0.679 random_forest:0.1707/0.678 lightgbm:0.1852/0.679
+[   1941s] eval test_ood_severe H7 base_rate:0.0159/0.595 logistic:0.1060/0.704 hgb:0.0841/0.704 random_forest:0.1027/0.700 lightgbm:0.1232/0.689
+[   1962s] eval test_ood_severe H14 base_rate:0.0316/0.595 logistic:0.1228/0.689 hgb:0.1161/0.692 random_forest:0.1253/0.689 lightgbm:0.1366/0.687
+[   1985s] eval test_ood_severe H30 base_rate:0.0670/0.596 logistic:0.1607/0.668 hgb:0.1580/0.664 random_forest:0.1513/0.667 lightgbm:0.1669/0.665
+[   2007s] eval test_ood_severe H60 base_rate:0.1311/0.597 logistic:0.2414/0.660 hgb:0.2376/0.653 random_forest:0.2265/0.657 lightgbm:0.2410/0.652
+[   2056s] eval test_ood_network H7 base_rate:0.0102/0.614 logistic:0.1089/0.735 hgb:0.0737/0.737 random_forest:0.0989/0.722 lightgbm:0.1115/0.707
+[   2102s] eval test_ood_network H14 base_rate:0.0204/0.614 logistic:0.1180/0.720 hgb:0.0976/0.715 random_forest:0.1133/0.709 lightgbm:0.1214/0.704
+[   2149s] eval test_ood_network H30 base_rate:0.0434/0.616 logistic:0.1401/0.700 hgb:0.1328/0.690 random_forest:0.1243/0.694 lightgbm:0.1446/0.688
+[   2193s] eval test_ood_network H60 base_rate:0.0864/0.618 logistic:0.1994/0.686 hgb:0.1991/0.679 random_forest:0.1835/0.680 lightgbm:0.2021/0.677
+[   2222s] eval test_ood_noise H7 base_rate:0.0096/0.584 logistic:0.1006/0.676 hgb:0.0809/0.683 random_forest:0.0929/0.681 lightgbm:0.1021/0.666
+[   2248s] eval test_ood_noise H14 base_rate:0.0193/0.585 logistic:0.0969/0.663 hgb:0.0874/0.666 random_forest:0.0936/0.659 lightgbm:0.1030/0.653
+[   2274s] eval test_ood_noise H30 base_rate:0.0412/0.587 logistic:0.1150/0.648 hgb:0.1100/0.646 random_forest:0.1040/0.647 lightgbm:0.1176/0.643
+[   2298s] eval test_ood_noise H60 base_rate:0.0827/0.588 logistic:0.1662/0.638 hgb:0.1664/0.639 random_forest:0.1578/0.638 lightgbm:0.1679/0.639
+[   2326s] eval test_ood_signal H7 base_rate:0.0085/0.606 logistic:0.0852/0.700 hgb:0.0701/0.696 random_forest:0.0751/0.690 lightgbm:0.0896/0.673
+[   2352s] eval test_ood_signal H14 base_rate:0.0171/0.606 logistic:0.0875/0.683 hgb:0.0730/0.682 random_forest:0.0769/0.675 lightgbm:0.0919/0.670
+[   2378s] eval test_ood_signal H30 base_rate:0.0365/0.607 logistic:0.1043/0.667 hgb:0.0983/0.659 random_forest:0.0895/0.661 lightgbm:0.1123/0.659
+[   2405s] eval test_ood_signal H60 base_rate:0.0728/0.608 logistic:0.1525/0.655 hgb:0.1520/0.647 random_forest:0.1412/0.653 lightgbm:0.1573/0.648
+[   2407s] ablation H7 A_base_rate                                   test AUPRC 0.0093 AUROC 0.613
+[   2433s] fit H7 abl_H_all rows=588440 26s
+[   2440s] ablation H7 H_all                                         test AUPRC 0.0718 AUROC 0.735
+[   2461s] fit H7 abl_L_all_minus_alerts rows=588440 21s
+[   2468s] ablation H7 L_all_minus_alerts                            test AUPRC 0.0592 AUROC 0.716
+[   2485s] fit H7 abl_N_numeric_plus_network_no_alerts_no_forecasts rows=588440 17s
+[   2489s] ablation H7 N_numeric_plus_network_no_alerts_no_forecasts test AUPRC 0.0133 AUROC 0.661
+[   2492s] fit H7 abl_B_network rows=588440 3s
+[   2495s] ablation H7 B_network                                     test AUPRC 0.0100 AUROC 0.620
+[   2529s] ablation H14 A_base_rate                                   test AUPRC 0.0186 AUROC 0.614
+[   2560s] fit H14 abl_H_all rows=577897 31s
+[   2569s] ablation H14 H_all                                         test AUPRC 0.0866 AUROC 0.714
+[   2597s] fit H14 abl_L_all_minus_alerts rows=577897 28s
+[   2606s] ablation H14 L_all_minus_alerts                            test AUPRC 0.0647 AUROC 0.697
+[   2628s] fit H14 abl_N_numeric_plus_network_no_alerts_no_forecasts rows=577897 22s
+[   2632s] ablation H14 N_numeric_plus_network_no_alerts_no_forecasts test AUPRC 0.0253 AUROC 0.660
+[   2637s] fit H14 abl_B_network rows=577897 4s
+[   2640s] ablation H14 B_network                                     test AUPRC 0.0198 AUROC 0.618
+[   2674s] ablation H30 A_base_rate                                   test AUPRC 0.0396 AUROC 0.614
+[   2684s] fit H30 abl_B_network rows=567472 9s
+[   2689s] ablation H30 B_network                                     test AUPRC 0.0429 AUROC 0.625
+[   2699s] fit H30 abl_C_operational rows=567472 9s
+[   2700s] ablation H30 C_operational                                 test AUPRC 0.0488 AUROC 0.636
+[   2725s] fit H30 abl_D_quality_financial rows=567472 25s
+[   2728s] ablation H30 D_quality_financial                           test AUPRC 0.0490 AUROC 0.641
+[   2739s] fit H30 abl_E_external rows=567472 11s
+[   2742s] ablation H30 E_external                                    test AUPRC 0.0519 AUROC 0.527
+[   2754s] fit H30 abl_F_alerts rows=567472 13s
+[   2757s] ablation H30 F_alerts                                      test AUPRC 0.0861 AUROC 0.617
+[   2792s] fit H30 abl_G_numeric_signals rows=567472 36s
+[   2795s] ablation H30 G_numeric_signals                             test AUPRC 0.0824 AUROC 0.677
+[   2869s] fit H30 abl_H_all rows=567472 74s
+[   2885s] ablation H30 H_all                                         test AUPRC 0.1191 AUROC 0.688
+[   2959s] fit H30 abl_I_all_minus_network rows=567472 74s
+[   2965s] ablation H30 I_all_minus_network                           test AUPRC 0.1206 AUROC 0.690
+[   3011s] fit H30 abl_J_all_minus_quality_financial rows=567472 47s
+[   3022s] ablation H30 J_all_minus_quality_financial                 test AUPRC 0.1186 AUROC 0.682
+[   3090s] fit H30 abl_K_all_minus_external rows=567472 68s
+[   3104s] ablation H30 K_all_minus_external                          test AUPRC 0.0979 AUROC 0.664
+[   3169s] fit H30 abl_L_all_minus_alerts rows=567472 65s
+[   3185s] ablation H30 L_all_minus_alerts                            test AUPRC 0.0801 AUROC 0.673
+[   3240s] fit H30 abl_N_numeric_plus_network_no_alerts_no_forecasts rows=567472 55s
+[   3252s] ablation H30 N_numeric_plus_network_no_alerts_no_forecasts test AUPRC 0.0532 AUROC 0.656
+[   3341s] ablation H60 A_base_rate                                   test AUPRC 0.0794 AUROC 0.615
+[   3417s] fit H60 abl_H_all rows=547042 77s
+[   3433s] ablation H60 H_all                                         test AUPRC 0.1815 AUROC 0.679
+[   3491s] fit H60 abl_L_all_minus_alerts rows=547042 58s
+[   3506s] ablation H60 L_all_minus_alerts                            test AUPRC 0.1214 AUROC 0.665
+[   3559s] fit H60 abl_N_numeric_plus_network_no_alerts_no_forecasts rows=547042 52s
+[   3572s] ablation H60 N_numeric_plus_network_no_alerts_no_forecasts test AUPRC 0.1041 AUROC 0.655
+[   3580s] fit H60 abl_B_network rows=547042 9s
+[   3585s] ablation H60 B_network                                     test AUPRC 0.0837 AUROC 0.620
+[   3654s] fit H30 chrono_hgb rows=283082 37s
+[   3660s] chronological 0.13882343007714362
+[   3990s] done
