@@ -1,0 +1,7 @@
+[     3s] horizon consistency 0.01943583862519898
+[   639s] main done 200
+[  3126s] ablations done 1020 failures 0
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1396: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+[  4411s] ood done 320
+[  4412s] done

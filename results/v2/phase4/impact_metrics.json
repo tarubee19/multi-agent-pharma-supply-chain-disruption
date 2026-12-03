@@ -1,0 +1,6461 @@
+{
+ "dataset": {
+  "train": {
+   "split": "train",
+   "onsets": 8740,
+   "onsets_with_prediction_rows": 8617,
+   "excluded_no_row": 123,
+   "rows": 68759,
+   "by_type": {
+    "quality_failure": 2958,
+    "api_shortage": 1782,
+    "natural_disaster": 1375,
+    "logistics_disruption": 1160,
+    "regulatory_action": 800,
+    "discontinuation": 665
+   },
+   "by_tier": {
+    "manufacturer": 6244,
+    "api_supplier": 2492
+   },
+   "multi_event_same_day": 5
+  },
+  "val": {
+   "split": "val",
+   "onsets": 1754,
+   "onsets_with_prediction_rows": 1731,
+   "excluded_no_row": 23,
+   "rows": 13803,
+   "by_type": {
+    "quality_failure": 561,
+    "api_shortage": 371,
+    "natural_disaster": 289,
+    "logistics_disruption": 198,
+    "regulatory_action": 197,
+    "discontinuation": 138
+   },
+   "by_tier": {
+    "manufacturer": 1239,
+    "api_supplier": 514
+   },
+   "multi_event_same_day": 0
+  },
+  "test": {
+   "split": "test",
+   "onsets": 1656,
+   "onsets_with_prediction_rows": 1639,
+   "excluded_no_row": 17,
+   "rows": 13149,
+   "by_type": {
+    "quality_failure": 550,
+    "api_shortage": 334,
+    "natural_disaster": 248,
+    "logistics_disruption": 227,
+    "regulatory_action": 168,
+    "discontinuation": 129
+   },
+   "by_tier": {
+    "manufacturer": 1202,
+    "api_supplier": 454
+   },
+   "multi_event_same_day": 2
+  },
+  "test_ood_severe": {
+   "split": "test_ood_severe",
+   "onsets": 1380,
+   "onsets_with_prediction_rows": 1351,
+   "excluded_no_row": 29,
+   "rows": 10572,
+   "by_type": {
+    "quality_failure": 450,
+    "api_shortage": 330,
+    "natural_disaster": 207,
+    "logistics_disruption": 194,
+    "discontinuation": 110,
+    "regulatory_action": 89
+   },
+   "by_tier": {
+    "manufacturer": 925,
+    "api_supplier": 454
+   },
+   "multi_event_same_day": 2
+  },
+  "test_ood_network": {
+   "split": "test_ood_network",
+   "onsets": 1682,
+   "onsets_with_prediction_rows": 1655,
+   "excluded_no_row": 27,
+   "rows": 13174,
+   "by_type": {
+    "quality_failure": 621,
+    "api_shortage": 278,
+    "logistics_disruption": 237,
+    "natural_disaster": 231,
+    "regulatory_action": 168,
+    "discontinuation": 147
+   },
+   "by_tier": {
+    "manufacturer": 1296,
+    "api_supplier": 386
+   },
+   "multi_event_same_day": 1
+  },
+  "test_ood_noise": {
+   "split": "test_ood_noise",
+   "onsets": 928,
+   "onsets_with_prediction_rows": 917,
+   "excluded_no_row": 11,
+   "rows": 7353,
+   "by_type": {
+    "quality_failure": 293,
+    "api_shortage": 205,
+    "natural_disaster": 172,
+    "logistics_disruption": 114,
+    "regulatory_action": 77,
+    "discontinuation": 67
+   },
+   "by_tier": {
+    "manufacturer": 626,
+    "api_supplier": 302
+   },
+   "multi_event_same_day": 0
+  },
+  "test_ood_signal": {
+   "split": "test_ood_signal",
+   "onsets": 808,
+   "onsets_with_prediction_rows": 792,
+   "excluded_no_row": 16,
+   "rows": 6346,
+   "by_type": {
+    "quality_failure": 263,
+    "api_shortage": 166,
+    "natural_disaster": 130,
+    "regulatory_action": 93,
+    "logistics_disruption": 87,
+    "discontinuation": 69
+   },
+   "by_tier": {
+    "manufacturer": 573,
+    "api_supplier": 234
+   },
+   "multi_event_same_day": 0
+  }
+ },
+ "type": {
+  "val_log_loss": {
+   "historical": {
+    "manufacturer": 1.4444703260272345,
+    "api_supplier": 0.593863540738396,
+    "all": 1.1943496710809496
+   },
+   "logistic_C0.01": {
+    "manufacturer": 1.1933924505531177,
+    "api_supplier": 0.5532927259443926,
+    "all": 1.0051713299142726
+   },
+   "logistic_C0.1": {
+    "manufacturer": 1.194232450907545,
+    "api_supplier": 0.5562546986559971,
+    "all": 1.006635295566102
+   },
+   "hgb": {
+    "manufacturer": 1.2055333144267517,
+    "api_supplier": 0.5621083485414553,
+    "all": 1.0163344076470777
+   }
+  },
+  "selected": "logistic_C0.01",
+  "test": {
+   "historical": {
+    "log_loss": 1.1939896780532144,
+    "brier": 0.6246760241130404,
+    "accuracy": 0.5332519829164124,
+    "per_class": {
+     "quality_failure": {
+      "support": 543.0,
+      "precision": 0.45707070707070707,
+      "recall": 1.0,
+      "mean_p": 0.34351512111613297,
+      "freq": 0.33129957291031115
+     },
+     "regulatory_action": {
+      "support": 165.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.09291512874893003,
+      "freq": 0.10067114093959731
+     },
+     "api_shortage": {
+      "support": 331.0,
+      "precision": 0.7339246119733924,
+      "recall": 1.0,
+      "mean_p": 0.19704338154716794,
+      "freq": 0.20195241000610129
+     },
+     "natural_disaster": {
+      "support": 246.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.15525926975940332,
+      "freq": 0.150091519219036
+     },
+     "logistics_disruption": {
+      "support": 225.00000000000003,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.1336611801394621,
+      "freq": 0.13727882855399634
+     },
+     "discontinuation": {
+      "support": 129.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.07760591868890354,
+      "freq": 0.0787065283709579
+     }
+    },
+    "confusion": {
+     "api_shortage": {
+      "api_shortage": 331.0,
+      "quality_failure": 0.0
+     },
+     "discontinuation": {
+      "api_shortage": 0.0,
+      "quality_failure": 129.0
+     },
+     "logistics_disruption": {
+      "api_shortage": 0.0,
+      "quality_failure": 225.0
+     },
+     "natural_disaster": {
+      "api_shortage": 120.0,
+      "quality_failure": 126.0
+     },
+     "quality_failure": {
+      "api_shortage": 0.0,
+      "quality_failure": 543.0
+     },
+     "regulatory_action": {
+      "api_shortage": 0.0,
+      "quality_failure": 165.0
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "log_loss": 1.4270369077687262,
+      "brier": 0.713312303840871,
+      "accuracy": 0.45707070707070707,
+      "per_class": {
+       "quality_failure": {
+        "support": 543.0,
+        "precision": 0.45707070707070707,
+        "recall": 1.0,
+        "mean_p": 0.47392363931762793,
+        "freq": 0.45707070707070707
+       },
+       "regulatory_action": {
+        "support": 165.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.12818846466287567,
+        "freq": 0.1388888888888889
+       },
+       "natural_disaster": {
+        "support": 126.00000000000001,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.10641754670999187,
+        "freq": 0.10606060606060606
+       },
+       "logistics_disruption": {
+        "support": 225.00000000000003,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.1844029244516653,
+        "freq": 0.1893939393939394
+       },
+       "discontinuation": {
+        "support": 129.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.10706742485783914,
+        "freq": 0.10858585858585859
+       }
+      },
+      "confusion": {
+       "discontinuation": {
+        "quality_failure": 129.0
+       },
+       "logistics_disruption": {
+        "quality_failure": 225.0
+       },
+       "natural_disaster": {
+        "quality_failure": 126.0
+       },
+       "quality_failure": {
+        "quality_failure": 543.0
+       },
+       "regulatory_action": {
+        "quality_failure": 165.0
+       }
+      }
+     },
+     "api_supplier": {
+      "log_loss": 0.5801091705099147,
+      "brier": 0.3911950921470474,
+      "accuracy": 0.7339246119733923,
+      "per_class": {
+       "api_shortage": {
+        "support": 331.0,
+        "precision": 0.7339246119733924,
+        "recall": 1.0,
+        "mean_p": 0.7160844841592199,
+        "freq": 0.7339246119733923
+       },
+       "natural_disaster": {
+        "support": 120.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.2839155158407798,
+        "freq": 0.26607538802660746
+       }
+      },
+      "confusion": {
+       "api_shortage": {
+        "api_shortage": 331.0
+       },
+       "natural_disaster": {
+        "api_shortage": 120.0
+       }
+      }
+     }
+    },
+    "reliability_ovr": {
+     "quality_failure": [],
+     "regulatory_action": [],
+     "api_shortage": [],
+     "natural_disaster": [
+      {
+       "mean_p": 0.15525926975940332,
+       "obs": 0.150091519219036,
+       "n": 13149
+      }
+     ],
+     "logistics_disruption": [],
+     "discontinuation": []
+    }
+   },
+   "logistic_C0.01": {
+    "log_loss": 1.0074769470066738,
+    "brier": 0.5322993924669522,
+    "accuracy": 0.6132327590381282,
+    "per_class": {
+     "quality_failure": {
+      "support": 543.0,
+      "precision": 0.5220621785913718,
+      "recall": 0.933975708146979,
+      "mean_p": 0.34205156117811225,
+      "freq": 0.33129957291031115
+     },
+     "regulatory_action": {
+      "support": 165.0,
+      "precision": 0.45807074507833,
+      "recall": 0.16659211159211157,
+      "mean_p": 0.09646433540842132,
+      "freq": 0.10067114093959731
+     },
+     "api_shortage": {
+      "support": 331.0,
+      "precision": 0.753893466108062,
+      "recall": 0.9936639812017455,
+      "mean_p": 0.19644756877693278,
+      "freq": 0.20195241000610129
+     },
+     "natural_disaster": {
+      "support": 246.0,
+      "precision": 0.8616305160807779,
+      "recall": 0.09105691056910567,
+      "mean_p": 0.15430710216038554,
+      "freq": 0.150091519219036
+     },
+     "logistics_disruption": {
+      "support": 225.00000000000003,
+      "precision": 0.7583515501168128,
+      "recall": 0.17804409171075836,
+      "mean_p": 0.13111670459339028,
+      "freq": 0.13727882855399634
+     },
+     "discontinuation": {
+      "support": 129.0,
+      "precision": 0.8553495558130553,
+      "recall": 0.6130952380952381,
+      "mean_p": 0.0796127278827579,
+      "freq": 0.0787065283709579
+     }
+    },
+    "confusion": {
+     "api_shortage": {
+      "api_shortage": 328.90277777777777,
+      "discontinuation": 0.0,
+      "logistics_disruption": 0.0,
+      "natural_disaster": 2.0972222222222223,
+      "quality_failure": 0.0,
+      "regulatory_action": 0.0
+     },
+     "discontinuation": {
+      "api_shortage": 0.0,
+      "discontinuation": 79.08928571428571,
+      "logistics_disruption": 1.1111111111111112,
+      "natural_disaster": 0.0,
+      "quality_failure": 47.632936507936506,
+      "regulatory_action": 1.1666666666666665
+     },
+     "logistics_disruption": {
+      "api_shortage": 0.0,
+      "discontinuation": 2.3472222222222223,
+      "logistics_disruption": 40.05992063492064,
+      "natural_disaster": 0.5833333333333333,
+      "quality_failure": 175.12857142857143,
+      "regulatory_action": 6.8809523809523805
+     },
+     "natural_disaster": {
+      "api_shortage": 107.36944444444444,
+      "discontinuation": 0.0,
+      "logistics_disruption": 2.236111111111111,
+      "natural_disaster": 22.4,
+      "quality_failure": 109.38333333333333,
+      "regulatory_action": 4.611111111111111
+     },
+     "quality_failure": {
+      "api_shortage": 0.0,
+      "discontinuation": 9.569444444444445,
+      "logistics_disruption": 5.740079365079365,
+      "natural_disaster": 0.6805555555555556,
+      "quality_failure": 507.1488095238095,
+      "regulatory_action": 19.86111111111111
+     },
+     "regulatory_action": {
+      "api_shortage": 0.0,
+      "discontinuation": 1.4583333333333333,
+      "logistics_disruption": 3.6777777777777776,
+      "natural_disaster": 0.2361111111111111,
+      "quality_failure": 132.14007936507937,
+      "regulatory_action": 27.48769841269841
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "log_loss": 1.1857363013938174,
+      "brier": 0.5991846209902357,
+      "accuracy": 0.5585481134092244,
+      "per_class": {
+       "quality_failure": {
+        "support": 543.0,
+        "precision": 0.5220621785913718,
+        "recall": 0.933975708146979,
+        "mean_p": 0.4719044686623955,
+        "freq": 0.45707070707070707
+       },
+       "regulatory_action": {
+        "support": 165.0,
+        "precision": 0.45807074507833,
+        "recall": 0.16659211159211157,
+        "mean_p": 0.13308505533198867,
+        "freq": 0.1388888888888889
+       },
+       "natural_disaster": {
+        "support": 126.00000000000001,
+        "precision": 0.8668967217155533,
+        "recall": 0.07753527336860667,
+        "mean_p": 0.10428190712648548,
+        "freq": 0.10606060606060606
+       },
+       "logistics_disruption": {
+        "support": 225.00000000000003,
+        "precision": 0.7583515501168128,
+        "recall": 0.17804409171075836,
+        "mean_p": 0.18089249059643656,
+        "freq": 0.1893939393939394
+       },
+       "discontinuation": {
+        "support": 129.0,
+        "precision": 0.8553495558130553,
+        "recall": 0.6130952380952381,
+        "mean_p": 0.10983607828269375,
+        "freq": 0.10858585858585859
+       }
+      },
+      "confusion": {
+       "discontinuation": {
+        "discontinuation": 79.08928571428571,
+        "logistics_disruption": 1.1111111111111112,
+        "natural_disaster": 0.0,
+        "quality_failure": 47.632936507936506,
+        "regulatory_action": 1.1666666666666665
+       },
+       "logistics_disruption": {
+        "discontinuation": 2.3472222222222223,
+        "logistics_disruption": 40.05992063492064,
+        "natural_disaster": 0.5833333333333333,
+        "quality_failure": 175.12857142857143,
+        "regulatory_action": 6.8809523809523805
+       },
+       "natural_disaster": {
+        "discontinuation": 0.0,
+        "logistics_disruption": 2.236111111111111,
+        "natural_disaster": 9.769444444444444,
+        "quality_failure": 109.38333333333333,
+        "regulatory_action": 4.611111111111111
+       },
+       "quality_failure": {
+        "discontinuation": 9.569444444444445,
+        "logistics_disruption": 5.740079365079365,
+        "natural_disaster": 0.6805555555555556,
+        "quality_failure": 507.1488095238095,
+        "regulatory_action": 19.86111111111111
+       },
+       "regulatory_action": {
+        "discontinuation": 1.4583333333333333,
+        "logistics_disruption": 3.6777777777777776,
+        "natural_disaster": 0.2361111111111111,
+        "quality_failure": 132.14007936507937,
+        "regulatory_action": 27.48769841269841
+       }
+      }
+     },
+     "api_supplier": {
+      "log_loss": 0.5379157208161492,
+      "brier": 0.3561139124544004,
+      "accuracy": 0.757280118255728,
+      "per_class": {
+       "api_shortage": {
+        "support": 331.0,
+        "precision": 0.753893466108062,
+        "recall": 0.9936639812017455,
+        "mean_p": 0.7139192133600726,
+        "freq": 0.7339246119733923
+       },
+       "natural_disaster": {
+        "support": 120.0,
+        "precision": 0.8576009053187477,
+        "recall": 0.10525462962962963,
+        "mean_p": 0.2860807866399271,
+        "freq": 0.26607538802660746
+       }
+      },
+      "confusion": {
+       "api_shortage": {
+        "api_shortage": 328.90277777777777,
+        "natural_disaster": 2.0972222222222223
+       },
+       "natural_disaster": {
+        "api_shortage": 107.36944444444444,
+        "natural_disaster": 12.630555555555555
+       }
+      }
+     }
+    },
+    "reliability_ovr": {
+     "quality_failure": [
+      {
+       "mean_p": 0.0277672684426715,
+       "obs": 0.027236349044339206,
+       "n": 4876
+      },
+      {
+       "mean_p": 0.3394391289830348,
+       "obs": 0.3211574826217807,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.4254443369625848,
+       "obs": 0.4143611824038364,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.47888798558023626,
+       "obs": 0.4609868315814302,
+       "n": 1181
+      },
+      {
+       "mean_p": 0.526246834657076,
+       "obs": 0.4868684778109409,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.5707075159591629,
+       "obs": 0.5286558486755012,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.6203927533947612,
+       "obs": 0.6369820194888628,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.7017601828490393,
+       "obs": 0.6955427648806559,
+       "n": 1182
+      }
+     ],
+     "regulatory_action": [
+      {
+       "mean_p": 0.005302174915902785,
+       "obs": 0.002650050466178443,
+       "n": 4876
+      },
+      {
+       "mean_p": 0.056132507775356486,
+       "obs": 0.060760915200016474,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.0751566390142933,
+       "obs": 0.0771979870720048,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.09139109847594729,
+       "obs": 0.08469976100912024,
+       "n": 1181
+      },
+      {
+       "mean_p": 0.1102926265951237,
+       "obs": 0.11608514314252165,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.13855782262593197,
+       "obs": 0.1621745407210793,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.19300931252757947,
+       "obs": 0.22985431148831242,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.3886186543774373,
+       "obs": 0.3804809587807563,
+       "n": 1182
+      }
+     ],
+     "api_shortage": [
+      {
+       "mean_p": 0.023326511467535106,
+       "obs": 0.0239780644701438,
+       "n": 9917
+      },
+      {
+       "mean_p": 0.6585151594636125,
+       "obs": 0.7091588649394005,
+       "n": 462
+      },
+      {
+       "mean_p": 0.695480813886095,
+       "obs": 0.6813186028918482,
+       "n": 461
+      },
+      {
+       "mean_p": 0.722527393271686,
+       "obs": 0.7182090310920335,
+       "n": 462
+      },
+      {
+       "mean_p": 0.74544015802806,
+       "obs": 0.7541966006658489,
+       "n": 462
+      },
+      {
+       "mean_p": 0.7680312366369916,
+       "obs": 0.8245423892100192,
+       "n": 461
+      },
+      {
+       "mean_p": 0.7944075063712349,
+       "obs": 0.8126298445447382,
+       "n": 462
+      },
+      {
+       "mean_p": 0.842694650273022,
+       "obs": 0.8740588117346904,
+       "n": 462
+      }
+     ],
+     "natural_disaster": [
+      {
+       "mean_p": 0.0265463866881182,
+       "obs": 0.029703880464384064,
+       "n": 1644
+      },
+      {
+       "mean_p": 0.06475519375414295,
+       "obs": 0.07392037107466982,
+       "n": 1643
+      },
+      {
+       "mean_p": 0.08738859943859299,
+       "obs": 0.09573977744123263,
+       "n": 1644
+      },
+      {
+       "mean_p": 0.11063311321537814,
+       "obs": 0.11435783867609964,
+       "n": 1643
+      },
+      {
+       "mean_p": 0.13599481292584373,
+       "obs": 0.13941364437445486,
+       "n": 1644
+      },
+      {
+       "mean_p": 0.17799892587407262,
+       "obs": 0.16029088988978338,
+       "n": 1643
+      },
+      {
+       "mean_p": 0.2434300733823965,
+       "obs": 0.21446018369885922,
+       "n": 1644
+      },
+      {
+       "mean_p": 0.4009055957923819,
+       "obs": 0.3842167645194189,
+       "n": 1644
+      }
+     ],
+     "logistics_disruption": [
+      {
+       "mean_p": 0.008627065066467553,
+       "obs": 0.01083601322545894,
+       "n": 4876
+      },
+      {
+       "mean_p": 0.09146532031133546,
+       "obs": 0.121656092615606,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.12063346657887625,
+       "obs": 0.14987340393672915,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.14568090114550927,
+       "obs": 0.1740334897944085,
+       "n": 1181
+      },
+      {
+       "mean_p": 0.17005719162250896,
+       "obs": 0.18025189378128814,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.19659674432864493,
+       "obs": 0.17912640307198915,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.23256616931977617,
+       "obs": 0.20555935851096982,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.4289066723719883,
+       "obs": 0.43622506053088195,
+       "n": 1182
+      }
+     ],
+     "discontinuation": [
+      {
+       "mean_p": 0.0028978951051195903,
+       "obs": 0.001065904251709608,
+       "n": 4876
+      },
+      {
+       "mean_p": 0.021044843275328663,
+       "obs": 0.011905601115366843,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.029494175065053665,
+       "obs": 0.026747682454984455,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.03907713129203123,
+       "obs": 0.044420656084192545,
+       "n": 1181
+      },
+      {
+       "mean_p": 0.05076352913817835,
+       "obs": 0.06588840358578597,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.06842493447268744,
+       "obs": 0.09045351004348726,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.10308487180274013,
+       "obs": 0.06728503426153387,
+       "n": 1182
+      },
+      {
+       "mean_p": 0.5743849504832459,
+       "obs": 0.5773500303739398,
+       "n": 1182
+      }
+     ]
+    }
+   },
+   "bootstrap": {
+    "ll_model": {
+     "lo": 0.9726249007889597,
+     "hi": 1.0465877305103717
+    },
+    "ll_hist": {
+     "lo": 1.1568007270685632,
+     "hi": 1.2328481561163214
+    },
+    "ll_diff": {
+     "lo": -0.20819456008616416,
+     "hi": -0.1669548876488607
+    },
+    "brier_diff": {
+     "lo": -0.10493338331846552,
+     "hi": -0.08134522348873237
+    },
+    "_clusters": 381,
+    "_B": 100
+   }
+  },
+  "test_ood_severe": {
+   "historical": {
+    "log_loss": 1.1188343169614667,
+    "brier": 0.5946189262122804,
+    "accuracy": 0.5640266469282014,
+    "per_class": {
+     "quality_failure": {
+      "support": 435.0,
+      "precision": 0.48333333333333334,
+      "recall": 1.0,
+      "mean_p": 0.31571522974527394,
+      "freq": 0.3219837157660992
+     },
+     "regulatory_action": {
+      "support": 85.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.08539572035276694,
+      "freq": 0.06291635825314582
+     },
+     "api_shortage": {
+      "support": 327.0,
+      "precision": 0.7250554323725056,
+      "recall": 1.0,
+      "mean_p": 0.23904818827224888,
+      "freq": 0.24204293116210215
+     },
+     "natural_disaster": {
+      "support": 207.00000000000003,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.16567112485801952,
+      "freq": 0.153219837157661
+     },
+     "logistics_disruption": {
+      "support": 189.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.12284428719948096,
+      "freq": 0.13989637305699482
+     },
+     "discontinuation": {
+      "support": 108.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.07132544957220965,
+      "freq": 0.07994078460399703
+     }
+    },
+    "confusion": {
+     "api_shortage": {
+      "api_shortage": 327.0,
+      "quality_failure": 0.0
+     },
+     "discontinuation": {
+      "api_shortage": 0.0,
+      "quality_failure": 108.0
+     },
+     "logistics_disruption": {
+      "api_shortage": 0.0,
+      "quality_failure": 189.0
+     },
+     "natural_disaster": {
+      "api_shortage": 124.0,
+      "quality_failure": 83.0
+     },
+     "quality_failure": {
+      "api_shortage": 0.0,
+      "quality_failure": 435.0
+     },
+     "regulatory_action": {
+      "api_shortage": 0.0,
+      "quality_failure": 85.0
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "log_loss": 1.3846838228381262,
+      "brier": 0.6927153677865832,
+      "accuracy": 0.48333333333333334,
+      "per_class": {
+       "quality_failure": {
+        "support": 435.0,
+        "precision": 0.48333333333333334,
+        "recall": 1.0,
+        "mean_p": 0.47392363931762793,
+        "freq": 0.48333333333333334
+       },
+       "regulatory_action": {
+        "support": 85.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.1281884646628757,
+        "freq": 0.09444444444444444
+       },
+       "natural_disaster": {
+        "support": 83.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.10641754670999186,
+        "freq": 0.09222222222222222
+       },
+       "logistics_disruption": {
+        "support": 189.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.18440292445166534,
+        "freq": 0.21
+       },
+       "discontinuation": {
+        "support": 108.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.10706742485783916,
+        "freq": 0.12
+       }
+      },
+      "confusion": {
+       "discontinuation": {
+        "quality_failure": 108.0
+       },
+       "logistics_disruption": {
+        "quality_failure": 189.0
+       },
+       "natural_disaster": {
+        "quality_failure": 83.0
+       },
+       "quality_failure": {
+        "quality_failure": 435.0
+       },
+       "regulatory_action": {
+        "quality_failure": 85.0
+       }
+      }
+     },
+     "api_supplier": {
+      "log_loss": 0.5883142387153609,
+      "brier": 0.39886106054294,
+      "accuracy": 0.7250554323725056,
+      "per_class": {
+       "api_shortage": {
+        "support": 327.0,
+        "precision": 0.7250554323725056,
+        "recall": 1.0,
+        "mean_p": 0.7160844841592201,
+        "freq": 0.7250554323725056
+       },
+       "natural_disaster": {
+        "support": 124.00000000000001,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.2839155158407798,
+        "freq": 0.2749445676274945
+       }
+      },
+      "confusion": {
+       "api_shortage": {
+        "api_shortage": 327.0
+       },
+       "natural_disaster": {
+        "api_shortage": 124.0
+       }
+      }
+     }
+    }
+   },
+   "logistic_C0.01": {
+    "log_loss": 0.959918825049156,
+    "brier": 0.5168102797222863,
+    "accuracy": 0.6317342826595232,
+    "per_class": {
+     "quality_failure": {
+      "support": 435.0,
+      "precision": 0.5523986409915447,
+      "recall": 0.902677431125707,
+      "mean_p": 0.3083722168394563,
+      "freq": 0.3219837157660992
+     },
+     "regulatory_action": {
+      "support": 85.0,
+      "precision": 0.36098220367847417,
+      "recall": 0.15833333333333335,
+      "mean_p": 0.08100550763873525,
+      "freq": 0.06291635825314582
+     },
+     "api_shortage": {
+      "support": 327.0,
+      "precision": 0.7449716043539991,
+      "recall": 0.9933316343866803,
+      "mean_p": 0.23786695826680213,
+      "freq": 0.24204293116210215
+     },
+     "natural_disaster": {
+      "support": 207.00000000000003,
+      "precision": 0.8327432352328618,
+      "recall": 0.09964534928303043,
+      "mean_p": 0.15892382785421408,
+      "freq": 0.153219837157661
+     },
+     "logistics_disruption": {
+      "support": 189.0,
+      "precision": 0.6648814227958226,
+      "recall": 0.21373561770387167,
+      "mean_p": 0.12898584383279924,
+      "freq": 0.13989637305699482
+     },
+     "discontinuation": {
+      "support": 108.0,
+      "precision": 0.7561860900788384,
+      "recall": 0.5695179306290418,
+      "mean_p": 0.08484564556799302,
+      "freq": 0.07994078460399703
+     }
+    },
+    "confusion": {
+     "api_shortage": {
+      "api_shortage": 324.81944444444446,
+      "discontinuation": 0.0,
+      "logistics_disruption": 0.0,
+      "natural_disaster": 2.1805555555555554,
+      "quality_failure": 0.0,
+      "regulatory_action": 0.0
+     },
+     "discontinuation": {
+      "api_shortage": 0.0,
+      "discontinuation": 61.507936507936506,
+      "logistics_disruption": 1.3888888888888888,
+      "natural_disaster": 0.0,
+      "quality_failure": 44.28373015873016,
+      "regulatory_action": 0.8194444444444444
+     },
+     "logistics_disruption": {
+      "api_shortage": 0.0,
+      "discontinuation": 3.361111111111111,
+      "logistics_disruption": 40.396031746031746,
+      "natural_disaster": 0.3472222222222222,
+      "quality_failure": 138.15952380952382,
+      "regulatory_action": 6.736111111111111
+     },
+     "natural_disaster": {
+      "api_shortage": 111.19642857142857,
+      "discontinuation": 0.0,
+      "logistics_disruption": 2.8285714285714283,
+      "natural_disaster": 20.6265873015873,
+      "quality_failure": 67.94166666666666,
+      "regulatory_action": 4.406746031746032
+     },
+     "quality_failure": {
+      "api_shortage": 0.0,
+      "discontinuation": 15.34563492063492,
+      "logistics_disruption": 13.512698412698413,
+      "natural_disaster": 1.6150793650793651,
+      "quality_failure": 392.66468253968253,
+      "regulatory_action": 11.861904761904762
+     },
+     "regulatory_action": {
+      "api_shortage": 0.0,
+      "discontinuation": 1.125,
+      "logistics_disruption": 2.6305555555555555,
+      "natural_disaster": 0.0,
+      "quality_failure": 67.78611111111111,
+      "regulatory_action": 13.458333333333332
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "log_loss": 1.1600597226288973,
+      "brier": 0.5888504793500898,
+      "accuracy": 0.5731666666666667,
+      "per_class": {
+       "quality_failure": {
+        "support": 435.0,
+        "precision": 0.5523986409915447,
+        "recall": 0.902677431125707,
+        "mean_p": 0.4629009610556727,
+        "freq": 0.48333333333333334
+       },
+       "regulatory_action": {
+        "support": 85.0,
+        "precision": 0.36098220367847417,
+        "recall": 0.15833333333333335,
+        "mean_p": 0.1215982675777015,
+        "freq": 0.09444444444444444
+       },
+       "natural_disaster": {
+        "support": 83.0,
+        "precision": 0.7994646984873677,
+        "recall": 0.09425320328934784,
+        "mean_p": 0.09451594672165878,
+        "freq": 0.09222222222222222
+       },
+       "logistics_disruption": {
+        "support": 189.0,
+        "precision": 0.6648814227958226,
+        "recall": 0.21373561770387167,
+        "mean_p": 0.1936220833534575,
+        "freq": 0.21
+       },
+       "discontinuation": {
+        "support": 108.0,
+        "precision": 0.7561860900788384,
+        "recall": 0.5695179306290418,
+        "mean_p": 0.12736274129150954,
+        "freq": 0.12
+       }
+      },
+      "confusion": {
+       "discontinuation": {
+        "discontinuation": 61.507936507936506,
+        "logistics_disruption": 1.3888888888888888,
+        "natural_disaster": 0.0,
+        "quality_failure": 44.28373015873016,
+        "regulatory_action": 0.8194444444444444
+       },
+       "logistics_disruption": {
+        "discontinuation": 3.361111111111111,
+        "logistics_disruption": 40.396031746031746,
+        "natural_disaster": 0.3472222222222222,
+        "quality_failure": 138.15952380952382,
+        "regulatory_action": 6.736111111111111
+       },
+       "natural_disaster": {
+        "discontinuation": 0.0,
+        "logistics_disruption": 2.8285714285714283,
+        "natural_disaster": 7.823015873015873,
+        "quality_failure": 67.94166666666666,
+        "regulatory_action": 4.406746031746032
+       },
+       "quality_failure": {
+        "discontinuation": 15.34563492063492,
+        "logistics_disruption": 13.512698412698413,
+        "natural_disaster": 1.6150793650793651,
+        "quality_failure": 392.66468253968253,
+        "regulatory_action": 11.861904761904762
+       },
+       "regulatory_action": {
+        "discontinuation": 1.125,
+        "logistics_disruption": 2.6305555555555555,
+        "natural_disaster": 0.0,
+        "quality_failure": 67.78611111111111,
+        "regulatory_action": 13.458333333333332
+       }
+      }
+     },
+     "api_supplier": {
+      "log_loss": 0.5605245726727325,
+      "brier": 0.37304934920117094,
+      "accuracy": 0.7486097912927182,
+      "per_class": {
+       "api_shortage": {
+        "support": 327.0,
+        "precision": 0.7449716043539991,
+        "recall": 0.9933316343866803,
+        "mean_p": 0.7125460324134139,
+        "freq": 0.7250554323725056
+       },
+       "natural_disaster": {
+        "support": 124.00000000000001,
+        "precision": 0.8544756355932204,
+        "recall": 0.10325460829493086,
+        "mean_p": 0.2874539675865861,
+        "freq": 0.2749445676274945
+       }
+      },
+      "confusion": {
+       "api_shortage": {
+        "api_shortage": 324.81944444444446,
+        "natural_disaster": 2.1805555555555554
+       },
+       "natural_disaster": {
+        "api_shortage": 111.19642857142857,
+        "natural_disaster": 12.803571428571429
+       }
+      }
+     }
+    }
+   },
+   "bootstrap": {
+    "ll_model": {
+     "lo": 0.9124964768508764,
+     "hi": 0.9938375200868699
+    },
+    "ll_hist": {
+     "lo": 1.0825478413357634,
+     "hi": 1.150552369383073
+    },
+    "ll_diff": {
+     "lo": -0.18569291539433108,
+     "hi": -0.13693989176848712
+    },
+    "brier_diff": {
+     "lo": -0.09282937821047281,
+     "hi": -0.067296124338591
+    },
+    "_clusters": 198,
+    "_B": 60
+   }
+  },
+  "test_ood_network": {
+   "historical": {
+    "log_loss": 1.2168585294938261,
+    "brier": 0.6324898434389592,
+    "accuracy": 0.5317220543806647,
+    "per_class": {
+     "quality_failure": {
+      "support": 606.0,
+      "precision": 0.4760408483896308,
+      "recall": 1.0,
+      "mean_p": 0.36453461803706366,
+      "freq": 0.3661631419939577
+     },
+     "regulatory_action": {
+      "support": 163.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.09860055318177689,
+      "freq": 0.09848942598187312
+     },
+     "api_shortage": {
+      "support": 274.0,
+      "precision": 0.7172774869109948,
+      "recall": 1.0,
+      "mean_p": 0.16528354860956013,
+      "freq": 0.16555891238670695
+     },
+     "natural_disaster": {
+      "support": 230.00000000000006,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.1473868664731103,
+      "freq": 0.13897280966767372
+     },
+     "logistics_disruption": {
+      "support": 235.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.14183983252384894,
+      "freq": 0.1419939577039275
+     },
+     "discontinuation": {
+      "support": 147.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.08235458117464,
+      "freq": 0.08882175226586103
+     }
+    },
+    "confusion": {
+     "api_shortage": {
+      "api_shortage": 274.0,
+      "quality_failure": 0.0
+     },
+     "discontinuation": {
+      "api_shortage": 0.0,
+      "quality_failure": 147.0
+     },
+     "logistics_disruption": {
+      "api_shortage": 0.0,
+      "quality_failure": 235.0
+     },
+     "natural_disaster": {
+      "api_shortage": 108.0,
+      "quality_failure": 122.0
+     },
+     "quality_failure": {
+      "api_shortage": 0.0,
+      "quality_failure": 606.0
+     },
+     "regulatory_action": {
+      "api_shortage": 0.0,
+      "quality_failure": 163.0
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "log_loss": 1.4033119632947288,
+      "brier": 0.700579470818107,
+      "accuracy": 0.4760408483896308,
+      "per_class": {
+       "quality_failure": {
+        "support": 606.0,
+        "precision": 0.4760408483896308,
+        "recall": 1.0,
+        "mean_p": 0.47392363931762793,
+        "freq": 0.4760408483896308
+       },
+       "regulatory_action": {
+        "support": 163.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.1281884646628757,
+        "freq": 0.12804399057344854
+       },
+       "natural_disaster": {
+        "support": 122.00000000000001,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.10641754670999186,
+        "freq": 0.09583660644147683
+       },
+       "logistics_disruption": {
+        "support": 235.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.18440292445166534,
+        "freq": 0.18460329929300864
+       },
+       "discontinuation": {
+        "support": 147.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.10706742485783913,
+        "freq": 0.11547525530243519
+       }
+      },
+      "confusion": {
+       "discontinuation": {
+        "quality_failure": 147.0
+       },
+       "logistics_disruption": {
+        "quality_failure": 235.0
+       },
+       "natural_disaster": {
+        "quality_failure": 122.0
+       },
+       "quality_failure": {
+        "quality_failure": 606.0
+       },
+       "regulatory_action": {
+        "quality_failure": 163.0
+       }
+      }
+     },
+     "api_supplier": {
+      "log_loss": 0.5955097828222314,
+      "brier": 0.40558383387441643,
+      "accuracy": 0.7172774869109948,
+      "per_class": {
+       "api_shortage": {
+        "support": 274.0,
+        "precision": 0.7172774869109948,
+        "recall": 1.0,
+        "mean_p": 0.71608448415922,
+        "freq": 0.7172774869109948
+       },
+       "natural_disaster": {
+        "support": 108.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.2839155158407798,
+        "freq": 0.28272251308900526
+       }
+      },
+      "confusion": {
+       "api_shortage": {
+        "api_shortage": 274.0
+       },
+       "natural_disaster": {
+        "api_shortage": 108.0
+       }
+      }
+     }
+    }
+   },
+   "logistic_C0.01": {
+    "log_loss": 0.997664440888779,
+    "brier": 0.5283039795288694,
+    "accuracy": 0.6130731789191004,
+    "per_class": {
+     "quality_failure": {
+      "support": 606.0,
+      "precision": 0.5414008339073721,
+      "recall": 0.9238206558751113,
+      "mean_p": 0.36612508524307186,
+      "freq": 0.3661631419939577
+     },
+     "regulatory_action": {
+      "support": 163.0,
+      "precision": 0.42839822174323045,
+      "recall": 0.15483494011101373,
+      "mean_p": 0.09692779997798454,
+      "freq": 0.09848942598187312
+     },
+     "api_shortage": {
+      "support": 274.0,
+      "precision": 0.7414218398311626,
+      "recall": 0.9946776155717763,
+      "mean_p": 0.1649087648166874,
+      "freq": 0.16555891238670695
+     },
+     "natural_disaster": {
+      "support": 230.00000000000006,
+      "precision": 0.8642283180936547,
+      "recall": 0.10762594893029676,
+      "mean_p": 0.14438588868622876,
+      "freq": 0.13897280966767372
+     },
+     "logistics_disruption": {
+      "support": 235.0,
+      "precision": 0.7044755056783818,
+      "recall": 0.1770229652144546,
+      "mean_p": 0.13487320127168176,
+      "freq": 0.1419939577039275
+     },
+     "discontinuation": {
+      "support": 147.0,
+      "precision": 0.8493364558938329,
+      "recall": 0.6167800453514739,
+      "mean_p": 0.09277926000434561,
+      "freq": 0.08882175226586103
+     }
+    },
+    "confusion": {
+     "api_shortage": {
+      "api_shortage": 272.5416666666667,
+      "discontinuation": 0.0,
+      "logistics_disruption": 0.0,
+      "natural_disaster": 1.4583333333333333,
+      "quality_failure": 0.0,
+      "regulatory_action": 0.0
+     },
+     "discontinuation": {
+      "api_shortage": 0.0,
+      "discontinuation": 90.66666666666666,
+      "logistics_disruption": 1.0833333333333333,
+      "natural_disaster": 0.625,
+      "quality_failure": 53.33333333333333,
+      "regulatory_action": 1.2916666666666665
+     },
+     "logistics_disruption": {
+      "api_shortage": 0.0,
+      "discontinuation": 2.4722222222222223,
+      "logistics_disruption": 41.60039682539682,
+      "natural_disaster": 0.375,
+      "quality_failure": 183.13571428571427,
+      "regulatory_action": 7.416666666666667
+     },
+     "natural_disaster": {
+      "api_shortage": 95.0515873015873,
+      "discontinuation": 2.2777777777777777,
+      "logistics_disruption": 3.7805555555555554,
+      "natural_disaster": 24.753968253968253,
+      "quality_failure": 103.06666666666666,
+      "regulatory_action": 1.0694444444444444
+     },
+     "quality_failure": {
+      "api_shortage": 0.0,
+      "discontinuation": 11.333333333333332,
+      "logistics_disruption": 9.740079365079366,
+      "natural_disaster": 1.1944444444444444,
+      "quality_failure": 559.8353174603175,
+      "regulatory_action": 23.896825396825395
+     },
+     "regulatory_action": {
+      "api_shortage": 0.0,
+      "discontinuation": 0.0,
+      "logistics_disruption": 2.8472222222222223,
+      "natural_disaster": 0.2361111111111111,
+      "quality_failure": 134.67857142857142,
+      "regulatory_action": 25.238095238095237
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "log_loss": 1.1326796891055193,
+      "brier": 0.5773746691270469,
+      "accuracy": 0.5727777154328607,
+      "per_class": {
+       "quality_failure": {
+        "support": 606.0,
+        "precision": 0.5414008339073721,
+        "recall": 0.9238206558751113,
+        "mean_p": 0.47599137162394656,
+        "freq": 0.4760408483896308
+       },
+       "regulatory_action": {
+        "support": 163.0,
+        "precision": 0.42839822174323045,
+        "recall": 0.15483494011101373,
+        "mean_p": 0.1260137540954944,
+        "freq": 0.12804399057344854
+       },
+       "natural_disaster": {
+        "support": 122.00000000000001,
+        "precision": 0.8292682926829268,
+        "recall": 0.09676684881602914,
+        "mean_p": 0.10202879147472604,
+        "freq": 0.09583660644147683
+       },
+       "logistics_disruption": {
+        "support": 235.0,
+        "precision": 0.7044755056783818,
+        "recall": 0.1770229652144546,
+        "mean_p": 0.17534575656294843,
+        "freq": 0.18460329929300864
+       },
+       "discontinuation": {
+        "support": 147.0,
+        "precision": 0.8493364558938329,
+        "recall": 0.6167800453514739,
+        "mean_p": 0.12062032624288455,
+        "freq": 0.11547525530243519
+       }
+      },
+      "confusion": {
+       "discontinuation": {
+        "discontinuation": 90.66666666666666,
+        "logistics_disruption": 1.0833333333333333,
+        "natural_disaster": 0.625,
+        "quality_failure": 53.33333333333333,
+        "regulatory_action": 1.2916666666666665
+       },
+       "logistics_disruption": {
+        "discontinuation": 2.4722222222222223,
+        "logistics_disruption": 41.60039682539682,
+        "natural_disaster": 0.375,
+        "quality_failure": 183.13571428571427,
+        "regulatory_action": 7.416666666666667
+       },
+       "natural_disaster": {
+        "discontinuation": 2.2777777777777777,
+        "logistics_disruption": 3.7805555555555554,
+        "natural_disaster": 11.805555555555555,
+        "quality_failure": 103.06666666666666,
+        "regulatory_action": 1.0694444444444444
+       },
+       "quality_failure": {
+        "discontinuation": 11.333333333333332,
+        "logistics_disruption": 9.740079365079366,
+        "natural_disaster": 1.1944444444444444,
+        "quality_failure": 559.8353174603175,
+        "regulatory_action": 23.896825396825395
+       },
+       "regulatory_action": {
+        "discontinuation": 0.0,
+        "logistics_disruption": 2.8472222222222223,
+        "natural_disaster": 0.2361111111111111,
+        "quality_failure": 134.67857142857142,
+        "regulatory_action": 25.238095238095237
+       }
+      }
+     },
+     "api_supplier": {
+      "log_loss": 0.5477314278523651,
+      "brier": 0.3647778333024822,
+      "accuracy": 0.7473562287043963,
+      "per_class": {
+       "api_shortage": {
+        "support": 274.0,
+        "precision": 0.7414218398311626,
+        "recall": 0.9946776155717763,
+        "mean_p": 0.7144607480932399,
+        "freq": 0.7172774869109948
+       },
+       "natural_disaster": {
+        "support": 108.0,
+        "precision": 0.8987742735160446,
+        "recall": 0.11989271017048792,
+        "mean_p": 0.28553925190676,
+        "freq": 0.28272251308900526
+       }
+      },
+      "confusion": {
+       "api_shortage": {
+        "api_shortage": 272.5416666666667,
+        "natural_disaster": 1.4583333333333333
+       },
+       "natural_disaster": {
+        "api_shortage": 95.0515873015873,
+        "natural_disaster": 12.948412698412698
+       }
+      }
+     }
+    }
+   },
+   "bootstrap": {
+    "ll_model": {
+     "lo": 0.957488033159513,
+     "hi": 1.0332573580230802
+    },
+    "ll_hist": {
+     "lo": 1.1816424135847392,
+     "hi": 1.2521668391359035
+    },
+    "ll_diff": {
+     "lo": -0.24152309499712662,
+     "hi": -0.19264958402858087
+    },
+    "brier_diff": {
+     "lo": -0.11633914485343162,
+     "hi": -0.09110505962644018
+    },
+    "_clusters": 197,
+    "_B": 60
+   }
+  },
+  "test_ood_noise": {
+   "historical": {
+    "log_loss": 1.16359593512753,
+    "brier": 0.6212042004996052,
+    "accuracy": 0.5343511450381679,
+    "per_class": {
+     "quality_failure": {
+      "support": 286.0,
+      "precision": 0.4642857142857143,
+      "recall": 1.0,
+      "mean_p": 0.3183609180148951,
+      "freq": 0.311886586695747
+     },
+     "regulatory_action": {
+      "support": 76.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.08611133504071039,
+      "freq": 0.08287895310796074
+     },
+     "api_shortage": {
+      "support": 204.00000000000003,
+      "precision": 0.6777408637873755,
+      "recall": 1.0,
+      "mean_p": 0.23505063220493483,
+      "freq": 0.22246455834242093
+     },
+     "natural_disaster": {
+      "support": 172.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.1646802388674261,
+      "freq": 0.1875681570338059
+     },
+     "logistics_disruption": {
+      "support": 112.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.12387372024234009,
+      "freq": 0.12213740458015267
+     },
+     "discontinuation": {
+      "support": 67.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.07192315562969348,
+      "freq": 0.07306434023991276
+     }
+    },
+    "confusion": {
+     "api_shortage": {
+      "api_shortage": 204.0,
+      "quality_failure": 0.0
+     },
+     "discontinuation": {
+      "api_shortage": 0.0,
+      "quality_failure": 67.0
+     },
+     "logistics_disruption": {
+      "api_shortage": 0.0,
+      "quality_failure": 112.0
+     },
+     "natural_disaster": {
+      "api_shortage": 97.0,
+      "quality_failure": 75.0
+     },
+     "quality_failure": {
+      "api_shortage": 0.0,
+      "quality_failure": 286.0
+     },
+     "regulatory_action": {
+      "api_shortage": 0.0,
+      "quality_failure": 76.0
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "log_loss": 1.4233110363437111,
+      "brier": 0.7098659803295596,
+      "accuracy": 0.4642857142857143,
+      "per_class": {
+       "quality_failure": {
+        "support": 286.0,
+        "precision": 0.4642857142857143,
+        "recall": 1.0,
+        "mean_p": 0.47392363931762793,
+        "freq": 0.4642857142857143
+       },
+       "regulatory_action": {
+        "support": 76.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.1281884646628757,
+        "freq": 0.12337662337662338
+       },
+       "natural_disaster": {
+        "support": 75.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.10641754670999187,
+        "freq": 0.12175324675324675
+       },
+       "logistics_disruption": {
+        "support": 112.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.1844029244516653,
+        "freq": 0.18181818181818182
+       },
+       "discontinuation": {
+        "support": 67.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.10706742485783914,
+        "freq": 0.10876623376623376
+       }
+      },
+      "confusion": {
+       "discontinuation": {
+        "quality_failure": 67.0
+       },
+       "logistics_disruption": {
+        "quality_failure": 112.0
+       },
+       "natural_disaster": {
+        "quality_failure": 75.0
+       },
+       "quality_failure": {
+        "quality_failure": 286.0
+       },
+       "regulatory_action": {
+        "quality_failure": 76.0
+       }
+      }
+     },
+     "api_supplier": {
+      "log_loss": 0.6320859605455779,
+      "brier": 0.43975683712667557,
+      "accuracy": 0.6777408637873754,
+      "per_class": {
+       "api_shortage": {
+        "support": 204.00000000000003,
+        "precision": 0.6777408637873755,
+        "recall": 1.0,
+        "mean_p": 0.71608448415922,
+        "freq": 0.6777408637873754
+       },
+       "natural_disaster": {
+        "support": 97.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.2839155158407798,
+        "freq": 0.3222591362126246
+       }
+      },
+      "confusion": {
+       "api_shortage": {
+        "api_shortage": 204.0
+       },
+       "natural_disaster": {
+        "api_shortage": 97.0
+       }
+      }
+     }
+    }
+   },
+   "logistic_C0.01": {
+    "log_loss": 1.0255572345975932,
+    "brier": 0.5517589746716183,
+    "accuracy": 0.6059268491111458,
+    "per_class": {
+     "quality_failure": {
+      "support": 286.0,
+      "precision": 0.5348570239200743,
+      "recall": 0.9270202020202021,
+      "mean_p": 0.31920791476743776,
+      "freq": 0.311886586695747
+     },
+     "regulatory_action": {
+      "support": 76.0,
+      "precision": 0.5328388860547554,
+      "recall": 0.21269319131161235,
+      "mean_p": 0.08639532293953962,
+      "freq": 0.08287895310796074
+     },
+     "api_shortage": {
+      "support": 204.00000000000003,
+      "precision": 0.6928605200945627,
+      "recall": 0.9976851851851851,
+      "mean_p": 0.2396195203412124,
+      "freq": 0.22246455834242093
+     },
+     "natural_disaster": {
+      "support": 172.0,
+      "precision": 0.9015151515151515,
+      "recall": 0.0768733850129199,
+      "mean_p": 0.16156483267684354,
+      "freq": 0.1875681570338059
+     },
+     "logistics_disruption": {
+      "support": 112.0,
+      "precision": 0.5750273698942449,
+      "recall": 0.1805130385487528,
+      "mean_p": 0.11774543753949808,
+      "freq": 0.12213740458015267
+     },
+     "discontinuation": {
+      "support": 67.0,
+      "precision": 0.7886869871043377,
+      "recall": 0.5578358208955224,
+      "mean_p": 0.07546697173546854,
+      "freq": 0.07306434023991276
+     }
+    },
+    "confusion": {
+     "api_shortage": {
+      "api_shortage": 203.52777777777777,
+      "discontinuation": 0.0,
+      "logistics_disruption": 0.0,
+      "natural_disaster": 0.4722222222222222,
+      "quality_failure": 0.0,
+      "regulatory_action": 0.0
+     },
+     "discontinuation": {
+      "api_shortage": 0.0,
+      "discontinuation": 37.375,
+      "logistics_disruption": 2.7222222222222223,
+      "natural_disaster": 0.375,
+      "quality_failure": 25.52777777777778,
+      "regulatory_action": 1.0
+     },
+     "logistics_disruption": {
+      "api_shortage": 0.0,
+      "discontinuation": 2.2916666666666665,
+      "logistics_disruption": 20.21746031746032,
+      "natural_disaster": 0.3611111111111111,
+      "quality_failure": 85.40198412698412,
+      "regulatory_action": 3.727777777777778
+     },
+     "natural_disaster": {
+      "api_shortage": 90.22222222222221,
+      "discontinuation": 1.375,
+      "logistics_disruption": 4.611111111111111,
+      "natural_disaster": 13.222222222222221,
+      "quality_failure": 61.94444444444444,
+      "regulatory_action": 0.625
+     },
+     "quality_failure": {
+      "api_shortage": 0.0,
+      "discontinuation": 4.861111111111111,
+      "logistics_disruption": 6.955555555555556,
+      "natural_disaster": 0.2361111111111111,
+      "quality_failure": 265.1277777777778,
+      "regulatory_action": 8.819444444444445
+     },
+     "regulatory_action": {
+      "api_shortage": 0.0,
+      "discontinuation": 1.4861111111111112,
+      "logistics_disruption": 0.6527777777777778,
+      "natural_disaster": 0.0,
+      "quality_failure": 57.69642857142857,
+      "regulatory_action": 16.164682539682538
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "log_loss": 1.227240080047695,
+      "brier": 0.6164379204444573,
+      "accuracy": 0.5605996186353329,
+      "per_class": {
+       "quality_failure": {
+        "support": 286.0,
+        "precision": 0.5348570239200743,
+        "recall": 0.9270202020202021,
+        "mean_p": 0.47518450948334495,
+        "freq": 0.4642857142857143
+       },
+       "regulatory_action": {
+        "support": 76.0,
+        "precision": 0.5328388860547554,
+        "recall": 0.21269319131161235,
+        "mean_p": 0.12861121937590556,
+        "freq": 0.12337662337662338
+       },
+       "natural_disaster": {
+        "support": 75.0,
+        "precision": 0.8689138576779026,
+        "recall": 0.0859259259259259,
+        "mean_p": 0.10858125278824236,
+        "freq": 0.12175324675324675
+       },
+       "logistics_disruption": {
+        "support": 112.0,
+        "precision": 0.5750273698942449,
+        "recall": 0.1805130385487528,
+        "mean_p": 0.17528013997357103,
+        "freq": 0.18181818181818182
+       },
+       "discontinuation": {
+        "support": 67.0,
+        "precision": 0.7886869871043377,
+        "recall": 0.5578358208955224,
+        "mean_p": 0.11234287837893614,
+        "freq": 0.10876623376623376
+       }
+      },
+      "confusion": {
+       "discontinuation": {
+        "discontinuation": 37.375,
+        "logistics_disruption": 2.7222222222222223,
+        "natural_disaster": 0.375,
+        "quality_failure": 25.52777777777778,
+        "regulatory_action": 1.0
+       },
+       "logistics_disruption": {
+        "discontinuation": 2.2916666666666665,
+        "logistics_disruption": 20.21746031746032,
+        "natural_disaster": 0.3611111111111111,
+        "quality_failure": 85.40198412698412,
+        "regulatory_action": 3.727777777777778
+       },
+       "natural_disaster": {
+        "discontinuation": 1.375,
+        "logistics_disruption": 4.611111111111111,
+        "natural_disaster": 6.444444444444445,
+        "quality_failure": 61.94444444444444,
+        "regulatory_action": 0.625
+       },
+       "quality_failure": {
+        "discontinuation": 4.861111111111111,
+        "logistics_disruption": 6.955555555555556,
+        "natural_disaster": 0.2361111111111111,
+        "quality_failure": 265.1277777777778,
+        "regulatory_action": 8.819444444444445
+       },
+       "regulatory_action": {
+        "discontinuation": 1.4861111111111112,
+        "logistics_disruption": 0.6527777777777778,
+        "natural_disaster": 0.0,
+        "quality_failure": 57.69642857142857,
+        "regulatory_action": 16.164682539682538
+       }
+      }
+     },
+     "api_supplier": {
+      "log_loss": 0.6128109462345943,
+      "brier": 0.4193927600667382,
+      "accuracy": 0.6986895533407161,
+      "per_class": {
+       "api_shortage": {
+        "support": 204.00000000000003,
+        "precision": 0.6928605200945627,
+        "recall": 0.9976851851851851,
+        "mean_p": 0.7300036549929959,
+        "freq": 0.6777408637873754
+       },
+       "natural_disaster": {
+        "support": 97.0,
+        "precision": 0.9348659003831418,
+        "recall": 0.06987399770904926,
+        "mean_p": 0.2699963450070041,
+        "freq": 0.3222591362126246
+       }
+      },
+      "confusion": {
+       "api_shortage": {
+        "api_shortage": 203.52777777777777,
+        "natural_disaster": 0.4722222222222222
+       },
+       "natural_disaster": {
+        "api_shortage": 90.22222222222221,
+        "natural_disaster": 6.777777777777778
+       }
+      }
+     }
+    }
+   },
+   "bootstrap": {
+    "ll_model": {
+     "lo": 0.969110541550432,
+     "hi": 1.0710393562745768
+    },
+    "ll_hist": {
+     "lo": 1.1094489833611907,
+     "hi": 1.2067405590165303
+    },
+    "ll_diff": {
+     "lo": -0.17366964350570305,
+     "hi": -0.11439610353791514
+    },
+    "brier_diff": {
+     "lo": -0.08702648649921556,
+     "hi": -0.055209466274321
+    },
+    "_clusters": 194,
+    "_B": 60
+   }
+  },
+  "test_ood_signal": {
+   "historical": {
+    "log_loss": 1.1991145166137096,
+    "brier": 0.629331302104171,
+    "accuracy": 0.5303030303030303,
+    "per_class": {
+     "quality_failure": {
+      "support": 256.0,
+      "precision": 0.4563279857397504,
+      "recall": 1.0,
+      "mean_p": 0.3356959111833198,
+      "freq": 0.3232323232323232
+     },
+     "regulatory_action": {
+      "support": 93.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.09080016246953694,
+      "freq": 0.11742424242424243
+     },
+     "api_shortage": {
+      "support": 164.0,
+      "precision": 0.70995670995671,
+      "recall": 1.0,
+      "mean_p": 0.20885797454643917,
+      "freq": 0.20707070707070707
+     },
+     "natural_disaster": {
+      "support": 127.00000000000003,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.15818778770647168,
+      "freq": 0.16035353535353536
+     },
+     "logistics_disruption": {
+      "support": 84.00000000000001,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.13061873815326294,
+      "freq": 0.10606060606060606
+     },
+     "discontinuation": {
+      "support": 68.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_p": 0.07583942594096939,
+      "freq": 0.08585858585858586
+     }
+    },
+    "confusion": {
+     "api_shortage": {
+      "api_shortage": 164.0,
+      "quality_failure": 0.0
+     },
+     "discontinuation": {
+      "api_shortage": 0.0,
+      "quality_failure": 68.0
+     },
+     "logistics_disruption": {
+      "api_shortage": 0.0,
+      "quality_failure": 84.0
+     },
+     "natural_disaster": {
+      "api_shortage": 67.0,
+      "quality_failure": 60.0
+     },
+     "quality_failure": {
+      "api_shortage": 0.0,
+      "quality_failure": 256.0
+     },
+     "regulatory_action": {
+      "api_shortage": 0.0,
+      "quality_failure": 93.0
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "log_loss": 1.444868921467055,
+      "brier": 0.7188571198028514,
+      "accuracy": 0.4563279857397504,
+      "per_class": {
+       "quality_failure": {
+        "support": 256.0,
+        "precision": 0.4563279857397504,
+        "recall": 1.0,
+        "mean_p": 0.4739236393176279,
+        "freq": 0.4563279857397504
+       },
+       "regulatory_action": {
+        "support": 93.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.12818846466287567,
+        "freq": 0.1657754010695187
+       },
+       "natural_disaster": {
+        "support": 60.00000000000001,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.10641754670999187,
+        "freq": 0.10695187165775401
+       },
+       "logistics_disruption": {
+        "support": 84.00000000000001,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.1844029244516653,
+        "freq": 0.1497326203208556
+       },
+       "discontinuation": {
+        "support": 68.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.10706742485783914,
+        "freq": 0.12121212121212122
+       }
+      },
+      "confusion": {
+       "discontinuation": {
+        "quality_failure": 68.0
+       },
+       "logistics_disruption": {
+        "quality_failure": 84.0
+       },
+       "natural_disaster": {
+        "quality_failure": 60.0
+       },
+       "quality_failure": {
+        "quality_failure": 256.0
+       },
+       "regulatory_action": {
+        "quality_failure": 93.0
+       }
+      }
+     },
+     "api_supplier": {
+      "log_loss": 0.6022823905412991,
+      "brier": 0.41191145912166166,
+      "accuracy": 0.7099567099567098,
+      "per_class": {
+       "api_shortage": {
+        "support": 164.0,
+        "precision": 0.70995670995671,
+        "recall": 1.0,
+        "mean_p": 0.7160844841592198,
+        "freq": 0.7099567099567098
+       },
+       "natural_disaster": {
+        "support": 67.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_p": 0.2839155158407797,
+        "freq": 0.29004329004329
+       }
+      },
+      "confusion": {
+       "api_shortage": {
+        "api_shortage": 164.0
+       },
+       "natural_disaster": {
+        "api_shortage": 67.0
+       }
+      }
+     }
+    }
+   },
+   "logistic_C0.01": {
+    "log_loss": 0.9955512266834075,
+    "brier": 0.5277126095867319,
+    "accuracy": 0.6177283750200417,
+    "per_class": {
+     "quality_failure": {
+      "support": 256.0,
+      "precision": 0.5288174519997372,
+      "recall": 0.9479662698412697,
+      "mean_p": 0.34772972794096424,
+      "freq": 0.3232323232323232
+     },
+     "regulatory_action": {
+      "support": 93.0,
+      "precision": 0.6819025853449507,
+      "recall": 0.20370370370370375,
+      "mean_p": 0.08994716775657646,
+      "freq": 0.11742424242424243
+     },
+     "api_shortage": {
+      "support": 164.0,
+      "precision": 0.7245505307725348,
+      "recall": 1.0,
+      "mean_p": 0.21339770291442683,
+      "freq": 0.20707070707070707
+     },
+     "natural_disaster": {
+      "support": 127.00000000000003,
+      "precision": 0.9101067378252168,
+      "recall": 0.08525496812898387,
+      "mean_p": 0.15313489465776323,
+      "freq": 0.16035353535353536
+     },
+     "logistics_disruption": {
+      "support": 84.00000000000001,
+      "precision": 0.5909975179445898,
+      "recall": 0.1664777021919879,
+      "mean_p": 0.11738757546311533,
+      "freq": 0.10606060606060606
+     },
+     "discontinuation": {
+      "support": 68.0,
+      "precision": 0.89408,
+      "recall": 0.5706699346405228,
+      "mean_p": 0.07840293126715392,
+      "freq": 0.08585858585858586
+     }
+    },
+    "confusion": {
+     "api_shortage": {
+      "api_shortage": 164.0,
+      "discontinuation": 0.0,
+      "logistics_disruption": 0.0,
+      "natural_disaster": 0.0,
+      "quality_failure": 0.0,
+      "regulatory_action": 0.0
+     },
+     "discontinuation": {
+      "api_shortage": 0.0,
+      "discontinuation": 38.80555555555556,
+      "logistics_disruption": 0.0,
+      "natural_disaster": 0.125,
+      "quality_failure": 29.069444444444443,
+      "regulatory_action": 0.0
+     },
+     "logistics_disruption": {
+      "api_shortage": 0.0,
+      "discontinuation": 0.1111111111111111,
+      "logistics_disruption": 13.984126984126984,
+      "natural_disaster": 0.3333333333333333,
+      "quality_failure": 66.51587301587301,
+      "regulatory_action": 3.0555555555555554
+     },
+     "natural_disaster": {
+      "api_shortage": 62.34722222222222,
+      "discontinuation": 0.4444444444444444,
+      "logistics_disruption": 1.6527777777777777,
+      "natural_disaster": 10.827380952380953,
+      "quality_failure": 50.144841269841265,
+      "regulatory_action": 1.5833333333333333
+     },
+     "quality_failure": {
+      "api_shortage": 0.0,
+      "discontinuation": 3.486111111111111,
+      "logistics_disruption": 5.136111111111111,
+      "natural_disaster": 0.5,
+      "quality_failure": 242.67936507936508,
+      "regulatory_action": 4.198412698412699
+     },
+     "regulatory_action": {
+      "api_shortage": 0.0,
+      "discontinuation": 0.5555555555555556,
+      "logistics_disruption": 2.888888888888889,
+      "natural_disaster": 0.1111111111111111,
+      "quality_failure": 70.5,
+      "regulatory_action": 18.944444444444443
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "log_loss": 1.1689975956880352,
+      "brier": 0.5854804376673356,
+      "accuracy": 0.5714582802818097,
+      "per_class": {
+       "quality_failure": {
+        "support": 256.0,
+        "precision": 0.5288174519997372,
+        "recall": 0.9479662698412697,
+        "mean_p": 0.490912557093126,
+        "freq": 0.4563279857397504
+       },
+       "regulatory_action": {
+        "support": 93.0,
+        "precision": 0.6819025853449507,
+        "recall": 0.20370370370370375,
+        "mean_p": 0.12698423683281382,
+        "freq": 0.1657754010695187
+       },
+       "natural_disaster": {
+        "support": 60.00000000000001,
+        "precision": 0.8523692139139961,
+        "recall": 0.1029100529100529,
+        "mean_p": 0.10569307892544476,
+        "freq": 0.10695187165775401
+       },
+       "logistics_disruption": {
+        "support": 84.00000000000001,
+        "precision": 0.5909975179445898,
+        "recall": 0.1664777021919879,
+        "mean_p": 0.16572363594792752,
+        "freq": 0.1497326203208556
+       },
+       "discontinuation": {
+        "support": 68.0,
+        "precision": 0.89408,
+        "recall": 0.5706699346405228,
+        "mean_p": 0.1106864912006879,
+        "freq": 0.12121212121212122
+       }
+      },
+      "confusion": {
+       "discontinuation": {
+        "discontinuation": 38.80555555555556,
+        "logistics_disruption": 0.0,
+        "natural_disaster": 0.125,
+        "quality_failure": 29.069444444444443,
+        "regulatory_action": 0.0
+       },
+       "logistics_disruption": {
+        "discontinuation": 0.1111111111111111,
+        "logistics_disruption": 13.984126984126984,
+        "natural_disaster": 0.3333333333333333,
+        "quality_failure": 66.51587301587301,
+        "regulatory_action": 3.0555555555555554
+       },
+       "natural_disaster": {
+        "discontinuation": 0.4444444444444444,
+        "logistics_disruption": 1.6527777777777777,
+        "natural_disaster": 6.174603174603174,
+        "quality_failure": 50.144841269841265,
+        "regulatory_action": 1.5833333333333333
+       },
+       "quality_failure": {
+        "discontinuation": 3.486111111111111,
+        "logistics_disruption": 5.136111111111111,
+        "natural_disaster": 0.5,
+        "quality_failure": 242.67936507936508,
+        "regulatory_action": 4.198412698412699
+       },
+       "regulatory_action": {
+        "discontinuation": 0.5555555555555556,
+        "logistics_disruption": 2.888888888888889,
+        "natural_disaster": 0.1111111111111111,
+        "quality_failure": 70.5,
+        "regulatory_action": 18.944444444444443
+       }
+      }
+     },
+     "api_supplier": {
+      "log_loss": 0.5743243305293119,
+      "brier": 0.3874193128195518,
+      "accuracy": 0.730098605098605,
+      "per_class": {
+       "api_shortage": {
+        "support": 164.0,
+        "precision": 0.7245505307725348,
+        "recall": 1.0,
+        "mean_p": 0.7316492671351775,
+        "freq": 0.7099567099567098
+       },
+       "natural_disaster": {
+        "support": 67.0,
+        "precision": 1.0,
+        "recall": 0.06944444444444443,
+        "mean_p": 0.26835073286482225,
+        "freq": 0.29004329004329
+       }
+      },
+      "confusion": {
+       "api_shortage": {
+        "api_shortage": 164.0,
+        "natural_disaster": 0.0
+       },
+       "natural_disaster": {
+        "api_shortage": 62.34722222222222,
+        "natural_disaster": 4.652777777777778
+       }
+      }
+     }
+    }
+   },
+   "bootstrap": {
+    "ll_model": {
+     "lo": 0.9414171175185273,
+     "hi": 1.0499587534766215
+    },
+    "ll_hist": {
+     "lo": 1.14598852398274,
+     "hi": 1.246996924330133
+    },
+    "ll_diff": {
+     "lo": -0.23686343954749492,
+     "hi": -0.16660647773573192
+    },
+    "brier_diff": {
+     "lo": -0.11932018274759505,
+     "hi": -0.08523313933041397
+    },
+    "_clusters": 190,
+    "_B": 60
+   }
+  }
+ },
+ "spread_calibration": {
+  "crossfit_coverage": {
+   "0.8": {
+    "severity": {
+     "0.5": 0.3848805639197208,
+     "0.8": 0.6099791490809217,
+     "0.95": 0.7283191387499528
+    },
+    "log_duration": {
+     "0.5": 0.3976446650624268,
+     "0.8": 0.6017616191904048,
+     "0.95": 0.75117168306603
+    }
+   },
+   "0.9": {
+    "severity": {
+     "0.5": 0.4337605356985373,
+     "0.8": 0.6922977586836834,
+     "0.95": 0.8289909667015232
+    },
+    "log_duration": {
+     "0.5": 0.44287730084537563,
+     "0.8": 0.7029783427613925,
+     "0.95": 0.8382746651884141
+    }
+   },
+   "1.0": {
+    "severity": {
+     "0.5": 0.4927053280082648,
+     "0.8": 0.7745927456439847,
+     "0.95": 0.9218011792423115
+    },
+    "log_duration": {
+     "0.5": 0.4929887997177882,
+     "0.8": 0.7870261297922467,
+     "0.95": 0.9197885301046955
+    }
+   },
+   "1.1": {
+    "severity": {
+     "0.5": 0.5333913925390246,
+     "0.8": 0.8624296045254684,
+     "0.95": 0.9730733372809394
+    },
+    "log_duration": {
+     "0.5": 0.5461791163241909,
+     "0.8": 0.859161805651796,
+     "0.95": 0.9724811963766016
+    }
+   },
+   "1.25": {
+    "severity": {
+     "0.5": 0.6274803774583297,
+     "0.8": 0.9388756252126038,
+     "0.95": 0.9943872601514369
+    },
+    "log_duration": {
+     "0.5": 0.6254425308354226,
+     "0.8": 0.9462411651317199,
+     "0.95": 0.9943636375089766
+    }
+   },
+   "1.5": {
+    "severity": {
+     "0.5": 0.7620192004837918,
+     "0.8": 0.9868799843775591,
+     "0.95": 1.0
+    },
+    "log_duration": {
+     "0.5": 0.756499376362239,
+     "0.8": 0.9881115114711552,
+     "0.95": 0.9987448502639437
+    }
+   }
+  },
+  "chosen_spread": 1.0
+ },
+ "impact": {
+  "val": {
+   "historical": {
+    "severity": {
+     "MAE": 0.11747718654812794,
+     "RMSE": 0.13987172818941443,
+     "CRPS": 0.07768579865289521,
+     "coverage": {
+      "0.5": 0.5050188205771644,
+      "0.8": 0.863237139272271,
+      "0.95": 0.9698870765370138
+     },
+     "pinball": {
+      "0.05": 0.01260536223874797,
+      "0.1": 0.02335397941694033,
+      "0.25": 0.046057760816348416,
+      "0.5": 0.05873859327406397,
+      "0.75": 0.04123212477387855,
+      "0.9": 0.017599976087767245,
+      "0.95": 0.008919461585966883
+     }
+    },
+    "duration": {
+     "MAE_days": 85.47718006360196,
+     "MedAE_days": 56.999999999999964,
+     "CRPS_log": 0.5008784568843156,
+     "coverage": {
+      "0.5": 0.49498117942283565,
+      "0.8": 0.8513174404015057,
+      "0.95": 0.9755332496863237
+     },
+     "pinball_log": {
+      "0.05": 0.07628331404499357,
+      "0.1": 0.14051252717534948,
+      "0.25": 0.2881964110017101,
+      "0.5": 0.3761531217518616,
+      "0.75": 0.2779767762090204,
+      "0.9": 0.12543942598149868,
+      "0.95": 0.06345014016310037
+     },
+     "exceed_brier": {
+      "30": 0.09634289697476649,
+      "90": 0.18008778753659557,
+      "180": 0.1625468283842186
+     }
+    },
+    "severity_category": {
+     "brier": 0.57275020214694,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 17,
+       "mild": 0,
+       "moderate": 4,
+       "severe": 13
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 192,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 122,
+       "mild": 28,
+       "moderate": 167,
+       "severe": 167
+      },
+      "severe": {
+       "catastrophic": 214,
+       "mild": 7,
+       "moderate": 276,
+       "severe": 387
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 556,
+      "sev_MAE": 0.14557432838773043,
+      "sev_cov80": 0.9046762589928058,
+      "dur_MedAE": 72.50011721955522,
+      "dur_cov80": 0.9136690647482014
+     },
+     "regulatory_action": {
+      "n": 192,
+      "sev_MAE": 0.0789271466895735,
+      "sev_cov80": 0.8802083333333334,
+      "dur_MedAE": 143.0,
+      "dur_cov80": 0.8125
+     },
+     "api_shortage": {
+      "n": 366,
+      "sev_MAE": 0.12554510921521456,
+      "sev_cov80": 0.8934426229508197,
+      "dur_MedAE": 70.50001123185356,
+      "dur_cov80": 0.8579234972677595
+     },
+     "natural_disaster": {
+      "n": 288,
+      "sev_MAE": 0.10512003245014497,
+      "sev_cov80": 0.7847222222222222,
+      "dur_MedAE": 20.0,
+      "dur_cov80": 0.7777777777777778
+     },
+     "logistics_disruption": {
+      "n": 192,
+      "sev_MAE": 0.07781884005900751,
+      "sev_cov80": 0.7864583333333334,
+      "dur_MedAE": 12.24642784226795,
+      "dur_cov80": 0.8072916666666666
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11623100131265492,
+      "dur_MedAE": 56.498847920150745
+     },
+     "api_supplier": {
+      "sev_MAE": 0.12013359318955867,
+      "dur_MedAE": 57.999999999999964
+     }
+    },
+    "bounds_ok": true
+   },
+   "mean": {
+    "severity": {
+     "MAE": 0.11691325728345302,
+     "RMSE": 0.1384201177566538,
+     "CRPS": 0.11691325728345302,
+     "coverage": {
+      "0.5": 0.0006273525721455458,
+      "0.8": 0.0006273525721455458,
+      "0.95": 0.0006273525721455458
+     },
+     "pinball": {
+      "0.05": 0.057579586627475685,
+      "0.1": 0.05767703574017022,
+      "0.25": 0.05796938307825384,
+      "0.5": 0.05845662864172651,
+      "0.75": 0.05894387420519918,
+      "0.9": 0.05923622154328279,
+      "0.95": 0.059333670655977326
+     }
+    },
+    "duration": {
+     "MAE_days": 85.10719749346806,
+     "MedAE_days": 55.66829915128711,
+     "CRPS_log": 0.7473522983271376,
+     "coverage": {
+      "0.5": 0.0,
+      "0.8": 0.0,
+      "0.95": 0.0
+     },
+     "pinball_log": {
+      "0.05": 0.3653122945079797,
+      "0.1": 0.36624161169193403,
+      "0.25": 0.3690295632437971,
+      "0.5": 0.3736761491635688,
+      "0.75": 0.3783227350833406,
+      "0.9": 0.38111068663520364,
+      "0.95": 0.3820400038191579
+     },
+     "exceed_brier": {
+      "30": 0.15558343789209536,
+      "90": 0.2728983688833124,
+      "180": 0.2565872020075282
+     }
+    },
+    "severity_category": {
+     "brier": 1.0388958594730238,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 7,
+       "mild": 0,
+       "moderate": 1,
+       "severe": 5
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 192,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 6,
+       "mild": 2,
+       "moderate": 23,
+       "severe": 18
+      },
+      "severe": {
+       "catastrophic": 340,
+       "mild": 33,
+       "moderate": 423,
+       "severe": 544
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 556,
+      "sev_MAE": 0.14424503938676117,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 68.39050549897453,
+      "dur_cov80": 0.0
+     },
+     "regulatory_action": {
+      "n": 192,
+      "sev_MAE": 0.08059929581959407,
+      "sev_cov80": 0.005208333333333333,
+      "dur_MedAE": 127.25276636901552,
+      "dur_cov80": 0.0
+     },
+     "api_shortage": {
+      "n": 366,
+      "sev_MAE": 0.12348622679475935,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 70.70771189585705,
+      "dur_cov80": 0.0
+     },
+     "natural_disaster": {
+      "n": 288,
+      "sev_MAE": 0.10696595726782906,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 21.17533407326699,
+      "dur_cov80": 0.0
+     },
+     "logistics_disruption": {
+      "n": 192,
+      "sev_MAE": 0.07647015996565686,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 12.23557006940446,
+      "dur_cov80": 0.0
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11596096042749361,
+      "dur_MedAE": 54.98529192618057
+     },
+     "api_supplier": {
+      "sev_MAE": 0.11894320244792443,
+      "dur_MedAE": 56.4571253282018
+     }
+    },
+    "bounds_ok": true
+   },
+   "independent": {
+    "severity": {
+     "MAE": 0.11841729745440949,
+     "RMSE": 0.14131125889019425,
+     "CRPS": 0.07832216268412032,
+     "coverage": {
+      "0.5": 0.4893350062735257,
+      "0.8": 0.7898368883312421,
+      "0.95": 0.9303638644918444
+     },
+     "pinball": {
+      "0.05": 0.012899014332364503,
+      "0.1": 0.023662387449529115,
+      "0.25": 0.04615410815852981,
+      "0.5": 0.059208648727204743,
+      "0.75": 0.041488086747336284,
+      "0.9": 0.01822048923916776,
+      "0.95": 0.009463023422263647
+     }
+    },
+    "duration": {
+     "MAE_days": 86.02656189774612,
+     "MedAE_days": 58.19112847415764,
+     "CRPS_log": 0.5062124469711913,
+     "coverage": {
+      "0.5": 0.493099121706399,
+      "0.8": 0.794228356336261,
+      "0.95": 0.9341279799247177
+     },
+     "pinball_log": {
+      "0.05": 0.0779999354387715,
+      "0.1": 0.1426018604824938,
+      "0.25": 0.2905672537809419,
+      "0.5": 0.3782935910496807,
+      "0.75": 0.27945129616223396,
+      "0.9": 0.12988994484325267,
+      "0.95": 0.06792937358581481
+     },
+     "exceed_brier": {
+      "30": 0.09744873832427157,
+      "90": 0.18170492123239929,
+      "180": 0.16427267531019102
+     }
+    },
+    "severity_category": {
+     "brier": 0.5733434546214973,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 47,
+       "mild": 0,
+       "moderate": 15,
+       "severe": 48
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 192,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 111,
+       "mild": 22,
+       "moderate": 164,
+       "severe": 154
+      },
+      "severe": {
+       "catastrophic": 195,
+       "mild": 13,
+       "moderate": 268,
+       "severe": 365
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 556,
+      "sev_MAE": 0.14549532112748598,
+      "sev_cov80": 0.7841726618705036,
+      "dur_MedAE": 74.52043678478191,
+      "dur_cov80": 0.7859712230215827
+     },
+     "regulatory_action": {
+      "n": 192,
+      "sev_MAE": 0.07879724004198828,
+      "sev_cov80": 0.8125,
+      "dur_MedAE": 134.77550325412568,
+      "dur_cov80": 0.7864583333333334
+     },
+     "api_shortage": {
+      "n": 366,
+      "sev_MAE": 0.12645958889737782,
+      "sev_cov80": 0.7923497267759563,
+      "dur_MedAE": 82.2913371895406,
+      "dur_cov80": 0.8114754098360656
+     },
+     "natural_disaster": {
+      "n": 288,
+      "sev_MAE": 0.10642868490680327,
+      "sev_cov80": 0.7881944444444444,
+      "dur_MedAE": 21.71325812583503,
+      "dur_cov80": 0.7951388888888888
+     },
+     "logistics_disruption": {
+      "n": 192,
+      "sev_MAE": 0.08227621207179771,
+      "sev_cov80": 0.78125,
+      "dur_MedAE": 10.890047548514751,
+      "dur_cov80": 0.7916666666666666
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11692001578448515,
+      "dur_MedAE": 56.14036554257039
+     },
+     "api_supplier": {
+      "sev_MAE": 0.12160894895120307,
+      "dur_MedAE": 62.13489545343727
+     }
+    },
+    "bounds_ok": true
+   },
+   "joint": {
+    "severity": {
+     "MAE": 0.11896703295430149,
+     "RMSE": 0.14113439331127467,
+     "CRPS": 0.07819638005056416,
+     "coverage": {
+      "0.5": 0.49247176913425345,
+      "0.8": 0.7967377666248432,
+      "0.95": 0.9316185696361355
+     },
+     "pinball": {
+      "0.05": 0.012819031003333765,
+      "0.1": 0.023446771804259782,
+      "0.25": 0.0461089555829387,
+      "0.5": 0.05948351647715074,
+      "0.75": 0.04132579551125331,
+      "0.9": 0.018241091319862544,
+      "0.95": 0.009470584974153453
+     }
+    },
+    "duration": {
+     "MAE_days": 85.92596444999946,
+     "MedAE_days": 57.84229014579897,
+     "CRPS_log": 0.507369353361605,
+     "coverage": {
+      "0.5": 0.49372647427854455,
+      "0.8": 0.7967377666248432,
+      "0.95": 0.9303638644918444
+     },
+     "pinball_log": {
+      "0.05": 0.07810604674825819,
+      "0.1": 0.14281094694693458,
+      "0.25": 0.29049325383694774,
+      "0.5": 0.37859353097649434,
+      "0.75": 0.2820035007645633,
+      "0.9": 0.12979924226580253,
+      "0.95": 0.06777792545595686
+     },
+     "exceed_brier": {
+      "30": 0.09776028161159905,
+      "90": 0.18221804684232537,
+      "180": 0.1642125261396905
+     }
+    },
+    "severity_category": {
+     "brier": 0.5728024954691203,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 52,
+       "mild": 0,
+       "moderate": 20,
+       "severe": 48
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 192,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 113,
+       "mild": 22,
+       "moderate": 160,
+       "severe": 146
+      },
+      "severe": {
+       "catastrophic": 188,
+       "mild": 13,
+       "moderate": 267,
+       "severe": 373
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 556,
+      "sev_MAE": 0.1458249611171791,
+      "sev_cov80": 0.8003597122302158,
+      "dur_MedAE": 71.05533412777905,
+      "dur_cov80": 0.7823741007194245
+     },
+     "regulatory_action": {
+      "n": 192,
+      "sev_MAE": 0.07772378868099035,
+      "sev_cov80": 0.8072916666666666,
+      "dur_MedAE": 131.36153797352986,
+      "dur_cov80": 0.8020833333333334
+     },
+     "api_shortage": {
+      "n": 366,
+      "sev_MAE": 0.12797585561369618,
+      "sev_cov80": 0.7950819672131147,
+      "dur_MedAE": 79.08079430848683,
+      "dur_cov80": 0.8169398907103825
+     },
+     "natural_disaster": {
+      "n": 288,
+      "sev_MAE": 0.10842927068515369,
+      "sev_cov80": 0.7881944444444444,
+      "dur_MedAE": 22.897669859723763,
+      "dur_cov80": 0.7951388888888888
+     },
+     "logistics_disruption": {
+      "n": 192,
+      "sev_MAE": 0.08106776879853005,
+      "sev_cov80": 0.7916666666666666,
+      "dur_MedAE": 10.8111406527887,
+      "dur_cov80": 0.796875
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11714968425888815,
+      "dur_MedAE": 55.006532275673074
+     },
+     "api_supplier": {
+      "sev_MAE": 0.12284094913214715,
+      "dur_MedAE": 63.63557245784997
+     }
+    },
+    "bounds_ok": true
+   },
+   "quantile": {
+    "severity": {
+     "pinball": {
+      "0.05": 0.012644323286513224,
+      "0.1": 0.02328550556752511,
+      "0.25": 0.04551201871258436,
+      "0.5": 0.05921449842986718,
+      "0.75": 0.04093906244228131,
+      "0.9": 0.017563372415006537,
+      "0.95": 0.008926158864613846
+     },
+     "MAE": 0.11842899685973436,
+     "coverage_80": 0.8506900878293601
+    },
+    "duration": {
+     "pinball_log": {
+      "0.05": 0.07685643576945937,
+      "0.1": 0.14191557540113414,
+      "0.25": 0.28741525186774597,
+      "0.5": 0.3783982162182569,
+      "0.75": 0.28057038377373417,
+      "0.9": 0.1250807688108506,
+      "0.95": 0.06350711235273389
+     },
+     "MedAE_days": 55.49270425471677,
+     "coverage_80": 0.7634880803011292
+    }
+   },
+   "dependence": {
+    "quality_failure": {
+     "truth": 0.1441573809336627,
+     "joint": 0.06432705669093709,
+     "joint_joint_exceed": 0.07764988009592326,
+     "independent": -0.009839783635582687,
+     "independent_joint_exceed": 0.06063549160671463,
+     "historical": -0.0122761140393379,
+     "historical_joint_exceed": 0.06892086330935251,
+     "truth_joint_exceed": 0.07194244604316546
+    },
+    "regulatory_action": {
+     "truth": 0.1631405196724025,
+     "joint": 0.25243146118266985,
+     "joint_joint_exceed": 0.0,
+     "independent": 0.047363664385447084,
+     "independent_joint_exceed": 0.0,
+     "historical": 0.09673897468519566,
+     "historical_joint_exceed": 0.0,
+     "truth_joint_exceed": 0.0
+    },
+    "api_shortage": {
+     "truth": 0.04938833148210077,
+     "joint": 0.046637492176291984,
+     "joint_joint_exceed": 0.06397085610200365,
+     "independent": -0.00892314777038913,
+     "independent_joint_exceed": 0.06579234972677596,
+     "historical": 0.07568087338434057,
+     "historical_joint_exceed": 0.07061020036429873,
+     "truth_joint_exceed": 0.060109289617486336
+    },
+    "natural_disaster": {
+     "truth": -0.0028064896940616577,
+     "joint": -0.015574860659880056,
+     "joint_joint_exceed": 0.061828703703703705,
+     "independent": -0.10223870832555068,
+     "independent_joint_exceed": 0.05482638888888889,
+     "historical": -0.08680290066282201,
+     "historical_joint_exceed": 0.04931712962962963,
+     "truth_joint_exceed": 0.05555555555555555
+    },
+    "logistics_disruption": {
+     "truth": -0.10554978373879097,
+     "joint": -0.17159928430092797,
+     "joint_joint_exceed": 0.04871527777777778,
+     "independent": -0.0704745706286654,
+     "independent_joint_exceed": 0.06418402777777778,
+     "historical": -0.0666175072800367,
+     "historical_joint_exceed": 0.06708333333333333,
+     "truth_joint_exceed": 0.03125
+    }
+   },
+   "bootstrap_joint_minus_historical_CRPS": {
+    "severity": {
+     "lo": -0.00029857238749391585,
+     "hi": 0.0013053375184296316
+    },
+    "log_duration": {
+     "lo": 0.0002433717134517344,
+     "hi": 0.013226571693287208
+    },
+    "_clusters": 373,
+    "_B": 200
+   }
+  },
+  "test": {
+   "historical": {
+    "severity": {
+     "MAE": 0.11831015875401926,
+     "RMSE": 0.14032283006767318,
+     "CRPS": 0.07802444844611421,
+     "coverage": {
+      "0.5": 0.5066225165562914,
+      "0.8": 0.8516556291390729,
+      "0.95": 0.9708609271523179
+     },
+     "pinball": {
+      "0.05": 0.012659633070541937,
+      "0.1": 0.023380137008725828,
+      "0.25": 0.04661152208979057,
+      "0.5": 0.05915507937700963,
+      "0.75": 0.04093298850656511,
+      "0.9": 0.017411949079140527,
+      "0.95": 0.008773096489863694
+     }
+    },
+    "duration": {
+     "MAE_days": 85.63877781344723,
+     "MedAE_days": 56.997199698945714,
+     "CRPS_log": 0.5004826841256645,
+     "coverage": {
+      "0.5": 0.4960264900662252,
+      "0.8": 0.8437086092715231,
+      "0.95": 0.9721854304635762
+     },
+     "pinball_log": {
+      "0.05": 0.07637480520100642,
+      "0.1": 0.14241771078107107,
+      "0.25": 0.2913109711096768,
+      "0.5": 0.37425023570608834,
+      "0.75": 0.2724891030905002,
+      "0.9": 0.12415531092019448,
+      "0.95": 0.06349686223951376
+     },
+     "exceed_brier": {
+      "30": 0.10285347314201619,
+      "90": 0.18030802060338486,
+      "180": 0.16218816777041942
+     }
+    },
+    "severity_category": {
+     "brier": 0.5651752465047829,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 12,
+       "mild": 0,
+       "moderate": 4,
+       "severe": 17
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 225,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 118,
+       "mild": 27,
+       "moderate": 156,
+       "severe": 172
+      },
+      "severe": {
+       "catastrophic": 212,
+       "mild": 9,
+       "moderate": 238,
+       "severe": 320
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 543,
+      "sev_MAE": 0.1502045516653342,
+      "sev_cov80": 0.9060773480662984,
+      "dur_MedAE": 69.49907062875938,
+      "dur_cov80": 0.8968692449355433
+     },
+     "regulatory_action": {
+      "n": 165,
+      "sev_MAE": 0.07587128272145557,
+      "sev_cov80": 0.896969696969697,
+      "dur_MedAE": 170.4995412840177,
+      "dur_cov80": 0.7212121212121212
+     },
+     "api_shortage": {
+      "n": 331,
+      "sev_MAE": 0.11650265926736894,
+      "sev_cov80": 0.9123867069486404,
+      "dur_MedAE": 73.99541274750968,
+      "dur_cov80": 0.8429003021148036
+     },
+     "natural_disaster": {
+      "n": 246,
+      "sev_MAE": 0.11407444004636864,
+      "sev_cov80": 0.7357723577235772,
+      "dur_MedAE": 20.49594107321924,
+      "dur_cov80": 0.8170731707317073
+     },
+     "logistics_disruption": {
+      "n": 225,
+      "sev_MAE": 0.07975028465042944,
+      "sev_cov80": 0.7244444444444444,
+      "dur_MedAE": 12.999999999999996,
+      "dur_cov80": 0.8355555555555556
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11917302308653997,
+      "dur_MedAE": 53.99999999999997
+     },
+     "api_supplier": {
+      "sev_MAE": 0.11628405381357701,
+      "dur_MedAE": 63.000000000000036
+     }
+    },
+    "bounds_ok": true
+   },
+   "mean": {
+    "severity": {
+     "MAE": 0.11900195872681628,
+     "RMSE": 0.13960725522901343,
+     "CRPS": 0.11900195872681628,
+     "coverage": {
+      "0.5": 0.0,
+      "0.8": 0.0,
+      "0.95": 0.0
+     },
+     "pinball": {
+      "0.05": 0.055545838570567684,
+      "0.1": 0.05598529865866108,
+      "0.25": 0.05730367892294123,
+      "0.5": 0.05950097936340814,
+      "0.75": 0.061698279803875065,
+      "0.9": 0.06301666006815522,
+      "0.95": 0.0634561201562486
+     }
+    },
+    "duration": {
+     "MAE_days": 85.57220271659163,
+     "MedAE_days": 56.64507137972987,
+     "CRPS_log": 0.74977495917012,
+     "coverage": {
+      "0.5": 0.0,
+      "0.8": 0.0,
+      "0.95": 0.0
+     },
+     "pinball_log": {
+      "0.05": 0.36088179836612105,
+      "0.1": 0.36243798516822534,
+      "0.25": 0.36710654557453837,
+      "0.5": 0.37488747958506,
+      "0.75": 0.3826684135955816,
+      "0.9": 0.3873369740018946,
+      "0.95": 0.38889316080399894
+     },
+     "exceed_brier": {
+      "30": 0.17483443708609273,
+      "90": 0.2801324503311258,
+      "180": 0.25629139072847684
+     }
+    },
+    "severity_category": {
+     "brier": 1.0172185430463576,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 2,
+       "mild": 0,
+       "moderate": 0,
+       "severe": 3
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 225,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 9,
+       "mild": 4,
+       "moderate": 23,
+       "severe": 14
+      },
+      "severe": {
+       "catastrophic": 331,
+       "mild": 32,
+       "moderate": 375,
+       "severe": 492
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 543,
+      "sev_MAE": 0.1500031840151904,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 68.28866472689434,
+      "dur_cov80": 0.0
+     },
+     "regulatory_action": {
+      "n": 165,
+      "sev_MAE": 0.07891177922816076,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 158.15493552584536,
+      "dur_cov80": 0.0
+     },
+     "api_shortage": {
+      "n": 331,
+      "sev_MAE": 0.11733302683699316,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 74.55246818109448,
+      "dur_cov80": 0.0
+     },
+     "natural_disaster": {
+      "n": 246,
+      "sev_MAE": 0.11401846608273257,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 21.02940367421387,
+      "dur_cov80": 0.0
+     },
+     "logistics_disruption": {
+      "n": 225,
+      "sev_MAE": 0.08148893620089225,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 12.746495938899931,
+      "dur_cov80": 0.0
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11981952740993213,
+      "dur_MedAE": 54.22446575119457
+     },
+     "api_supplier": {
+      "sev_MAE": 0.11708221319373498,
+      "dur_MedAE": 61.27701310114874
+     }
+    },
+    "bounds_ok": true
+   },
+   "independent": {
+    "severity": {
+     "MAE": 0.12013204183395834,
+     "RMSE": 0.14299411931509032,
+     "CRPS": 0.07941486128917329,
+     "coverage": {
+      "0.5": 0.47218543046357614,
+      "0.8": 0.7754966887417218,
+      "0.95": 0.9112582781456954
+     },
+     "pinball": {
+      "0.05": 0.013012944338809281,
+      "0.1": 0.02392513795162466,
+      "0.25": 0.047368382978191695,
+      "0.5": 0.06006602091697917,
+      "0.75": 0.04150600854648447,
+      "0.9": 0.018470406174686232,
+      "0.95": 0.009678849913766059
+     }
+    },
+    "duration": {
+     "MAE_days": 86.15086873406563,
+     "MedAE_days": 60.22729057539712,
+     "CRPS_log": 0.5053760491591003,
+     "coverage": {
+      "0.5": 0.49205298013245036,
+      "0.8": 0.7900662251655629,
+      "0.95": 0.9317880794701987
+     },
+     "pinball_log": {
+      "0.05": 0.07847777760439409,
+      "0.1": 0.1453144070505412,
+      "0.25": 0.2948394028213226,
+      "0.5": 0.3766416788312575,
+      "0.75": 0.27629461054000004,
+      "0.9": 0.12803711852915686,
+      "0.95": 0.0671715355525182
+     },
+     "exceed_brier": {
+      "30": 0.10428685798381163,
+      "90": 0.18021884473877853,
+      "180": 0.161953097866078
+     }
+    },
+    "severity_category": {
+     "brier": 0.5734124797645328,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 42,
+       "mild": 0,
+       "moderate": 12,
+       "severe": 35
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 225,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 121,
+       "mild": 25,
+       "moderate": 119,
+       "severe": 163
+      },
+      "severe": {
+       "catastrophic": 179,
+       "mild": 11,
+       "moderate": 267,
+       "severe": 311
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 543,
+      "sev_MAE": 0.15004206378656265,
+      "sev_cov80": 0.7716390423572744,
+      "dur_MedAE": 68.88520248240735,
+      "dur_cov80": 0.7808471454880295
+     },
+     "regulatory_action": {
+      "n": 165,
+      "sev_MAE": 0.07679488926247462,
+      "sev_cov80": 0.7818181818181819,
+      "dur_MedAE": 148.08343206197424,
+      "dur_cov80": 0.7151515151515152
+     },
+     "api_shortage": {
+      "n": 331,
+      "sev_MAE": 0.12087056864318907,
+      "sev_cov80": 0.8036253776435045,
+      "dur_MedAE": 83.24171116037603,
+      "dur_cov80": 0.7945619335347432
+     },
+     "natural_disaster": {
+      "n": 246,
+      "sev_MAE": 0.11758991035670693,
+      "sev_cov80": 0.7317073170731707,
+      "dur_MedAE": 20.351413878433977,
+      "dur_cov80": 0.8455284552845529
+     },
+     "logistics_disruption": {
+      "n": 225,
+      "sev_MAE": 0.08142270949430996,
+      "sev_cov80": 0.7866666666666666,
+      "dur_MedAE": 11.198488866272164,
+      "dur_cov80": 0.8
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11984552689384644,
+      "dur_MedAE": 57.23261434044153
+     },
+     "api_supplier": {
+      "sev_MAE": 0.12080481194832304,
+      "dur_MedAE": 70.70979692814562
+     }
+    },
+    "bounds_ok": true
+   },
+   "joint": {
+    "severity": {
+     "MAE": 0.11984287601264203,
+     "RMSE": 0.14210166853475528,
+     "CRPS": 0.07914796806149962,
+     "coverage": {
+      "0.5": 0.47549668874172185,
+      "0.8": 0.7741721854304636,
+      "0.95": 0.9178807947019868
+     },
+     "pinball": {
+      "0.05": 0.012914036146117976,
+      "0.1": 0.02394612804892315,
+      "0.25": 0.04712263960547357,
+      "0.5": 0.059921438006321014,
+      "0.75": 0.04141713003436138,
+      "0.9": 0.01834600088225212,
+      "0.95": 0.00959945347522014
+     }
+    },
+    "duration": {
+     "MAE_days": 86.46681608474155,
+     "MedAE_days": 60.0199021253496,
+     "CRPS_log": 0.5067370591988944,
+     "coverage": {
+      "0.5": 0.48741721854304637,
+      "0.8": 0.795364238410596,
+      "0.95": 0.928476821192053
+     },
+     "pinball_log": {
+      "0.05": 0.07851543643719992,
+      "0.1": 0.14413401039273127,
+      "0.25": 0.29592741430286507,
+      "0.5": 0.3794227645576133,
+      "0.75": 0.27739851840993157,
+      "0.9": 0.12734026596488462,
+      "0.95": 0.06680535716759908
+     },
+     "exceed_brier": {
+      "30": 0.10452532008830022,
+      "90": 0.18108565121412806,
+      "180": 0.16232954378219278
+     }
+    },
+    "severity_category": {
+     "brier": 0.5740752317880795,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 45,
+       "mild": 1,
+       "moderate": 11,
+       "severe": 38
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 225,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 105,
+       "mild": 25,
+       "moderate": 139,
+       "severe": 171
+      },
+      "severe": {
+       "catastrophic": 192,
+       "mild": 10,
+       "moderate": 248,
+       "severe": 300
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 543,
+      "sev_MAE": 0.14929637119427455,
+      "sev_cov80": 0.7808471454880295,
+      "dur_MedAE": 71.65572119295626,
+      "dur_cov80": 0.7992633517495396
+     },
+     "regulatory_action": {
+      "n": 165,
+      "sev_MAE": 0.07681060303971869,
+      "sev_cov80": 0.7757575757575758,
+      "dur_MedAE": 146.813166048384,
+      "dur_cov80": 0.6848484848484848
+     },
+     "api_shortage": {
+      "n": 331,
+      "sev_MAE": 0.12051772981899206,
+      "sev_cov80": 0.7915407854984894,
+      "dur_MedAE": 86.64238301626202,
+      "dur_cov80": 0.7915407854984894
+     },
+     "natural_disaster": {
+      "n": 246,
+      "sev_MAE": 0.11796863712740013,
+      "sev_cov80": 0.7357723577235772,
+      "dur_MedAE": 22.226834262316807,
+      "dur_cov80": 0.8617886178861789
+     },
+     "logistics_disruption": {
+      "n": 225,
+      "sev_MAE": 0.08137515740274665,
+      "sev_cov80": 0.7733333333333333,
+      "dur_MedAE": 11.709740454161562,
+      "dur_cov80": 0.8
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11952574183130145,
+      "dur_MedAE": 57.04866602987795
+     },
+     "api_supplier": {
+      "sev_MAE": 0.12058754363578987,
+      "dur_MedAE": 68.1176188935008
+     }
+    },
+    "bounds_ok": true
+   },
+   "quantile": {
+    "severity": {
+     "pinball": {
+      "0.05": 0.012657422975526876,
+      "0.1": 0.02337484989536454,
+      "0.25": 0.04626686233883522,
+      "0.5": 0.059564790926827926,
+      "0.75": 0.04108137735228442,
+      "0.9": 0.01736008836651037,
+      "0.95": 0.008733231838208885
+     },
+     "MAE": 0.11912958185365585,
+     "coverage_80": 0.83841059602649
+    },
+    "duration": {
+     "pinball_log": {
+      "0.05": 0.07658944375665468,
+      "0.1": 0.14207956839025612,
+      "0.25": 0.29086486522901966,
+      "0.5": 0.377278247366489,
+      "0.75": 0.27498736740949686,
+      "0.9": 0.12581774467723356,
+      "0.95": 0.06448011884203499
+     },
+     "MedAE_days": 56.61932269712662,
+     "coverage_80": 0.7642384105960265
+    }
+   },
+   "dependence": {
+    "quality_failure": {
+     "truth": 0.0788321748065966,
+     "joint": 0.12182719386589122,
+     "joint_joint_exceed": 0.07704726826273788,
+     "independent": 0.011591966213486212,
+     "independent_joint_exceed": 0.05939840392879067,
+     "historical": 0.04919663631572221,
+     "historical_joint_exceed": 0.0701780233271946,
+     "truth_joint_exceed": 0.07734806629834254
+    },
+    "regulatory_action": {
+     "truth": 0.16075168594027942,
+     "joint": 0.1850288732396031,
+     "joint_joint_exceed": 0.03816161616161616,
+     "independent": -0.18522776634315874,
+     "independent_joint_exceed": 0.030767676767676767,
+     "historical": 0.06230363097055462,
+     "historical_joint_exceed": 0.07048484848484848,
+     "truth_joint_exceed": 0.09090909090909091
+    },
+    "api_shortage": {
+     "truth": 0.019359923303221237,
+     "joint": 0.04690120669298071,
+     "joint_joint_exceed": 0.06486404833836858,
+     "independent": -0.09210839872034782,
+     "independent_joint_exceed": 0.06736153071500503,
+     "historical": 0.1504218962598694,
+     "historical_joint_exceed": 0.07587109768378651,
+     "truth_joint_exceed": 0.0755287009063444
+    },
+    "natural_disaster": {
+     "truth": 0.10499488792400519,
+     "joint": 0.02537931331660616,
+     "joint_joint_exceed": 0.06204607046070461,
+     "independent": 0.0674496898724538,
+     "independent_joint_exceed": 0.05524390243902439,
+     "historical": 0.10669625496735402,
+     "historical_joint_exceed": 0.04978319783197832,
+     "truth_joint_exceed": 0.032520325203252036
+    },
+    "logistics_disruption": {
+     "truth": -0.10568155199439981,
+     "joint": -0.059753177839995404,
+     "joint_joint_exceed": 0.037985185185185184,
+     "independent": -0.03009719739178014,
+     "independent_joint_exceed": 0.05435555555555555,
+     "historical": -0.11038203510462587,
+     "historical_joint_exceed": 0.05165925925925926,
+     "truth_joint_exceed": 0.04
+    }
+   },
+   "bootstrap_joint_minus_historical_CRPS": {
+    "severity": {
+     "lo": 0.0003377394301427486,
+     "hi": 0.002285499344930701
+    },
+    "log_duration": {
+     "lo": 0.00011415714003156517,
+     "hi": 0.012842147975442253
+    },
+    "_clusters": 376,
+    "_B": 200
+   }
+  },
+  "test_ood_severe": {
+   "historical": {
+    "severity": {
+     "MAE": 0.13324319391854939,
+     "RMSE": 0.14896780141383845,
+     "CRPS": 0.0850680873857025,
+     "coverage": {
+      "0.5": 0.32260659694288013,
+      "0.8": 0.8648431214802896,
+      "0.95": 0.8913917940466614
+     },
+     "pinball": {
+      "0.05": 0.017812507572228017,
+      "0.1": 0.03229533794878255,
+      "0.25": 0.06120456588032982,
+      "0.5": 0.06662159695927469,
+      "0.75": 0.03354811827340574,
+      "0.9": 0.009192427297027909,
+      "0.95": 0.004826011706786587
+     }
+    },
+    "duration": {
+     "MAE_days": 78.0825159865638,
+     "MedAE_days": 55.0,
+     "CRPS_log": 0.5053889716660626,
+     "coverage": {
+      "0.5": 0.501206757843926,
+      "0.8": 0.833467417538214,
+      "0.95": 0.9734513274336283
+     },
+     "pinball_log": {
+      "0.05": 0.07825350129814444,
+      "0.1": 0.14541522918326769,
+      "0.25": 0.2928771713799382,
+      "0.5": 0.37896475203439717,
+      "0.75": 0.2758858335128895,
+      "0.9": 0.12558028136996113,
+      "0.95": 0.06375850829338676
+     },
+     "exceed_brier": {
+      "30": 0.1129802359882006,
+      "90": 0.18628736926790027,
+      "180": 0.1526623759721105
+     }
+    },
+    "severity_category": {
+     "brier": 0.6536049521766336,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 20,
+       "mild": 0,
+       "moderate": 0,
+       "severe": 1
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 189,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 265,
+       "mild": 0,
+       "moderate": 21,
+       "severe": 94
+      },
+      "severe": {
+       "catastrophic": 485,
+       "mild": 0,
+       "moderate": 8,
+       "severe": 160
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 435,
+      "sev_MAE": 0.15759074764423348,
+      "sev_cov80": 1.0,
+      "dur_MedAE": 74.00000000000003,
+      "dur_cov80": 0.8597701149425288
+     },
+     "regulatory_action": {
+      "n": 85,
+      "sev_MAE": 0.06625451269523332,
+      "sev_cov80": 1.0,
+      "dur_MedAE": 138.49954627911816,
+      "dur_cov80": 0.7529411764705882
+     },
+     "api_shortage": {
+      "n": 327,
+      "sev_MAE": 0.13407399474345416,
+      "sev_cov80": 1.0,
+      "dur_MedAE": 65.99523798725343,
+      "dur_cov80": 0.8501529051987767
+     },
+     "natural_disaster": {
+      "n": 207,
+      "sev_MAE": 0.16649417355107882,
+      "sev_cov80": 0.34299516908212563,
+      "dur_MedAE": 20.495613697550013,
+      "dur_cov80": 0.8405797101449275
+     },
+     "logistics_disruption": {
+      "n": 189,
+      "sev_MAE": 0.06947720121818876,
+      "sev_cov80": 0.8306878306878307,
+      "dur_MedAE": 13.493901531919196,
+      "dur_cov80": 0.7724867724867724
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.12684110015050257,
+      "dur_MedAE": 55.00000000000001
+     },
+     "api_supplier": {
+      "sev_MAE": 0.1444858951697536,
+      "dur_MedAE": 54.49885844153815
+     }
+    },
+    "bounds_ok": true
+   },
+   "mean": {
+    "severity": {
+     "MAE": 0.14392623532074117,
+     "RMSE": 0.16039295705051632,
+     "CRPS": 0.14392623532074117,
+     "coverage": {
+      "0.5": 0.0,
+      "0.8": 0.0,
+      "0.95": 0.0
+     },
+     "pinball": {
+      "0.05": 0.014252451069598604,
+      "0.1": 0.02066474735746216,
+      "0.25": 0.039901636221052826,
+      "0.5": 0.07196311766037058,
+      "0.75": 0.10402459909968836,
+      "0.9": 0.12326148796327906,
+      "0.95": 0.1296737842511426
+     }
+    },
+    "duration": {
+     "MAE_days": 78.35725118466037,
+     "MedAE_days": 54.994964425735304,
+     "CRPS_log": 0.7571370258136227,
+     "coverage": {
+      "0.5": 0.0,
+      "0.8": 0.0,
+      "0.95": 0.0
+     },
+     "pinball_log": {
+      "0.05": 0.37625039287165896,
+      "0.1": 0.37650796176445367,
+      "0.25": 0.37728066844283775,
+      "0.5": 0.37856851290681137,
+      "0.75": 0.37985635737078494,
+      "0.9": 0.380629064049169,
+      "0.95": 0.38088663294196373
+     },
+     "exceed_brier": {
+      "30": 0.18101367658889783,
+      "90": 0.29686242960579245,
+      "180": 0.23169750603378922
+     }
+    },
+    "severity_category": {
+     "brier": 1.3000804505229284,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 3,
+       "mild": 0,
+       "moderate": 0,
+       "severe": 0
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 189,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 38,
+       "mild": 0,
+       "moderate": 4,
+       "severe": 16
+      },
+      "severe": {
+       "catastrophic": 729,
+       "mild": 0,
+       "moderate": 25,
+       "severe": 239
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 435,
+      "sev_MAE": 0.1684582839438145,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 72.4890124289073,
+      "dur_cov80": 0.0
+     },
+     "regulatory_action": {
+      "n": 85,
+      "sev_MAE": 0.09166027671675205,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 140.16795505233046,
+      "dur_cov80": 0.0
+     },
+     "api_shortage": {
+      "n": 327,
+      "sev_MAE": 0.15062504329856943,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 67.11666361107577,
+      "dur_cov80": 0.0
+     },
+     "natural_disaster": {
+      "n": 207,
+      "sev_MAE": 0.16783439146529788,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 21.1819171585458,
+      "dur_cov80": 0.0
+     },
+     "logistics_disruption": {
+      "n": 189,
+      "sev_MAE": 0.07319431362565722,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 14.507125001330046,
+      "dur_cov80": 0.0
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.1373192577989891,
+      "dur_MedAE": 55.20324087745924
+     },
+     "api_supplier": {
+      "sev_MAE": 0.15552873243211077,
+      "dur_MedAE": 54.06733534323878
+     }
+    },
+    "bounds_ok": true
+   },
+   "independent": {
+    "severity": {
+     "MAE": 0.1379824247623687,
+     "RMSE": 0.15546951555497307,
+     "CRPS": 0.08999325195157731,
+     "coverage": {
+      "0.5": 0.31134352373290425,
+      "0.8": 0.5784392598551891,
+      "0.95": 0.7683024939662108
+     },
+     "pinball": {
+      "0.05": 0.01806495008266145,
+      "0.1": 0.03274208860120386,
+      "0.25": 0.06163017933945572,
+      "0.5": 0.06899121238118434,
+      "0.75": 0.03664623377578021,
+      "0.9": 0.015373372710502278,
+      "0.95": 0.009341264130636878
+     }
+    },
+    "duration": {
+     "MAE_days": 79.81661680940859,
+     "MedAE_days": 58.98772474960012,
+     "CRPS_log": 0.5204939531526086,
+     "coverage": {
+      "0.5": 0.49557522123893805,
+      "0.8": 0.7851971037811746,
+      "0.95": 0.915526950925181
+     },
+     "pinball_log": {
+      "0.05": 0.08216322721929345,
+      "0.1": 0.15010998875934428,
+      "0.25": 0.30166404446999817,
+      "0.5": 0.38852256479862934,
+      "0.75": 0.2867682742657688,
+      "0.9": 0.13034340164759367,
+      "0.95": 0.06765390004395735
+     },
+     "exceed_brier": {
+      "30": 0.11882518101367659,
+      "90": 0.1905240278895146,
+      "180": 0.15746680968981852
+     }
+    },
+    "severity_category": {
+     "brier": 0.6917347278090641,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 37,
+       "mild": 0,
+       "moderate": 0,
+       "severe": 8
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 189,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 280,
+       "mild": 0,
+       "moderate": 19,
+       "severe": 87
+      },
+      "severe": {
+       "catastrophic": 453,
+       "mild": 0,
+       "moderate": 10,
+       "severe": 160
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 435,
+      "sev_MAE": 0.16258244376770153,
+      "sev_cov80": 0.593103448275862,
+      "dur_MedAE": 80.23739525821716,
+      "dur_cov80": 0.7908045977011494
+     },
+     "regulatory_action": {
+      "n": 85,
+      "sev_MAE": 0.07341028103392008,
+      "sev_cov80": 0.5176470588235295,
+      "dur_MedAE": 130.8550971579536,
+      "dur_cov80": 0.7529411764705882
+     },
+     "api_shortage": {
+      "n": 327,
+      "sev_MAE": 0.14955285290966935,
+      "sev_cov80": 0.5871559633027523,
+      "dur_MedAE": 79.12603418031806,
+      "dur_cov80": 0.8012232415902141
+     },
+     "natural_disaster": {
+      "n": 207,
+      "sev_MAE": 0.15491532286894755,
+      "sev_cov80": 0.32367149758454106,
+      "dur_MedAE": 23.658319797972297,
+      "dur_cov80": 0.7971014492753623
+     },
+     "logistics_disruption": {
+      "n": 189,
+      "sev_MAE": 0.07183948316114752,
+      "sev_cov80": 0.8359788359788359,
+      "dur_MedAE": 12.636307510155547,
+      "dur_cov80": 0.746031746031746
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.13084423965287573,
+      "dur_MedAE": 56.13435344383656
+     },
+     "api_supplier": {
+      "sev_MAE": 0.15051777422294169,
+      "dur_MedAE": 63.115456216355035
+     }
+    },
+    "bounds_ok": true
+   },
+   "joint": {
+    "severity": {
+     "MAE": 0.13847656908799455,
+     "RMSE": 0.15564784440715257,
+     "CRPS": 0.08993873762600128,
+     "coverage": {
+      "0.5": 0.30973451327433627,
+      "0.8": 0.5752212389380531,
+      "0.95": 0.7715205148833467
+     },
+     "pinball": {
+      "0.05": 0.01806009900175047,
+      "0.1": 0.032699979256347864,
+      "0.25": 0.06158455423494006,
+      "0.5": 0.06923828454399727,
+      "0.75": 0.03665063492845522,
+      "0.9": 0.015287822239372651,
+      "0.95": 0.009306767882904235
+     }
+    },
+    "duration": {
+     "MAE_days": 79.6867102997439,
+     "MedAE_days": 60.35898808189919,
+     "CRPS_log": 0.5192582059106053,
+     "coverage": {
+      "0.5": 0.4907481898632341,
+      "0.8": 0.7972646822204345,
+      "0.95": 0.9211584875301689
+     },
+     "pinball_log": {
+      "0.05": 0.08291005767248319,
+      "0.1": 0.15118088917405312,
+      "0.25": 0.30038783398214197,
+      "0.5": 0.38714232978867,
+      "0.75": 0.2849959202285913,
+      "0.9": 0.1299581309638579,
+      "0.95": 0.06767175234211646
+     },
+     "exceed_brier": {
+      "30": 0.11814315723607757,
+      "90": 0.18909157951193348,
+      "180": 0.15662441226423526
+     }
+    },
+    "severity_category": {
+     "brier": 0.6916647179762224,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 44,
+       "mild": 0,
+       "moderate": 0,
+       "severe": 9
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 189,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 273,
+       "mild": 0,
+       "moderate": 16,
+       "severe": 107
+      },
+      "severe": {
+       "catastrophic": 453,
+       "mild": 0,
+       "moderate": 13,
+       "severe": 139
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 435,
+      "sev_MAE": 0.1641825499008886,
+      "sev_cov80": 0.5793103448275863,
+      "dur_MedAE": 78.68554301951781,
+      "dur_cov80": 0.7977011494252874
+     },
+     "regulatory_action": {
+      "n": 85,
+      "sev_MAE": 0.07191014333573362,
+      "sev_cov80": 0.49411764705882355,
+      "dur_MedAE": 127.46708618279087,
+      "dur_cov80": 0.7529411764705882
+     },
+     "api_shortage": {
+      "n": 327,
+      "sev_MAE": 0.14973269549251675,
+      "sev_cov80": 0.5932721712538226,
+      "dur_MedAE": 79.55945979232709,
+      "dur_cov80": 0.8073394495412844
+     },
+     "natural_disaster": {
+      "n": 207,
+      "sev_MAE": 0.1546950412997084,
+      "sev_cov80": 0.33816425120772947,
+      "dur_MedAE": 23.464151299940582,
+      "dur_cov80": 0.8260869565217391
+     },
+     "logistics_disruption": {
+      "n": 189,
+      "sev_MAE": 0.07201131751778145,
+      "sev_cov80": 0.8306878306878307,
+      "dur_MedAE": 12.567465094140308,
+      "dur_cov80": 0.7671957671957672
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.13163940303727853,
+      "dur_MedAE": 55.54593273074748
+     },
+     "api_supplier": {
+      "sev_MAE": 0.15048329971364213,
+      "dur_MedAE": 66.42791607336795
+     }
+    },
+    "bounds_ok": true
+   },
+   "quantile": {
+    "severity": {
+     "pinball": {
+      "0.05": 0.01771996367541609,
+      "0.1": 0.032157358851139024,
+      "0.25": 0.06161350292894589,
+      "0.5": 0.06986377007476133,
+      "0.75": 0.03600158750180712,
+      "0.9": 0.008998184896197714,
+      "0.95": 0.004549358756024728
+     },
+     "MAE": 0.13972754014952266,
+     "coverage_80": 0.8439259855189059
+    },
+    "duration": {
+     "pinball_log": {
+      "0.05": 0.0784177160406231,
+      "0.1": 0.14581846371519017,
+      "0.25": 0.29548762435252973,
+      "0.5": 0.38498531864148566,
+      "0.75": 0.2762514720106468,
+      "0.9": 0.12588444158920245,
+      "0.95": 0.06404946954660096
+     },
+     "MedAE_days": 53.79093458824644,
+     "coverage_80": 0.7618664521319388
+    }
+   },
+   "dependence": {
+    "quality_failure": {
+     "truth": 0.0821569628011685,
+     "joint": 0.14690038520295481,
+     "joint_joint_exceed": 0.0,
+     "independent": -0.08470578761039939,
+     "independent_joint_exceed": 0.0,
+     "historical": 0.01517602557721632,
+     "historical_joint_exceed": 0.0,
+     "truth_joint_exceed": 0.0
+    },
+    "regulatory_action": {
+     "truth": 0.16727972387833678,
+     "joint": 0.06619322177143278,
+     "joint_joint_exceed": 0.0,
+     "independent": -0.013579418326809159,
+     "independent_joint_exceed": 0.0,
+     "historical": 0.11101576676284206,
+     "historical_joint_exceed": 0.0,
+     "truth_joint_exceed": 0.0
+    },
+    "api_shortage": {
+     "truth": 0.07524508345434554,
+     "joint": 0.1000970246855571,
+     "joint_joint_exceed": 0.0,
+     "independent": 0.015718255621615496,
+     "independent_joint_exceed": 0.0,
+     "historical": 0.03701303140646231,
+     "historical_joint_exceed": 0.0,
+     "truth_joint_exceed": 0.0
+    },
+    "natural_disaster": {
+     "truth": 0.02333650253588155,
+     "joint": 0.10607157436307961,
+     "joint_joint_exceed": 0.0,
+     "independent": 0.02829799361882835,
+     "independent_joint_exceed": 0.0,
+     "historical": 0.1224242412402966,
+     "historical_joint_exceed": 0.0,
+     "truth_joint_exceed": 0.0
+    },
+    "logistics_disruption": {
+     "truth": -0.06355747858406154,
+     "joint": -0.07516388596652106,
+     "joint_joint_exceed": 0.049717813051146385,
+     "independent": 0.020384035286602358,
+     "independent_joint_exceed": 0.06606701940035273,
+     "historical": 0.09958020917491468,
+     "historical_joint_exceed": 0.05553791887125221,
+     "truth_joint_exceed": 0.05291005291005291
+    }
+   },
+   "bootstrap_joint_minus_historical_CRPS": {
+    "severity": {
+     "lo": 0.003587797169948886,
+     "hi": 0.006006954916163203
+    },
+    "log_duration": {
+     "lo": 0.007642512943530799,
+     "hi": 0.021357360289225198
+    },
+    "_clusters": 195,
+    "_B": 200
+   }
+  },
+  "test_ood_network": {
+   "historical": {
+    "severity": {
+     "MAE": 0.12011827805708415,
+     "RMSE": 0.14385319086078985,
+     "CRPS": 0.07911020837923931,
+     "coverage": {
+      "0.5": 0.49137931034482757,
+      "0.8": 0.8680371352785146,
+      "0.95": 0.9675066312997348
+     },
+     "pinball": {
+      "0.05": 0.01283123704348372,
+      "0.1": 0.023429517965879477,
+      "0.25": 0.046685695940899816,
+      "0.5": 0.060059139028542076,
+      "0.75": 0.04224758517590148,
+      "0.9": 0.0179251968027358,
+      "0.95": 0.009093514440266553
+     }
+    },
+    "duration": {
+     "MAE_days": 82.47113761082119,
+     "MedAE_days": 55.999999999999986,
+     "CRPS_log": 0.49515004228994103,
+     "coverage": {
+      "0.5": 0.5145888594164456,
+      "0.8": 0.8448275862068966,
+      "0.95": 0.9714854111405835
+     },
+     "pinball_log": {
+      "0.05": 0.07754373364739962,
+      "0.1": 0.14584517290316862,
+      "0.25": 0.2893490048133171,
+      "0.5": 0.3699994155722621,
+      "0.75": 0.2676574930307866,
+      "0.9": 0.1232709491485883,
+      "0.95": 0.06297554591601767
+     },
+     "exceed_brier": {
+      "30": 0.1125262157382847,
+      "90": 0.17111159740642498,
+      "180": 0.15731201002063072
+     }
+    },
+    "severity_category": {
+     "brier": 0.5573013704686118,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 6,
+       "mild": 0,
+       "moderate": 3,
+       "severe": 15
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 235,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 126,
+       "mild": 35,
+       "moderate": 182,
+       "severe": 156
+      },
+      "severe": {
+       "catastrophic": 198,
+       "mild": 7,
+       "moderate": 216,
+       "severe": 329
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 606,
+      "sev_MAE": 0.1541723017977123,
+      "sev_cov80": 0.8976897689768977,
+      "dur_MedAE": 72.99791663049646,
+      "dur_cov80": 0.8597359735973598
+     },
+     "regulatory_action": {
+      "n": 163,
+      "sev_MAE": 0.07205074931511526,
+      "sev_cov80": 0.901840490797546,
+      "dur_MedAE": 158.00000000000006,
+      "dur_cov80": 0.7975460122699386
+     },
+     "api_shortage": {
+      "n": 274,
+      "sev_MAE": 0.12407496495472746,
+      "sev_cov80": 0.8941605839416058,
+      "dur_MedAE": 72.99786320883868,
+      "dur_cov80": 0.8357664233576643
+     },
+     "natural_disaster": {
+      "n": 230,
+      "sev_MAE": 0.1038564099425928,
+      "sev_cov80": 0.808695652173913,
+      "dur_MedAE": 20.49596643000052,
+      "dur_cov80": 0.9173913043478261
+     },
+     "logistics_disruption": {
+      "n": 235,
+      "sev_MAE": 0.07694536850176077,
+      "sev_cov80": 0.7957446808510639,
+      "dur_MedAE": 13.999999999999996,
+      "dur_cov80": 0.7787234042553192
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.12105428160767666,
+      "dur_MedAE": 54.99999999999997
+     },
+     "api_supplier": {
+      "sev_MAE": 0.11735927282680357,
+      "dur_MedAE": 57.749476985158594
+     }
+    },
+    "bounds_ok": true
+   },
+   "mean": {
+    "severity": {
+     "MAE": 0.12038607961696242,
+     "RMSE": 0.1433596316499298,
+     "CRPS": 0.12038607961696242,
+     "coverage": {
+      "0.5": 0.0,
+      "0.8": 0.0,
+      "0.95": 0.0
+     },
+     "pinball": {
+      "0.05": 0.060130357645924504,
+      "0.1": 0.06013732233065304,
+      "0.25": 0.060158216384838606,
+      "0.5": 0.06019303980848121,
+      "0.75": 0.06022786323212382,
+      "0.9": 0.06024875728630938,
+      "0.95": 0.06025572197103791
+     }
+    },
+    "duration": {
+     "MAE_days": 82.17115447107072,
+     "MedAE_days": 54.49708428587273,
+     "CRPS_log": 0.7363530283976096,
+     "coverage": {
+      "0.5": 0.0,
+      "0.8": 0.0,
+      "0.95": 0.0
+     },
+     "pinball_log": {
+      "0.05": 0.3630780888135116,
+      "0.1": 0.3636445805229886,
+      "0.25": 0.3653440556514197,
+      "0.5": 0.3681765141988048,
+      "0.75": 0.3710089727461898,
+      "0.9": 0.37270844787462093,
+      "0.95": 0.37327493958409796
+     },
+     "exceed_brier": {
+      "30": 0.1856763925729443,
+      "90": 0.27320954907161804,
+      "180": 0.236737400530504
+     }
+    },
+    "severity_category": {
+     "brier": 1.0172413793103448,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 4,
+       "mild": 0,
+       "moderate": 0,
+       "severe": 5
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 235,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 10,
+       "mild": 3,
+       "moderate": 22,
+       "severe": 15
+      },
+      "severe": {
+       "catastrophic": 316,
+       "mild": 39,
+       "moderate": 379,
+       "severe": 480
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 606,
+      "sev_MAE": 0.15540156686595,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 71.59608497377333,
+      "dur_cov80": 0.0
+     },
+     "regulatory_action": {
+      "n": 163,
+      "sev_MAE": 0.06947103365044358,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 154.2319989991795,
+      "dur_cov80": 0.0
+     },
+     "api_shortage": {
+      "n": 274,
+      "sev_MAE": 0.12411079861188463,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 70.97353979236375,
+      "dur_cov80": 0.0
+     },
+     "natural_disaster": {
+      "n": 230,
+      "sev_MAE": 0.10268837150829911,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 21.21009750620036,
+      "dur_cov80": 0.0
+     },
+     "logistics_disruption": {
+      "n": 235,
+      "sev_MAE": 0.07838466293628142,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 13.035934345879687,
+      "dur_cov80": 0.0
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.12131937188846255,
+      "dur_MedAE": 53.90509956775641
+     },
+     "api_supplier": {
+      "sev_MAE": 0.11763506627217407,
+      "dur_MedAE": 55.30838357644154
+     }
+    },
+    "bounds_ok": true
+   },
+   "independent": {
+    "severity": {
+     "MAE": 0.1207843180932516,
+     "RMSE": 0.14481578294022165,
+     "CRPS": 0.07988095807825436,
+     "coverage": {
+      "0.5": 0.4907161803713528,
+      "0.8": 0.7771883289124668,
+      "0.95": 0.9217506631299734
+     },
+     "pinball": {
+      "0.05": 0.013073620160873153,
+      "0.1": 0.02392713631673584,
+      "0.25": 0.04721657834562434,
+      "0.5": 0.0603921590466258,
+      "0.75": 0.0421719580747468,
+      "0.9": 0.018935313183622536,
+      "0.95": 0.009953064883702581
+     }
+    },
+    "duration": {
+     "MAE_days": 82.5253322553703,
+     "MedAE_days": 55.01421871718186,
+     "CRPS_log": 0.4991954276174374,
+     "coverage": {
+      "0.5": 0.5106100795755968,
+      "0.8": 0.7964190981432361,
+      "0.95": 0.9290450928381963
+     },
+     "pinball_log": {
+      "0.05": 0.07978270213385252,
+      "0.1": 0.14681577588136954,
+      "0.25": 0.2901430992809723,
+      "0.5": 0.37064057808296985,
+      "0.75": 0.2730565619374515,
+      "0.9": 0.12710425557492952,
+      "0.95": 0.06651647680976347
+     },
+     "exceed_brier": {
+      "30": 0.11337568523430591,
+      "90": 0.16969056145004419,
+      "180": 0.15855850279988212
+     }
+    },
+    "severity_category": {
+     "brier": 0.5580703507220749,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 33,
+       "mild": 0,
+       "moderate": 10,
+       "severe": 41
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 235,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 121,
+       "mild": 28,
+       "moderate": 191,
+       "severe": 176
+      },
+      "severe": {
+       "catastrophic": 176,
+       "mild": 14,
+       "moderate": 200,
+       "severe": 283
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 606,
+      "sev_MAE": 0.15410111907381152,
+      "sev_cov80": 0.7508250825082509,
+      "dur_MedAE": 71.27685150550082,
+      "dur_cov80": 0.7904290429042904
+     },
+     "regulatory_action": {
+      "n": 163,
+      "sev_MAE": 0.07229914625091108,
+      "sev_cov80": 0.8282208588957055,
+      "dur_MedAE": 150.20664559150305,
+      "dur_cov80": 0.7668711656441718
+     },
+     "api_shortage": {
+      "n": 274,
+      "sev_MAE": 0.12906091686049323,
+      "sev_cov80": 0.7700729927007299,
+      "dur_MedAE": 75.93067060030069,
+      "dur_cov80": 0.7664233576642335
+     },
+     "natural_disaster": {
+      "n": 230,
+      "sev_MAE": 0.10234436784233981,
+      "sev_cov80": 0.8043478260869565,
+      "dur_MedAE": 21.152114576624186,
+      "dur_cov80": 0.9173913043478261
+     },
+     "logistics_disruption": {
+      "n": 235,
+      "sev_MAE": 0.07689709303609304,
+      "sev_cov80": 0.7914893617021277,
+      "dur_MedAE": 12.1791103502297,
+      "dur_cov80": 0.7489361702127659
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.1208037136689607,
+      "dur_MedAE": 52.814725978295726
+     },
+     "api_supplier": {
+      "sev_MAE": 0.12072714684129246,
+      "dur_MedAE": 58.93638659151556
+     }
+    },
+    "bounds_ok": true
+   },
+   "joint": {
+    "severity": {
+     "MAE": 0.12060257631082737,
+     "RMSE": 0.1446341122135447,
+     "CRPS": 0.07994816874235093,
+     "coverage": {
+      "0.5": 0.4907161803713528,
+      "0.8": 0.7778514588859416,
+      "0.95": 0.9204244031830239
+     },
+     "pinball": {
+      "0.05": 0.013096431243076684,
+      "0.1": 0.024096510333462096,
+      "0.25": 0.047399156487838615,
+      "0.5": 0.06030128815541368,
+      "0.75": 0.04221632811386673,
+      "0.9": 0.018977897401847275,
+      "0.95": 0.009974404210154088
+     }
+    },
+    "duration": {
+     "MAE_days": 82.79343094196125,
+     "MedAE_days": 53.20872766885831,
+     "CRPS_log": 0.49945670626916827,
+     "coverage": {
+      "0.5": 0.5159151193633952,
+      "0.8": 0.7911140583554377,
+      "0.95": 0.9290450928381963
+     },
+     "pinball_log": {
+      "0.05": 0.07968828131604515,
+      "0.1": 0.14794282746565543,
+      "0.25": 0.2895015909667028,
+      "0.5": 0.3725664528239417,
+      "0.75": 0.2711291164774886,
+      "0.9": 0.12663079102215644,
+      "0.95": 0.0664733992366341
+     },
+     "exceed_brier": {
+      "30": 0.11358337017388742,
+      "90": 0.17003409961685823,
+      "180": 0.15816738137341585
+     }
+    },
+    "severity_category": {
+     "brier": 0.5597080312407898,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 35,
+       "mild": 0,
+       "moderate": 9,
+       "severe": 40
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 235,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 127,
+       "mild": 25,
+       "moderate": 201,
+       "severe": 179
+      },
+      "severe": {
+       "catastrophic": 168,
+       "mild": 17,
+       "moderate": 191,
+       "severe": 281
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 606,
+      "sev_MAE": 0.15386645337017404,
+      "sev_cov80": 0.7458745874587459,
+      "dur_MedAE": 71.09958100089183,
+      "dur_cov80": 0.7739273927392739
+     },
+     "regulatory_action": {
+      "n": 163,
+      "sev_MAE": 0.07255664507774029,
+      "sev_cov80": 0.8220858895705522,
+      "dur_MedAE": 144.2075476593857,
+      "dur_cov80": 0.7730061349693251
+     },
+     "api_shortage": {
+      "n": 274,
+      "sev_MAE": 0.1285396022839166,
+      "sev_cov80": 0.7700729927007299,
+      "dur_MedAE": 78.03541789570274,
+      "dur_cov80": 0.7627737226277372
+     },
+     "natural_disaster": {
+      "n": 230,
+      "sev_MAE": 0.10274310217330583,
+      "sev_cov80": 0.808695652173913,
+      "dur_MedAE": 22.483926359603235,
+      "dur_cov80": 0.9173913043478261
+     },
+     "logistics_disruption": {
+      "n": 235,
+      "sev_MAE": 0.07637496451522148,
+      "sev_cov80": 0.8085106382978723,
+      "dur_MedAE": 12.040913753464183,
+      "dur_cov80": 0.7574468085106383
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.12067328917226863,
+      "dur_MedAE": 51.543644932563545
+     },
+     "api_supplier": {
+      "sev_MAE": 0.12039413997055808,
+      "dur_MedAE": 59.95724542572782
+     }
+    },
+    "bounds_ok": true
+   },
+   "quantile": {
+    "severity": {
+     "pinball": {
+      "0.05": 0.012918487977528769,
+      "0.1": 0.023557521005127483,
+      "0.25": 0.046954240185595346,
+      "0.5": 0.060204283967955,
+      "0.75": 0.04229407082251054,
+      "0.9": 0.01791733197167996,
+      "0.95": 0.009109918732690042
+     },
+     "MAE": 0.12040856793591,
+     "coverage_80": 0.853448275862069
+    },
+    "duration": {
+     "pinball_log": {
+      "0.05": 0.0772923752832744,
+      "0.1": 0.14507166467008817,
+      "0.25": 0.287147797814978,
+      "0.5": 0.37119249731952897,
+      "0.75": 0.26759749792704923,
+      "0.9": 0.12387819857852438,
+      "0.95": 0.06371422342878436
+     },
+     "MedAE_days": 52.067645135153064,
+     "coverage_80": 0.7705570291777188
+    }
+   },
+   "dependence": {
+    "quality_failure": {
+     "truth": 0.11786085257025176,
+     "joint": 0.04654333736246955,
+     "joint_joint_exceed": 0.0848074807480748,
+     "independent": -0.05904695721727725,
+     "independent_joint_exceed": 0.06673267326732674,
+     "historical": 0.0047364285508647175,
+     "historical_joint_exceed": 0.0777007700770077,
+     "truth_joint_exceed": 0.08415841584158416
+    },
+    "regulatory_action": {
+     "truth": 0.28660140849220417,
+     "joint": 0.14183069987084604,
+     "joint_joint_exceed": 0.05335378323108384,
+     "independent": -0.09949332144951442,
+     "independent_joint_exceed": 0.041349693251533745,
+     "historical": -0.036163220080944664,
+     "historical_joint_exceed": 0.08096114519427403,
+     "truth_joint_exceed": 0.11042944785276074
+    },
+    "api_shortage": {
+     "truth": 0.12185627070802665,
+     "joint": 0.10095157241740732,
+     "joint_joint_exceed": 0.04961070559610706,
+     "independent": -0.11604587556411065,
+     "independent_joint_exceed": 0.046472019464720196,
+     "historical": 0.0826477160079702,
+     "historical_joint_exceed": 0.06344282238442822,
+     "truth_joint_exceed": 0.08029197080291971
+    },
+    "natural_disaster": {
+     "truth": 0.062121435829269864,
+     "joint": 0.07429095836906095,
+     "joint_joint_exceed": 0.06469565217391304,
+     "independent": -0.002503418780156649,
+     "independent_joint_exceed": 0.05614492753623188,
+     "historical": 0.035900300042897744,
+     "historical_joint_exceed": 0.05302898550724638,
+     "truth_joint_exceed": 0.05652173913043478
+    },
+    "logistics_disruption": {
+     "truth": -0.015588079962914253,
+     "joint": -0.13616151853806457,
+     "joint_joint_exceed": 0.03899290780141844,
+     "independent": -0.07796347291679269,
+     "independent_joint_exceed": 0.058808510638297874,
+     "historical": -0.034875019870636806,
+     "historical_joint_exceed": 0.048397163120567376,
+     "truth_joint_exceed": 0.07659574468085106
+    }
+   },
+   "bootstrap_joint_minus_historical_CRPS": {
+    "severity": {
+     "lo": -1.1402013643471978e-05,
+     "hi": 0.0018049056089336573
+    },
+    "log_duration": {
+     "lo": -0.0016706018563519436,
+     "hi": 0.009973927804269686
+    },
+    "_clusters": 197,
+    "_B": 200
+   }
+  },
+  "test_ood_noise": {
+   "historical": {
+    "severity": {
+     "MAE": 0.11773443904369765,
+     "RMSE": 0.14167673368522585,
+     "CRPS": 0.07816760566393344,
+     "coverage": {
+      "0.5": 0.5,
+      "0.8": 0.8635294117647059,
+      "0.95": 0.9647058823529412
+     },
+     "pinball": {
+      "0.05": 0.012551563092319506,
+      "0.1": 0.022791100016763335,
+      "0.25": 0.046199747749031746,
+      "0.5": 0.058867219521848826,
+      "0.75": 0.042125788905920544,
+      "0.9": 0.018283974942890763,
+      "0.95": 0.009254868564538972
+     }
+    },
+    "duration": {
+     "MAE_days": 81.11030439211443,
+     "MedAE_days": 53.98984957310434,
+     "CRPS_log": 0.506698032665424,
+     "coverage": {
+      "0.5": 0.5,
+      "0.8": 0.8564705882352941,
+      "0.95": 0.9752941176470589
+     },
+     "pinball_log": {
+      "0.05": 0.07703731781721819,
+      "0.1": 0.1435689128248232,
+      "0.25": 0.29074333641308825,
+      "0.5": 0.3832602198522249,
+      "0.75": 0.2763426288440386,
+      "0.9": 0.1260868724463917,
+      "0.95": 0.06471577485621878
+     },
+     "exceed_brier": {
+      "30": 0.10945125490196077,
+      "90": 0.1726842091503268,
+      "180": 0.1557709411764706
+     }
+    },
+    "severity_category": {
+     "brier": 0.5657798431372549,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 6,
+       "mild": 0,
+       "moderate": 0,
+       "severe": 5
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 112,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 58,
+       "mild": 10,
+       "moderate": 94,
+       "severe": 92
+      },
+      "severe": {
+       "catastrophic": 129,
+       "mild": 6,
+       "moderate": 147,
+       "severe": 191
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 286,
+      "sev_MAE": 0.14676246360627662,
+      "sev_cov80": 0.9055944055944056,
+      "dur_MedAE": 71.7495353143797,
+      "dur_cov80": 0.8951048951048951
+     },
+     "regulatory_action": {
+      "n": 76,
+      "sev_MAE": 0.07295320262486862,
+      "sev_cov80": 0.9210526315789473,
+      "dur_MedAE": 149.99628247650577,
+      "dur_cov80": 0.868421052631579
+     },
+     "api_shortage": {
+      "n": 204,
+      "sev_MAE": 0.13385521505779097,
+      "sev_cov80": 0.8676470588235294,
+      "dur_MedAE": 71.99999999999999,
+      "dur_cov80": 0.8676470588235294
+     },
+     "natural_disaster": {
+      "n": 172,
+      "sev_MAE": 0.10187886238504705,
+      "sev_cov80": 0.7848837209302325,
+      "dur_MedAE": 19.494997497897852,
+      "dur_cov80": 0.8313953488372093
+     },
+     "logistics_disruption": {
+      "n": 112,
+      "sev_MAE": 0.06898336602000378,
+      "sev_cov80": 0.8303571428571429,
+      "dur_MedAE": 14.999999999999996,
+      "dur_cov80": 0.7678571428571429
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11450567614260154,
+      "dur_MedAE": 52.00000000000006
+     },
+     "api_supplier": {
+      "sev_MAE": 0.1236234451324078,
+      "dur_MedAE": 56.50104602968267
+     }
+    },
+    "bounds_ok": true
+   },
+   "mean": {
+    "severity": {
+     "MAE": 0.118642814295692,
+     "RMSE": 0.1416826248705671,
+     "CRPS": 0.118642814295692,
+     "coverage": {
+      "0.5": 0.0,
+      "0.8": 0.0,
+      "0.95": 0.0
+     },
+     "pinball": {
+      "0.05": 0.05923633189009748,
+      "0.1": 0.05924578469651398,
+      "0.25": 0.05927414311576349,
+      "0.5": 0.059321407147846,
+      "0.75": 0.059368671179928494,
+      "0.9": 0.059397029599177996,
+      "0.95": 0.05940648240559449
+     }
+    },
+    "duration": {
+     "MAE_days": 81.3714374593424,
+     "MedAE_days": 53.953447560247966,
+     "CRPS_log": 0.7714591426873135,
+     "coverage": {
+      "0.5": 0.0,
+      "0.8": 0.0,
+      "0.95": 0.0
+     },
+     "pinball_log": {
+      "0.05": 0.3692397714365115,
+      "0.1": 0.3710719714261943,
+      "0.25": 0.3765685713952427,
+      "0.5": 0.38572957134365676,
+      "0.75": 0.3948905712920709,
+      "0.9": 0.40038717126111933,
+      "0.95": 0.4022193712508021
+     },
+     "exceed_brier": {
+      "30": 0.17411764705882352,
+      "90": 0.27647058823529413,
+      "180": 0.24823529411764705
+     }
+    },
+    "severity_category": {
+     "brier": 1.0635294117647058,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 4,
+       "mild": 0,
+       "moderate": 1,
+       "severe": 1
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 112,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 7,
+       "mild": 1,
+       "moderate": 11,
+       "severe": 16
+      },
+      "severe": {
+       "catastrophic": 182,
+       "mild": 15,
+       "moderate": 229,
+       "severe": 271
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 286,
+      "sev_MAE": 0.14781862461104764,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 70.59969036118272,
+      "dur_cov80": 0.0
+     },
+     "regulatory_action": {
+      "n": 76,
+      "sev_MAE": 0.0767623961991278,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 137.50803798166328,
+      "dur_cov80": 0.0
+     },
+     "api_shortage": {
+      "n": 204,
+      "sev_MAE": 0.13349600646168866,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 69.11814099209894,
+      "dur_cov80": 0.0
+     },
+     "natural_disaster": {
+      "n": 172,
+      "sev_MAE": 0.1020083701560926,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 19.7899465149025,
+      "dur_cov80": 0.0
+     },
+     "logistics_disruption": {
+      "n": 112,
+      "sev_MAE": 0.07105087871796814,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 14.344480591594348,
+      "dur_cov80": 0.0
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11620804567347795,
+      "dur_MedAE": 48.662716973857
+     },
+     "api_supplier": {
+      "sev_MAE": 0.1230836381282352,
+      "dur_MedAE": 56.65852321307407
+     }
+    },
+    "bounds_ok": true
+   },
+   "independent": {
+    "severity": {
+     "MAE": 0.11797616848236535,
+     "RMSE": 0.142609018034764,
+     "CRPS": 0.07883856999470375,
+     "coverage": {
+      "0.5": 0.5,
+      "0.8": 0.7905882352941176,
+      "0.95": 0.92
+     },
+     "pinball": {
+      "0.05": 0.012717836107859115,
+      "0.1": 0.023180364835958527,
+      "0.25": 0.04600778107487492,
+      "0.5": 0.058988084241182674,
+      "0.75": 0.04256216585127834,
+      "0.9": 0.019356815724586862,
+      "0.95": 0.010409558275058631
+     }
+    },
+    "duration": {
+     "MAE_days": 80.71103086324351,
+     "MedAE_days": 53.91432745296916,
+     "CRPS_log": 0.5233005166852012,
+     "coverage": {
+      "0.5": 0.5023529411764706,
+      "0.8": 0.7717647058823529,
+      "0.95": 0.908235294117647
+     },
+     "pinball_log": {
+      "0.05": 0.08283134833560883,
+      "0.1": 0.15132570292665662,
+      "0.25": 0.3017693607838406,
+      "0.5": 0.39140084077082093,
+      "0.75": 0.2858043037067004,
+      "0.9": 0.1329646204950052,
+      "0.95": 0.07001488753491791
+     },
+     "exceed_brier": {
+      "30": 0.11834830065359477,
+      "90": 0.1723187712418301,
+      "180": 0.15418835294117647
+     }
+    },
+    "severity_category": {
+     "brier": 0.5698632418300654,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 25,
+       "mild": 0,
+       "moderate": 6,
+       "severe": 22
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 112,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 61,
+       "mild": 11,
+       "moderate": 90,
+       "severe": 93
+      },
+      "severe": {
+       "catastrophic": 107,
+       "mild": 5,
+       "moderate": 145,
+       "severe": 173
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 286,
+      "sev_MAE": 0.14601409554995318,
+      "sev_cov80": 0.7762237762237763,
+      "dur_MedAE": 66.8046898940519,
+      "dur_cov80": 0.7797202797202797
+     },
+     "regulatory_action": {
+      "n": 76,
+      "sev_MAE": 0.07359690467690323,
+      "sev_cov80": 0.8289473684210527,
+      "dur_MedAE": 132.72950008718146,
+      "dur_cov80": 0.7763157894736842
+     },
+     "api_shortage": {
+      "n": 204,
+      "sev_MAE": 0.13480192963036766,
+      "sev_cov80": 0.7303921568627451,
+      "dur_MedAE": 80.30149471797684,
+      "dur_cov80": 0.7843137254901961
+     },
+     "natural_disaster": {
+      "n": 172,
+      "sev_MAE": 0.10077077559147056,
+      "sev_cov80": 0.813953488372093,
+      "dur_MedAE": 24.2683728041604,
+      "dur_cov80": 0.7790697674418605
+     },
+     "logistics_disruption": {
+      "n": 112,
+      "sev_MAE": 0.07226946500849422,
+      "sev_cov80": 0.875,
+      "dur_MedAE": 13.447821232719757,
+      "dur_cov80": 0.7142857142857143
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11506870678016846,
+      "dur_MedAE": 49.37017040512417
+     },
+     "api_supplier": {
+      "sev_MAE": 0.12327914680298359,
+      "dur_MedAE": 63.77251711250578
+     }
+    },
+    "bounds_ok": true
+   },
+   "joint": {
+    "severity": {
+     "MAE": 0.11872572342425743,
+     "RMSE": 0.14294603628527194,
+     "CRPS": 0.07925319675735752,
+     "coverage": {
+      "0.5": 0.5011764705882353,
+      "0.8": 0.7847058823529411,
+      "0.95": 0.9188235294117647
+     },
+     "pinball": {
+      "0.05": 0.01280204137543556,
+      "0.1": 0.023550326749189283,
+      "0.25": 0.04648071656420556,
+      "0.5": 0.05936286171212871,
+      "0.75": 0.04271332133097771,
+      "0.9": 0.019309010854946445,
+      "0.95": 0.010354155342742448
+     }
+    },
+    "duration": {
+     "MAE_days": 80.98811130462883,
+     "MedAE_days": 54.06629243257987,
+     "CRPS_log": 0.5229869404122585,
+     "coverage": {
+      "0.5": 0.4964705882352941,
+      "0.8": 0.78,
+      "0.95": 0.9188235294117647
+     },
+     "pinball_log": {
+      "0.05": 0.08277686073510782,
+      "0.1": 0.15179126842607304,
+      "0.25": 0.30243931827082715,
+      "0.5": 0.39109513917975347,
+      "0.75": 0.284892791398757,
+      "0.9": 0.13326321721973103,
+      "0.95": 0.07040647885175362
+     },
+     "exceed_brier": {
+      "30": 0.11743832679738563,
+      "90": 0.1730706928104575,
+      "180": 0.15493309803921568
+     }
+    },
+    "severity_category": {
+     "brier": 0.5737059869281045,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 23,
+       "mild": 0,
+       "moderate": 8,
+       "severe": 13
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 112,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 58,
+       "mild": 9,
+       "moderate": 90,
+       "severe": 96
+      },
+      "severe": {
+       "catastrophic": 112,
+       "mild": 7,
+       "moderate": 143,
+       "severe": 179
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 286,
+      "sev_MAE": 0.14639934519571576,
+      "sev_cov80": 0.7622377622377622,
+      "dur_MedAE": 70.81248152782882,
+      "dur_cov80": 0.7867132867132867
+     },
+     "regulatory_action": {
+      "n": 76,
+      "sev_MAE": 0.07170887845565782,
+      "sev_cov80": 0.8421052631578947,
+      "dur_MedAE": 131.1414268974973,
+      "dur_cov80": 0.7763157894736842
+     },
+     "api_shortage": {
+      "n": 204,
+      "sev_MAE": 0.13685473868076228,
+      "sev_cov80": 0.7352941176470589,
+      "dur_MedAE": 77.88299394477377,
+      "dur_cov80": 0.7892156862745098
+     },
+     "natural_disaster": {
+      "n": 172,
+      "sev_MAE": 0.10244233897691232,
+      "sev_cov80": 0.8023255813953488,
+      "dur_MedAE": 24.069881089497578,
+      "dur_cov80": 0.7848837209302325
+     },
+     "logistics_disruption": {
+      "n": 112,
+      "sev_MAE": 0.07194936095633632,
+      "sev_cov80": 0.8660714285714286,
+      "dur_MedAE": 13.72303230859209,
+      "dur_cov80": 0.7410714285714286
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11457220270834581,
+      "dur_MedAE": 47.333174585751365
+     },
+     "api_supplier": {
+      "sev_MAE": 0.1263014140323487,
+      "dur_MedAE": 65.46218452156232
+     }
+    },
+    "bounds_ok": true
+   },
+   "quantile": {
+    "severity": {
+     "pinball": {
+      "0.05": 0.01230679377732697,
+      "0.1": 0.022490649921661117,
+      "0.25": 0.04607234477543503,
+      "0.5": 0.058796570310572054,
+      "0.75": 0.042264981122117164,
+      "0.9": 0.0181656326997991,
+      "0.95": 0.009224449408406665
+     },
+     "MAE": 0.11759314062114411,
+     "coverage_80": 0.8588235294117647
+    },
+    "duration": {
+     "pinball_log": {
+      "0.05": 0.0779254021454536,
+      "0.1": 0.1453770427679298,
+      "0.25": 0.2988418595309583,
+      "0.5": 0.3914370771739079,
+      "0.75": 0.281170529971258,
+      "0.9": 0.1266098256221606,
+      "0.95": 0.0646615093823827
+     },
+     "MedAE_days": 50.21231895606478,
+     "coverage_80": 0.7717647058823529
+    }
+   },
+   "dependence": {
+    "quality_failure": {
+     "truth": 0.07221019851588345,
+     "joint": 0.12327312463793767,
+     "joint_joint_exceed": 0.07651515151515151,
+     "independent": -0.17216822126752881,
+     "independent_joint_exceed": 0.061153846153846156,
+     "historical": 0.15002775671072505,
+     "historical_joint_exceed": 0.07793706293706294,
+     "truth_joint_exceed": 0.06643356643356643
+    },
+    "regulatory_action": {
+     "truth": 0.1069111810247325,
+     "joint": 0.09799857964615985,
+     "joint_joint_exceed": 0.0,
+     "independent": -0.0631860550083144,
+     "independent_joint_exceed": 0.0,
+     "historical": 0.23195622579847458,
+     "historical_joint_exceed": 0.0,
+     "truth_joint_exceed": 0.0
+    },
+    "api_shortage": {
+     "truth": 0.13674692139000283,
+     "joint": 0.01908662116845779,
+     "joint_joint_exceed": 0.046209150326797385,
+     "independent": -0.02201073475339054,
+     "independent_joint_exceed": 0.04457516339869281,
+     "historical": 0.08858070609807298,
+     "historical_joint_exceed": 0.06401960784313726,
+     "truth_joint_exceed": 0.07352941176470588
+    },
+    "natural_disaster": {
+     "truth": 0.16820576807586615,
+     "joint": -0.0390458037331182,
+     "joint_joint_exceed": 0.0875,
+     "independent": -0.04205573749878708,
+     "independent_joint_exceed": 0.07879844961240311,
+     "historical": -0.1272008099286615,
+     "historical_joint_exceed": 0.0781782945736434,
+     "truth_joint_exceed": 0.08139534883720931
+    },
+    "logistics_disruption": {
+     "truth": -0.02449533288060685,
+     "joint": -0.1440559301055762,
+     "joint_joint_exceed": 0.04267857142857143,
+     "independent": 0.14201686426050042,
+     "independent_joint_exceed": 0.062142857142857146,
+     "historical": -0.03729500448293782,
+     "historical_joint_exceed": 0.05550595238095238,
+     "truth_joint_exceed": 0.08035714285714286
+    }
+   },
+   "bootstrap_joint_minus_historical_CRPS": {
+    "severity": {
+     "lo": -0.00047322875902036307,
+     "hi": 0.0023585834133526833
+    },
+    "log_duration": {
+     "lo": 0.008488663194123666,
+     "hi": 0.023204805192491778
+    },
+    "_clusters": 192,
+    "_B": 200
+   }
+  },
+  "test_ood_signal": {
+   "historical": {
+    "severity": {
+     "MAE": 0.11849259312756151,
+     "RMSE": 0.14216388618769205,
+     "CRPS": 0.07828060884307866,
+     "coverage": {
+      "0.5": 0.5234806629834254,
+      "0.8": 0.8674033149171271,
+      "0.95": 0.9599447513812155
+     },
+     "pinball": {
+      "0.05": 0.01298419370972786,
+      "0.1": 0.023846026488330983,
+      "0.25": 0.04738136812548781,
+      "0.5": 0.059246296563780755,
+      "0.75": 0.04066377933383559,
+      "0.9": 0.017350450094694377,
+      "0.95": 0.008868082842271202
+     }
+    },
+    "duration": {
+     "MAE_days": 86.71627004717641,
+     "MedAE_days": 58.49465202996346,
+     "CRPS_log": 0.49491405307779357,
+     "coverage": {
+      "0.5": 0.511049723756906,
+      "0.8": 0.8383977900552486,
+      "0.95": 0.9737569060773481
+     },
+     "pinball_log": {
+      "0.05": 0.07574924016266939,
+      "0.1": 0.14047398230648903,
+      "0.25": 0.279388735696117,
+      "0.5": 0.3686818079424825,
+      "0.75": 0.2815721913261639,
+      "0.9": 0.1260084289593355,
+      "0.95": 0.06454119191206674
+     },
+     "exceed_brier": {
+      "30": 0.0965894874155924,
+      "90": 0.17941658993247395,
+      "180": 0.1672122467771639
+     }
+    },
+    "severity_category": {
+     "brier": 0.5699193677102516,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 3,
+       "mild": 0,
+       "moderate": 0,
+       "severe": 7
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 84,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 64,
+       "mild": 12,
+       "moderate": 76,
+       "severe": 70
+      },
+      "severe": {
+       "catastrophic": 106,
+       "mild": 2,
+       "moderate": 110,
+       "severe": 190
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 256,
+      "sev_MAE": 0.15378612400597796,
+      "sev_cov80": 0.88671875,
+      "dur_MedAE": 74.74661640684974,
+      "dur_cov80": 0.8828125
+     },
+     "regulatory_action": {
+      "n": 93,
+      "sev_MAE": 0.07638686057828914,
+      "sev_cov80": 0.9247311827956989,
+      "dur_MedAE": 144.9999999999999,
+      "dur_cov80": 0.7204301075268817
+     },
+     "api_shortage": {
+      "n": 164,
+      "sev_MAE": 0.12793206625521814,
+      "sev_cov80": 0.9085365853658537,
+      "dur_MedAE": 74.4944129200641,
+      "dur_cov80": 0.8109756097560976
+     },
+     "natural_disaster": {
+      "n": 127,
+      "sev_MAE": 0.09602994685534666,
+      "sev_cov80": 0.7874015748031497,
+      "dur_MedAE": 15.999999999999996,
+      "dur_cov80": 0.8740157480314961
+     },
+     "logistics_disruption": {
+      "n": 84,
+      "sev_MAE": 0.0730803515304583,
+      "sev_cov80": 0.7857142857142857,
+      "dur_MedAE": 11.999999999999996,
+      "dur_cov80": 0.8333333333333334
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11864302052077004,
+      "dur_MedAE": 55.996093690393465
+     },
+     "api_supplier": {
+      "sev_MAE": 0.11817155111521602,
+      "dur_MedAE": 62.999999999999964
+     }
+    },
+    "bounds_ok": true
+   },
+   "mean": {
+    "severity": {
+     "MAE": 0.1191933459338415,
+     "RMSE": 0.14150769187968032,
+     "CRPS": 0.1191933459338415,
+     "coverage": {
+      "0.5": 0.0,
+      "0.8": 0.0,
+      "0.95": 0.0
+     },
+     "pinball": {
+      "0.05": 0.05489025212561496,
+      "0.1": 0.055413187774648945,
+      "0.25": 0.05698199472175086,
+      "0.5": 0.05959667296692075,
+      "0.75": 0.06221135121209062,
+      "0.9": 0.06378015815919254,
+      "0.95": 0.06430309380822652
+     }
+    },
+    "duration": {
+     "MAE_days": 85.76490904658246,
+     "MedAE_days": 55.311008158410814,
+     "CRPS_log": 0.7349274239362626,
+     "coverage": {
+      "0.5": 0.0,
+      "0.8": 0.0,
+      "0.95": 0.0
+     },
+     "pinball_log": {
+      "0.05": 0.3734630951241591,
+      "0.1": 0.3727964969957116,
+      "0.25": 0.37079670261036896,
+      "0.5": 0.3674637119681313,
+      "0.75": 0.36413072132589375,
+      "0.9": 0.36213092694055116,
+      "0.95": 0.36146432881210366
+     },
+     "exceed_brier": {
+      "30": 0.14502762430939226,
+      "90": 0.287292817679558,
+      "180": 0.2638121546961326
+     }
+    },
+    "severity_category": {
+     "brier": 1.0331491712707181,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 2,
+       "mild": 0,
+       "moderate": 0,
+       "severe": 2
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 84,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 2,
+       "mild": 2,
+       "moderate": 9,
+       "severe": 10
+      },
+      "severe": {
+       "catastrophic": 169,
+       "mild": 12,
+       "moderate": 177,
+       "severe": 255
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 256,
+      "sev_MAE": 0.1528773713138308,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 71.99576849576347,
+      "dur_cov80": 0.0
+     },
+     "regulatory_action": {
+      "n": 93,
+      "sev_MAE": 0.0745314484417433,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 129.58892332359585,
+      "dur_cov80": 0.0
+     },
+     "api_shortage": {
+      "n": 164,
+      "sev_MAE": 0.13351816079596637,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 72.25625282164415,
+      "dur_cov80": 0.0
+     },
+     "natural_disaster": {
+      "n": 127,
+      "sev_MAE": 0.09464957317024753,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 14.462245097617698,
+      "dur_cov80": 0.0
+     },
+     "logistics_disruption": {
+      "n": 84,
+      "sev_MAE": 0.0751247206133156,
+      "sev_cov80": 0.0,
+      "dur_MedAE": 11.470677933468785,
+      "dur_cov80": 0.0
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.1177517694688746,
+      "dur_MedAE": 54.018567003881785
+     },
+     "api_supplier": {
+      "sev_MAE": 0.1222699571772557,
+      "dur_MedAE": 57.904568831129154
+     }
+    },
+    "bounds_ok": true
+   },
+   "independent": {
+    "severity": {
+     "MAE": 0.1179125902638963,
+     "RMSE": 0.14308588916878612,
+     "CRPS": 0.07924196571072825,
+     "coverage": {
+      "0.5": 0.5082872928176796,
+      "0.8": 0.7776243093922652,
+      "0.95": 0.8977900552486188
+     },
+     "pinball": {
+      "0.05": 0.013717992026307036,
+      "0.1": 0.02444636743884434,
+      "0.25": 0.04744927853363155,
+      "0.5": 0.05895629513194815,
+      "0.75": 0.04140985061116703,
+      "0.9": 0.01894877822388864,
+      "0.95": 0.01022860724995028
+     }
+    },
+    "duration": {
+     "MAE_days": 88.1180728643489,
+     "MedAE_days": 59.05074103690135,
+     "CRPS_log": 0.4984923593551342,
+     "coverage": {
+      "0.5": 0.5013812154696132,
+      "0.8": 0.7928176795580111,
+      "0.95": 0.9392265193370166
+     },
+     "pinball_log": {
+      "0.05": 0.07589711444910067,
+      "0.1": 0.13949737349645697,
+      "0.25": 0.28439129780389105,
+      "0.5": 0.3743378217652023,
+      "0.75": 0.27518243537646836,
+      "0.9": 0.12958080585153545,
+      "0.95": 0.06825254395964453
+     },
+     "exceed_brier": {
+      "30": 0.09741407305095151,
+      "90": 0.18471721915285455,
+      "180": 0.16942504604051567
+     }
+    },
+    "severity_category": {
+     "brier": 0.5764068446899939,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 20,
+       "mild": 0,
+       "moderate": 7,
+       "severe": 30
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 84,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 57,
+       "mild": 8,
+       "moderate": 84,
+       "severe": 72
+      },
+      "severe": {
+       "catastrophic": 96,
+       "mild": 6,
+       "moderate": 95,
+       "severe": 165
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 256,
+      "sev_MAE": 0.1499006776991689,
+      "sev_cov80": 0.74609375,
+      "dur_MedAE": 76.72431543301641,
+      "dur_cov80": 0.75390625
+     },
+     "regulatory_action": {
+      "n": 93,
+      "sev_MAE": 0.07550043312307543,
+      "sev_cov80": 0.8279569892473119,
+      "dur_MedAE": 135.3506060151599,
+      "dur_cov80": 0.7634408602150538
+     },
+     "api_shortage": {
+      "n": 164,
+      "sev_MAE": 0.1340625782963222,
+      "sev_cov80": 0.7378048780487805,
+      "dur_MedAE": 88.6063909574844,
+      "dur_cov80": 0.75
+     },
+     "natural_disaster": {
+      "n": 127,
+      "sev_MAE": 0.09032479649142196,
+      "sev_cov80": 0.8346456692913385,
+      "dur_MedAE": 17.696963225118992,
+      "dur_cov80": 0.9212598425196851
+     },
+     "logistics_disruption": {
+      "n": 84,
+      "sev_MAE": 0.07756059029309816,
+      "sev_cov80": 0.8095238095238095,
+      "dur_MedAE": 9.87625691368899,
+      "dur_cov80": 0.8333333333333334
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11596438169503677,
+      "dur_MedAE": 53.71315314889945
+     },
+     "api_supplier": {
+      "sev_MAE": 0.12207045530479567,
+      "dur_MedAE": 70.78245171218866
+     }
+    },
+    "bounds_ok": true
+   },
+   "joint": {
+    "severity": {
+     "MAE": 0.12015700166923614,
+     "RMSE": 0.14534321899748315,
+     "CRPS": 0.0799949590921728,
+     "coverage": {
+      "0.5": 0.5193370165745856,
+      "0.8": 0.7762430939226519,
+      "0.95": 0.893646408839779
+     },
+     "pinball": {
+      "0.05": 0.013770244814451708,
+      "0.1": 0.024894306506430427,
+      "0.25": 0.048252562107853565,
+      "0.5": 0.06007850083461807,
+      "0.75": 0.04141916200586304,
+      "0.9": 0.01891386615648981,
+      "0.95": 0.010224592158494255
+     }
+    },
+    "duration": {
+     "MAE_days": 88.07536917070946,
+     "MedAE_days": 61.911518496523726,
+     "CRPS_log": 0.5009988662274066,
+     "coverage": {
+      "0.5": 0.49171270718232046,
+      "0.8": 0.7900552486187845,
+      "0.95": 0.93646408839779
+     },
+     "pinball_log": {
+      "0.05": 0.07748425793680697,
+      "0.1": 0.14165017411848324,
+      "0.25": 0.28398035012012374,
+      "0.5": 0.3744524987530423,
+      "0.75": 0.27863930219983457,
+      "0.9": 0.1311567125966561,
+      "0.95": 0.06851604112354706
+     },
+     "exceed_brier": {
+      "30": 0.09734226519337015,
+      "90": 0.18480728974831187,
+      "180": 0.1700039134438306
+     }
+    },
+    "severity_category": {
+     "brier": 0.5818192449355433,
+     "confusion": {
+      "catastrophic": {
+       "catastrophic": 19,
+       "mild": 0,
+       "moderate": 7,
+       "severe": 27
+      },
+      "mild": {
+       "catastrophic": 0,
+       "mild": 84,
+       "moderate": 0,
+       "severe": 0
+      },
+      "moderate": {
+       "catastrophic": 63,
+       "mild": 9,
+       "moderate": 80,
+       "severe": 80
+      },
+      "severe": {
+       "catastrophic": 91,
+       "mild": 5,
+       "moderate": 99,
+       "severe": 160
+      }
+     }
+    },
+    "by_type": {
+     "quality_failure": {
+      "n": 256,
+      "sev_MAE": 0.15318809901602085,
+      "sev_cov80": 0.74609375,
+      "dur_MedAE": 73.25475555411015,
+      "dur_cov80": 0.76171875
+     },
+     "regulatory_action": {
+      "n": 93,
+      "sev_MAE": 0.07609700191126122,
+      "sev_cov80": 0.8279569892473119,
+      "dur_MedAE": 135.30512121529054,
+      "dur_cov80": 0.7634408602150538
+     },
+     "api_shortage": {
+      "n": 164,
+      "sev_MAE": 0.1351873849601667,
+      "sev_cov80": 0.75,
+      "dur_MedAE": 83.77931722255681,
+      "dur_cov80": 0.7317073170731707
+     },
+     "natural_disaster": {
+      "n": 127,
+      "sev_MAE": 0.09425932423678521,
+      "sev_cov80": 0.8188976377952756,
+      "dur_MedAE": 17.71051138733026,
+      "dur_cov80": 0.9212598425196851
+     },
+     "logistics_disruption": {
+      "n": 84,
+      "sev_MAE": 0.07808130203737226,
+      "sev_cov80": 0.7976190476190477,
+      "dur_MedAE": 10.269601059938203,
+      "dur_cov80": 0.8214285714285714
+     }
+    },
+    "by_tier": {
+     "manufacturer": {
+      "sev_MAE": 0.11856176042780665,
+      "dur_MedAE": 57.83200113865358
+     },
+     "api_supplier": {
+      "sev_MAE": 0.12356156414553367,
+      "dur_MedAE": 66.23722050854262
+     }
+    },
+    "bounds_ok": true
+   },
+   "quantile": {
+    "severity": {
+     "pinball": {
+      "0.05": 0.013033298190910005,
+      "0.1": 0.023795276814829517,
+      "0.25": 0.04723866286576791,
+      "0.5": 0.058874385597527716,
+      "0.75": 0.04078502734900684,
+      "0.9": 0.017305754229054424,
+      "0.95": 0.008772044835501818
+     },
+     "MAE": 0.11774877119505543,
+     "coverage_80": 0.856353591160221
+    },
+    "duration": {
+     "pinball_log": {
+      "0.05": 0.07605905007911795,
+      "0.1": 0.14165837181261262,
+      "0.25": 0.27656364257977395,
+      "0.5": 0.3730929032471382,
+      "0.75": 0.2827229113258951,
+      "0.9": 0.12697491096280622,
+      "0.95": 0.06511379436891322
+     },
+     "MedAE_days": 54.42513224129394,
+     "coverage_80": 0.7541436464088398
+    }
+   },
+   "dependence": {
+    "quality_failure": {
+     "truth": 0.19396612572680763,
+     "joint": 0.1146108195557147,
+     "joint_joint_exceed": 0.06235677083333333,
+     "independent": 0.04257217807663738,
+     "independent_joint_exceed": 0.0468359375,
+     "historical": 0.05525257098125318,
+     "historical_joint_exceed": 0.061783854166666666,
+     "truth_joint_exceed": 0.08984375
+    },
+    "regulatory_action": {
+     "truth": 0.23628251564593256,
+     "joint": 0.25827221750597784,
+     "joint_joint_exceed": 0.0710752688172043,
+     "independent": -0.08292883936385663,
+     "independent_joint_exceed": 0.054910394265232976,
+     "historical": 0.08496156524837162,
+     "historical_joint_exceed": 0.09935483870967741,
+     "truth_joint_exceed": 0.06451612903225806
+    },
+    "api_shortage": {
+     "truth": 0.2858193518109376,
+     "joint": 0.0711857998535821,
+     "joint_joint_exceed": 0.0,
+     "independent": 0.057037083186291394,
+     "independent_joint_exceed": 0.0,
+     "historical": 0.18219305831085927,
+     "historical_joint_exceed": 0.0,
+     "truth_joint_exceed": 0.0
+    },
+    "natural_disaster": {
+     "truth": 0.07537697427097115,
+     "joint": -0.19461337469987336,
+     "joint_joint_exceed": 0.12543307086614172,
+     "independent": 0.037924539078343734,
+     "independent_joint_exceed": 0.11590551181102363,
+     "historical": 0.01625544773134402,
+     "historical_joint_exceed": 0.10278215223097113,
+     "truth_joint_exceed": 0.07086614173228346
+    },
+    "logistics_disruption": {
+     "truth": 0.04807376823867104,
+     "joint": -0.17740808641522682,
+     "joint_joint_exceed": 0.038214285714285715,
+     "independent": 0.09154423316477747,
+     "independent_joint_exceed": 0.051587301587301584,
+     "historical": -0.0806242698775056,
+     "historical_joint_exceed": 0.05099206349206349,
+     "truth_joint_exceed": 0.047619047619047616
+    }
+   },
+   "bootstrap_joint_minus_historical_CRPS": {
+    "severity": {
+     "lo": 0.0003671315566925058,
+     "hi": 0.00311686832690512
+    },
+    "log_duration": {
+     "lo": -0.0024152480569533683,
+     "hi": 0.014680717167373897
+    },
+    "_clusters": 184,
+    "_B": 200
+   }
+  }
+ },
+ "rho": {
+  "quality_failure": 0.0,
+  "regulatory_action": 0.0,
+  "api_shortage": 0.0,
+  "natural_disaster": 0.7243636363636363,
+  "logistics_disruption": 0.28706896551724137,
+  "discontinuation": 0.012030075187969926
+ },
+ "downstream_event_level": {
+  "n_events": 200,
+  "draws": 15,
+  "by_method": {
+   "historical": {
+    "unmet_frac": {
+     "MAE_median": 0.015609942416786348,
+     "CRPS": 0.010001603991120744,
+     "coverage": {
+      "0.5": 0.665,
+      "0.8": 0.805,
+      "0.95": 0.905
+     },
+     "mean_pred": 0.02359972052451684,
+     "mean_true": 0.025423005192214392
+    },
+    "unmet_frac_critical": {
+     "MAE_median": 0.015403546796276802,
+     "CRPS": 0.009733586686002453,
+     "coverage": {
+      "0.5": 0.795,
+      "0.8": 0.86,
+      "0.95": 0.93
+     },
+     "mean_pred": 0.020978540207323808,
+     "mean_true": 0.022831049261709216
+    },
+    "shortage_product_days": {
+     "MAE_median": 27.045,
+     "CRPS": 17.600488888888886,
+     "coverage": {
+      "0.5": 0.665,
+      "0.8": 0.83,
+      "0.95": 0.905
+     },
+     "mean_pred": 42.65233333333333,
+     "mean_true": 43.355
+    },
+    "products_short": {
+     "MAE_median": 0.39,
+     "CRPS": 0.2545777777777778,
+     "coverage": {
+      "0.5": 0.83,
+      "0.8": 0.93,
+      "0.95": 0.975
+     },
+     "mean_pred": 0.8546666666666667,
+     "mean_true": 0.95
+    },
+    "sites_impaired": {
+     "MAE_median": 0.16,
+     "CRPS": 0.11382222222222223,
+     "coverage": {
+      "0.5": 0.94,
+      "0.8": 0.955,
+      "0.95": 0.975
+     },
+     "mean_pred": 0.811,
+     "mean_true": 0.885
+    },
+    "lines_impaired": {
+     "MAE_median": 0.285,
+     "CRPS": 0.19382222222222223,
+     "coverage": {
+      "0.5": 0.94,
+      "0.8": 0.95,
+      "0.95": 0.975
+     },
+     "mean_pred": 1.8563333333333334,
+     "mean_true": 1.995
+    },
+    "max_inventory_depletion": {
+     "MAE_median": 0.06292698749993743,
+     "CRPS": 0.042126994242284305,
+     "coverage": {
+      "0.5": 0.845,
+      "0.8": 0.92,
+      "0.95": 0.965
+     },
+     "mean_pred": 0.7979170149653583,
+     "mean_true": 0.8137209984881381
+    },
+    "delivery_shortfall": {
+     "MAE_median": 0.026987652399416452,
+     "CRPS": 0.016567921430983148,
+     "coverage": {
+      "0.5": 0.575,
+      "0.8": 0.74,
+      "0.95": 0.885
+     },
+     "mean_pred": 0.0399216121536502,
+     "mean_true": 0.04336998530279059
+    }
+   },
+   "mean": {
+    "unmet_frac": {
+     "MAE_median": 0.014002623771508158,
+     "CRPS": 0.01400262377150816,
+     "coverage": {
+      "0.5": 0.465,
+      "0.8": 0.465,
+      "0.95": 0.465
+     },
+     "mean_pred": 0.02232623250561292,
+     "mean_true": 0.025423005192214392
+    },
+    "unmet_frac_critical": {
+     "MAE_median": 0.013507131153749045,
+     "CRPS": 0.013507131153749045,
+     "coverage": {
+      "0.5": 0.65,
+      "0.8": 0.65,
+      "0.95": 0.65
+     },
+     "mean_pred": 0.019708340668584557,
+     "mean_true": 0.022831049261709216
+    },
+    "shortage_product_days": {
+     "MAE_median": 25.655,
+     "CRPS": 25.655,
+     "coverage": {
+      "0.5": 0.465,
+      "0.8": 0.465,
+      "0.95": 0.465
+     },
+     "mean_pred": 41.29,
+     "mean_true": 43.355
+    },
+    "products_short": {
+     "MAE_median": 0.355,
+     "CRPS": 0.355,
+     "coverage": {
+      "0.5": 0.72,
+      "0.8": 0.72,
+      "0.95": 0.72
+     },
+     "mean_pred": 0.935,
+     "mean_true": 0.95
+    },
+    "sites_impaired": {
+     "MAE_median": 0.165,
+     "CRPS": 0.165,
+     "coverage": {
+      "0.5": 0.865,
+      "0.8": 0.865,
+      "0.95": 0.865
+     },
+     "mean_pred": 0.85,
+     "mean_true": 0.885
+    },
+    "lines_impaired": {
+     "MAE_median": 0.26,
+     "CRPS": 0.26,
+     "coverage": {
+      "0.5": 0.855,
+      "0.8": 0.855,
+      "0.95": 0.855
+     },
+     "mean_pred": 1.925,
+     "mean_true": 1.995
+    },
+    "max_inventory_depletion": {
+     "MAE_median": 0.05737882963618055,
+     "CRPS": 0.057378829636180566,
+     "coverage": {
+      "0.5": 0.775,
+      "0.8": 0.775,
+      "0.95": 0.775
+     },
+     "mean_pred": 0.8118367331470139,
+     "mean_true": 0.8137209984881381
+    },
+    "delivery_shortfall": {
+     "MAE_median": 0.025004404106029755,
+     "CRPS": 0.025004404106029755,
+     "coverage": {
+      "0.5": 0.27,
+      "0.8": 0.27,
+      "0.95": 0.27
+     },
+     "mean_pred": 0.03863066146400513,
+     "mean_true": 0.04336998530279059
+    }
+   },
+   "independent": {
+    "unmet_frac": {
+     "MAE_median": 0.015697438231368658,
+     "CRPS": 0.010551769137362041,
+     "coverage": {
+      "0.5": 0.68,
+      "0.8": 0.79,
+      "0.95": 0.87
+     },
+     "mean_pred": 0.02306199336748308,
+     "mean_true": 0.025423005192214392
+    },
+    "unmet_frac_critical": {
+     "MAE_median": 0.015269316718582737,
+     "CRPS": 0.010242225743007928,
+     "coverage": {
+      "0.5": 0.78,
+      "0.8": 0.875,
+      "0.95": 0.925
+     },
+     "mean_pred": 0.02059020713196718,
+     "mean_true": 0.022831049261709216
+    },
+    "shortage_product_days": {
+     "MAE_median": 27.615,
+     "CRPS": 18.424377777777778,
+     "coverage": {
+      "0.5": 0.685,
+      "0.8": 0.795,
+      "0.95": 0.875
+     },
+     "mean_pred": 41.082,
+     "mean_true": 43.355
+    },
+    "products_short": {
+     "MAE_median": 0.415,
+     "CRPS": 0.2672222222222222,
+     "coverage": {
+      "0.5": 0.85,
+      "0.8": 0.93,
+      "0.95": 0.97
+     },
+     "mean_pred": 0.8396666666666667,
+     "mean_true": 0.95
+    },
+    "sites_impaired": {
+     "MAE_median": 0.17,
+     "CRPS": 0.11517777777777778,
+     "coverage": {
+      "0.5": 0.94,
+      "0.8": 0.975,
+      "0.95": 0.985
+     },
+     "mean_pred": 0.8246666666666667,
+     "mean_true": 0.885
+    },
+    "lines_impaired": {
+     "MAE_median": 0.27,
+     "CRPS": 0.1951111111111111,
+     "coverage": {
+      "0.5": 0.94,
+      "0.8": 0.97,
+      "0.95": 0.98
+     },
+     "mean_pred": 1.8836666666666666,
+     "mean_true": 1.995
+    },
+    "max_inventory_depletion": {
+     "MAE_median": 0.06523453648440858,
+     "CRPS": 0.043587634040299375,
+     "coverage": {
+      "0.5": 0.855,
+      "0.8": 0.925,
+      "0.95": 0.95
+     },
+     "mean_pred": 0.7961643410287149,
+     "mean_true": 0.8137209984881381
+    },
+    "delivery_shortfall": {
+     "MAE_median": 0.0268993730795024,
+     "CRPS": 0.017745619753752676,
+     "coverage": {
+      "0.5": 0.595,
+      "0.8": 0.75,
+      "0.95": 0.84
+     },
+     "mean_pred": 0.03917282234636838,
+     "mean_true": 0.04336998530279059
+    }
+   },
+   "joint": {
+    "unmet_frac": {
+     "MAE_median": 0.015462372383926908,
+     "CRPS": 0.01048584061478647,
+     "coverage": {
+      "0.5": 0.68,
+      "0.8": 0.81,
+      "0.95": 0.895
+     },
+     "mean_pred": 0.023422045831692342,
+     "mean_true": 0.025423005192214392
+    },
+    "unmet_frac_critical": {
+     "MAE_median": 0.01455465597198773,
+     "CRPS": 0.009890558820060975,
+     "coverage": {
+      "0.5": 0.79,
+      "0.8": 0.88,
+      "0.95": 0.925
+     },
+     "mean_pred": 0.0206717114004782,
+     "mean_true": 0.022831049261709216
+    },
+    "shortage_product_days": {
+     "MAE_median": 27.635,
+     "CRPS": 18.380333333333333,
+     "coverage": {
+      "0.5": 0.675,
+      "0.8": 0.81,
+      "0.95": 0.87
+     },
+     "mean_pred": 41.455333333333336,
+     "mean_true": 43.355
+    },
+    "products_short": {
+     "MAE_median": 0.405,
+     "CRPS": 0.27313333333333334,
+     "coverage": {
+      "0.5": 0.83,
+      "0.8": 0.935,
+      "0.95": 0.955
+     },
+     "mean_pred": 0.8436666666666667,
+     "mean_true": 0.95
+    },
+    "sites_impaired": {
+     "MAE_median": 0.23,
+     "CRPS": 0.13722222222222222,
+     "coverage": {
+      "0.5": 0.925,
+      "0.8": 0.945,
+      "0.95": 0.97
+     },
+     "mean_pred": 0.8226666666666667,
+     "mean_true": 0.885
+    },
+    "lines_impaired": {
+     "MAE_median": 0.365,
+     "CRPS": 0.22633333333333333,
+     "coverage": {
+      "0.5": 0.925,
+      "0.8": 0.94,
+      "0.95": 0.97
+     },
+     "mean_pred": 1.8786666666666667,
+     "mean_true": 1.995
+    },
+    "max_inventory_depletion": {
+     "MAE_median": 0.06766247521881089,
+     "CRPS": 0.046408063326405895,
+     "coverage": {
+      "0.5": 0.86,
+      "0.8": 0.92,
+      "0.95": 0.94
+     },
+     "mean_pred": 0.7985378158623379,
+     "mean_true": 0.8137209984881381
+    },
+    "delivery_shortfall": {
+     "MAE_median": 0.028182541829712214,
+     "CRPS": 0.018419632363779474,
+     "coverage": {
+      "0.5": 0.57,
+      "0.8": 0.735,
+      "0.95": 0.84
+     },
+     "mean_pred": 0.039647970598812726,
+     "mean_true": 0.04336998530279059
+    }
+   }
+  },
+  "by_type": {
+   "quality_failure": {
+    "n": 64,
+    "true_mean": {
+     "unmet_frac": 0.04714112548779672,
+     "unmet_frac_critical": 0.044182040000701195,
+     "shortage_product_days": 84.15625,
+     "products_short": 1.515625,
+     "sites_impaired": 1.109375,
+     "lines_impaired": 2.90625,
+     "max_inventory_depletion": 0.9174944207444793,
+     "delivery_shortfall": 0.0748072974890032
+    }
+   },
+   "regulatory_action": {
+    "n": 15,
+    "true_mean": {
+     "unmet_frac": 0.05179398455820164,
+     "unmet_frac_critical": 0.03747043064136084,
+     "shortage_product_days": 114.2,
+     "products_short": 2.0,
+     "sites_impaired": 0.9333333333333333,
+     "lines_impaired": 3.066666666666667,
+     "max_inventory_depletion": 0.9542248810251585,
+     "delivery_shortfall": 0.09275916776833922
+    }
+   },
+   "api_shortage": {
+    "n": 37,
+    "true_mean": {
+     "unmet_frac": 0.005923928993469186,
+     "unmet_frac_critical": 0.008184419681662126,
+     "shortage_product_days": 8.81081081081081,
+     "products_short": 0.4864864864864865,
+     "sites_impaired": 1.135135135135135,
+     "lines_impaired": 2.054054054054054,
+     "max_inventory_depletion": 0.7781188184223766,
+     "delivery_shortfall": 0.022211335539401345
+    }
+   },
+   "natural_disaster": {
+    "n": 38,
+    "true_mean": {
+     "unmet_frac": 0.008773250654003393,
+     "unmet_frac_critical": 0.0073639365013573104,
+     "shortage_product_days": 8.605263157894736,
+     "products_short": 0.5,
+     "sites_impaired": 0.7631578947368421,
+     "lines_impaired": 1.8157894736842106,
+     "max_inventory_depletion": 0.6576180824282468,
+     "delivery_shortfall": 0.01661724648226447
+    }
+   },
+   "logistics_disruption": {
+    "n": 30,
+    "true_mean": {
+     "unmet_frac": 0.003981025366447825,
+     "unmet_frac_critical": 0.0019014848497638376,
+     "shortage_product_days": 6.8,
+     "products_short": 0.6666666666666666,
+     "sites_impaired": 0.13333333333333333,
+     "lines_impaired": 0.16666666666666666,
+     "max_inventory_depletion": 0.778791382468419,
+     "delivery_shortfall": 0.007398174424037061
+    }
+   },
+   "discontinuation": {
+    "n": 16,
+    "true_mean": {
+     "unmet_frac": 0.03866622376543369,
+     "unmet_frac_critical": 0.033550323244410166,
+     "shortage_product_days": 44.6875,
+     "products_short": 0.375,
+     "sites_impaired": 1.0625,
+     "lines_impaired": 1.0625,
+     "max_inventory_depletion": 0.7854724166656035,
+     "delivery_shortfall": 0.05123265567073828
+    }
+   }
+  }
+ },
+ "impact_selection": {
+  "rule": "lowest mean relative validation CRPS (severity, log-duration) among sampling methods",
+  "scores": {
+   "historical": 1.0,
+   "independent": 1.0094203903853944,
+   "joint": 1.0097657077349935
+  },
+  "selected": "historical"
+ }
+}

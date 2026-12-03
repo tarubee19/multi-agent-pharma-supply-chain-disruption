@@ -1,0 +1,62 @@
+{
+ "n_shortages": 33200,
+ "cause_share_all": {
+  "quality_failure": 0.368,
+  "regulatory_action": 0.156,
+  "api_shortage": 0.151,
+  "demand_surge": 0.12,
+  "natural_disaster": 0.096,
+  "unattributed": 0.053,
+  "discontinuation": 0.047,
+  "logistics_disruption": 0.007
+ },
+ "duration_days_all": {
+  "median": 15.0,
+  "q75": 60.0,
+  "q90": 179.0,
+  "censored_share": 0.10698795180722892
+ },
+ "duration_by_cause_median": {
+  "api_shortage": 24.0,
+  "demand_surge": 20.0,
+  "discontinuation": 11.0,
+  "logistics_disruption": 8.0,
+  "natural_disaster": 16.0,
+  "quality_failure": 14.0,
+  "regulatory_action": 16.0,
+  "unattributed": 6.0
+ },
+ "duration_by_form_median": {
+  "biologic": 12.0,
+  "oral_solid": 16.0,
+  "sterile_injectable": 15.0
+ },
+ "shortages_ge14d": {
+  "n": 17202,
+  "cause_share": {
+   "quality_failure": 0.358,
+   "api_shortage": 0.175,
+   "regulatory_action": 0.16,
+   "demand_surge": 0.138,
+   "natural_disaster": 0.1,
+   "discontinuation": 0.043,
+   "unattributed": 0.022,
+   "logistics_disruption": 0.004
+  },
+  "median": 57.0,
+  "by_form_median": {
+   "biologic": 46.0,
+   "oral_solid": 59.0,
+   "sterile_injectable": 58.0
+  },
+  "injectable_share": 0.8329264039065225
+ },
+ "supplier_onset_type_share": {
+  "quality_failure": 0.335,
+  "api_shortage": 0.205,
+  "natural_disaster": 0.157,
+  "logistics_disruption": 0.13,
+  "regulatory_action": 0.096,
+  "discontinuation": 0.077
+ }
+}

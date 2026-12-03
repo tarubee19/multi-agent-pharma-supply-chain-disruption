@@ -10,3 +10,8 @@ data_v2
 results/v2/phase3_predictions/
 results/v2/models/H*/
 !results/v2/models/selected/
+# Phase 4 bulky / regenerable raw outputs
+results/v2/phase4/impact_test_draws.npz
+results/v2/phase4/scenario_raw.joblib
+results/v2/phase4/scenario_main_raw.joblib
+cache/

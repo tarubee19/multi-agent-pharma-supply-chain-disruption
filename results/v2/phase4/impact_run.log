@@ -1,0 +1,25 @@
+[     1s] type fit historical
+[     3s] type fit logistic_C0.01
+[     7s] type fit logistic_C0.1
+[    42s] type fit hgb
+[    43s] type selected logistic_C0.01 {'manufacturer': 1.1933924505531177, 'api_supplier': 0.5532927259443926, 'all': 1.0051713299142726}
+[    49s] type eval test {'historical': 1.194, 'logistic_C0.01': 1.0075}
+[    52s] type eval test_ood_severe {'historical': 1.1188, 'logistic_C0.01': 0.9599}
+[    55s] type eval test_ood_network {'historical': 1.2169, 'logistic_C0.01': 0.9977}
+[    58s] type eval test_ood_noise {'historical': 1.1636, 'logistic_C0.01': 1.0256}
+[    61s] type eval test_ood_signal {'historical': 1.1991, 'logistic_C0.01': 0.9956}
+[    61s] impact fit historical
+[    64s] impact fit mean
+[   338s] impact fit quantile
+[   386s] impact fit joint
+[   435s] impact fit independent
+[   457s] spread 1.0 {'severity': {0.5: 0.4927053280082648, 0.8: 0.7745927456439847, 0.95: 0.9218011792423115}, 'log_duration': {0.5: 0.4929887997177882, 0.8: 0.7870261297922467, 0.95: 0.9197885301046955}}
+[   474s] impact eval val {'historical': (0.0777, 0.5009, 0.863, 0.851), 'mean': (0.1169, 0.7474, 0.001, 0.0), 'independent': (0.0783, 0.5062, 0.79, 0.794), 'joint': (0.0782, 0.5074, 0.797, 0.797)}
+[   488s] impact eval test {'historical': (0.078, 0.5005, 0.852, 0.844), 'mean': (0.119, 0.7498, 0.0, 0.0), 'independent': (0.0794, 0.5054, 0.775, 0.79), 'joint': (0.0791, 0.5067, 0.774, 0.795)}
+[   500s] impact eval test_ood_severe {'historical': (0.0851, 0.5054, 0.865, 0.833), 'mean': (0.1439, 0.7571, 0.0, 0.0), 'independent': (0.09, 0.5205, 0.578, 0.785), 'joint': (0.0899, 0.5193, 0.575, 0.797)}
+[   515s] impact eval test_ood_network {'historical': (0.0791, 0.4952, 0.868, 0.845), 'mean': (0.1204, 0.7364, 0.0, 0.0), 'independent': (0.0799, 0.4992, 0.777, 0.796), 'joint': (0.0799, 0.4995, 0.778, 0.791)}
+[   523s] impact eval test_ood_noise {'historical': (0.0782, 0.5067, 0.864, 0.856), 'mean': (0.1186, 0.7715, 0.0, 0.0), 'independent': (0.0788, 0.5233, 0.791, 0.772), 'joint': (0.0793, 0.523, 0.785, 0.78)}
+[   531s] impact eval test_ood_signal {'historical': (0.0783, 0.4949, 0.867, 0.838), 'mean': (0.1192, 0.7349, 0.0, 0.0), 'independent': (0.0792, 0.4985, 0.778, 0.793), 'joint': (0.08, 0.501, 0.776, 0.79)}
+[   531s] rho {'quality_failure': 0.0, 'regulatory_action': 0.0, 'api_shortage': 0.0, 'natural_disaster': 0.7243636363636363, 'logistics_disruption': 0.28706896551724137, 'discontinuation': 0.012030075187969926}
+[  1020s] downstream {'unmet_frac': 0.81, 'unmet_frac_critical': 0.88, 'shortage_product_days': 0.81, 'products_short': 0.935, 'sites_impaired': 0.945, 'lines_impaired': 0.94, 'max_inventory_depletion': 0.92, 'delivery_shortfall': 0.735}
+[  1020s] done
