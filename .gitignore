@@ -15,3 +15,6 @@ results/v2/phase4/impact_test_draws.npz
 results/v2/phase4/scenario_raw.joblib
 results/v2/phase4/scenario_main_raw.joblib
 cache/
+results/v2/phase5/raw_*.joblib
+results/v2/phase5/parts_*/
+logs/
