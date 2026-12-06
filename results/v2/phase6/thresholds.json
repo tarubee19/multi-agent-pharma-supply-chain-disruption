@@ -1,0 +1,19 @@
+{
+ "kappa": 1.0,
+ "theta": 0.1,
+ "source": "validation: val networks 0-7 x t0 {180,450}; lowest mean 26-week cost",
+ "val_mean_cost": {
+  "M0_reactive_default": 27060551.923484676,
+  "M4_CL_learned": 26662647.176847063,
+  "V_conseq_k1": 26706916.600189164,
+  "V_conseq_k16": 28297778.57406234,
+  "V_conseq_k2": 26926026.15701619,
+  "V_conseq_k4": 27243984.692759633,
+  "V_conseq_k8": 26973531.163354836,
+  "V_prob_th0.05": 28462002.568312977,
+  "V_prob_th0.1": 28417193.157543838,
+  "V_prob_th0.2": 28430519.04427952,
+  "V_prob_th0.4": 28418623.38530153
+ },
+ "selected_at": "2026-12-06 17:22"
+}

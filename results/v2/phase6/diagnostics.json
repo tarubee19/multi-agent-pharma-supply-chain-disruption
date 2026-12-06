@@ -1,0 +1,63 @@
+{
+ "forecast_used_by_planner": {
+  "M4_CL_learned": {
+   "n": 2368,
+   "base_rate": 0.028293918918918918,
+   "mean_p": 0.02995046872905111,
+   "brier": 0.026484469616017768,
+   "brier_climatology": 0.027493373071128556,
+   "auc": 0.6329305233934629
+  },
+  "M3_CL_historical": {
+   "n": 2369,
+   "base_rate": 0.028281975517095822,
+   "mean_p": 0.031568712526639384,
+   "brier": 0.027494492895973156,
+   "brier_climatology": 0.027482105377946223,
+   "auc": 0.55922818574374
+  }
+ },
+ "forecast_after_updates": {
+  "M4_CL_learned": {
+   "n": 2368,
+   "base_rate": 0.028293918918918918,
+   "mean_p": 0.02995046872905111,
+   "brier": 0.026484469616017768,
+   "brier_climatology": 0.027493373071128556,
+   "auc": 0.6329305233934629,
+   "ece": 0.008204875510766112,
+   "update_stability_mean_abs_dF30": 0.011545453780889753,
+   "n_stability_pairs": 2220
+  }
+ },
+ "diagnosis_vs_truth_M4": {
+  "recall": 0.4878048780487805,
+  "precision": 0.4155844155844156,
+  "tp": 160,
+  "fp": 225,
+  "fn": 168
+ },
+ "diagnosis_vs_truth_A_heuristic": null,
+ "planned_vs_executed_M4": {
+  "n": 460,
+  "planned_sum": 1407818.9583232275,
+  "executed_sum": 7795011.423729271,
+  "corr": 0.47543496541542213,
+  "mae": 13977.588864021154,
+  "share_exec_gt_plan": 0.48043478260869565
+ },
+ "planned_vs_executed_M2s": {
+  "n": 60,
+  "planned_sum": 169341.1363494122,
+  "executed_sum": 773522.7060432046,
+  "corr": 0.5988721297571353,
+  "mae": 10259.809357263763,
+  "share_exec_gt_plan": 0.4666666666666667
+ },
+ "pre_t_identical_all": true,
+ "scenario_validity": {
+  "n": 1900,
+  "max_abs_weight_sum_err": 4.440892098500626e-16,
+  "min_weight": 0.00125
+ }
+}
