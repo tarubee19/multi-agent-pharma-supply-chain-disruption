@@ -5,3 +5,5 @@ scipy>=1.11        # scipy.optimize.milp (HiGHS) for the global optimiser
 scikit-learn>=1.4
 torch>=2.1         # PIML fitting and the GRU baseline (CPU is enough)
 matplotlib>=3.8
+langgraph>=1.2       # Phase 7 multi-agent orchestration
+pydantic>=2.6        # Phase 7 typed agent messages

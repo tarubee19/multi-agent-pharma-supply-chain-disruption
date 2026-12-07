@@ -20,3 +20,4 @@ results/v2/phase5/parts_*/
 logs/
 results/v2/phase6/raw_*.joblib
 results/v2/phase6/parts_*/
+results/v2/phase7/parts/

@@ -116,3 +116,7 @@ at the decision day (root-cause localisation is evaluated separately in the data
 than real life by design; the cost weights are assumptions (shortage penalty 6-25x price). The medicine-level
 sustained-warning metric is reported for the iid and OOD-severe splits only (the rerun for the other two OOD splits
 ran out of memory; their supplier-level metrics are complete).
+
+## Phase 7 (v2): hybrid multi-agent architecture
+
+LangGraph orchestration of specialised agents over the Phase 1-6 components: see docs/v2/PHASE7.md and docs/v2/PHASE7_ARCHITECTURE.md (entry point mapsc/agents_v2/runner.py).
