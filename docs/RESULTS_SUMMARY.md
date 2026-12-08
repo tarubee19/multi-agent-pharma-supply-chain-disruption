@@ -189,6 +189,41 @@ optimiser's internal model of the supply chain is too optimistic compared with t
 
 ([`v2/PHASE7.md`](v2/PHASE7.md), traces in `results/v2/phase7/traces.md`)
 
+## Phase 7R: two workflows (parallel risk intelligence + human preparedness; confirmed-disruption recovery)
+
+**Fusion of specialist evidence vs Phase 3** (test; selected on validation, B = 1000 network bootstrap):
+
+| H | Phase 3 log loss / AUPRC | Selected fusion log loss / AUPRC | Δ log loss [95 % CI] | Verdict |
+|---|---|---|---|---|
+| 7 | 0.03706 / 0.103 | 0.03707 / 0.104 | [−0.00005, +0.00007] | no difference |
+| 14 | 0.06678 / 0.103 | 0.06674 / 0.105 | [−0.00014, +0.00005] | no difference |
+| 30 | 0.12437 / 0.129 | 0.12418 / 0.131 | [−0.00041, +0.00002] | no difference |
+| 60 | 0.21208 / 0.182 | Phase 3 kept | — | — |
+
+Specialists alone are significantly worse than Phase 3. Information Phase 3 did not use (the buyer's ledger, network
+propagation) added nothing measurable.
+
+**Recovery plan vs physical execution** (test, 38 confirmed-disruption cases, next 8 weeks):
+
+| Optimiser | Executed ÷ planned unmet | WAPE | Correlation |
+|---|---|---|---|
+| Old (Phase 5/6) | 3.46 | 0.75 | 0.66 |
+| New, realistic inputs | 1.23 | 0.62 | 0.80 |
+| New, true conditions (controlled) | 0.86 | 0.36 | 0.94 |
+
+**End-to-end** (12 cases, 26 weeks):
+
+| Configuration | Cost vs default buyer | Unmet demand |
+|---|---|---|
+| Humans reject all recommendations | −0.6 % | −0.8 % |
+| Humans accept recommendations | +22 to +23 % | −2.4 % |
+| Phase 7 B0 | +44 % | −5.0 % |
+
+* Network 2's surge pricing dominates the cost differences.
+* 0 recovery actions occurred before an observable confirmation.
+
+([`v2/PHASE7R_REPORT.md`](v2/PHASE7R_REPORT.md))
+
 ## Overall picture so far
 
 | Research goal | Evidence so far | Status |
@@ -198,4 +233,8 @@ optimiser's internal model of the supply chain is too optimistic compared with t
 | Learned risk adds value over historical rates | Phases 5–6: no significant difference in decisions | Not yet supported |
 | Adapting to new information helps | Phase 6: fewer shortages, same total cost | Mixed |
 | Agents coordinate components correctly and safely | Phase 7: exact reproduction, safety, traceability, fallback | Supported (architecture) |
-| Agents / LLM improve outcomes | Not tested yet | Next phase |
+| Specialist coordination improves prediction | Phase 7R: no significant gain over Phase 3 | Not supported (so far) |
+| Prediction and recovery cleanly separated; recovery only on confirmed evidence | Phase 7R: tested | Supported (architecture) |
+| Recovery plans physically executable | Phase 7R: executed/planned 3.4 → 0.86–1.23 | Partially supported |
+| Human preparedness improves outcomes | Phase 7R: −2.4 % unmet at +23 % cost (12 cases) | Not yet supported |
+| Agents / LLM improve outcomes | Not tested with a real LLM | Next phase |

@@ -13,7 +13,10 @@ from pydantic import BaseModel, Field, PrivateAttr, model_validator
 
 Status = Literal["confirmed", "predicted", "uncertain", "estimated", "rejected", "approved", "info"]
 AGENTS = ("coordinator", "monitoring", "diagnosis", "forecasting", "scenario", "planning", "compliance", "safety",
-          "execution", "audit", "runner")
+          "execution", "audit", "runner",
+          # Phase 7R (additive): specialist investigators, risk assessment, preparedness, confirmation, recovery, human
+          "weather", "logistics", "operations", "regulatory", "financial", "network", "risk_assessment", "preparedness",
+          "confirmation", "recovery", "human")
 
 
 class MessageMeta(BaseModel):
@@ -212,3 +215,112 @@ class ErrorEvent(Msg):
     agent: str
     error: str
     retry: int = 0
+
+
+# ===================================================================================================== Phase 7R
+InfoClass = Literal["reorganised", "additional"]
+
+
+class SpecialistTask(Msg):
+    specialist: str
+    nodes: list
+    round: int = 1
+    lookback_days: int = 180
+    reason: str = ""
+
+
+class SpecialistFinding(Msg):
+    specialist: str
+    round: int = 1
+    status: Literal["ok", "failed", "timeout"] = "ok"
+    error: str = ""
+    duration_s: float = 0.0
+    started_at: float = 0.0                                # wall-clock start / end (parallelism evidence)
+    finished_at: float = 0.0
+    info_classes: list = Field(default_factory=list)       # which information classes this specialist used
+    nodes: dict = Field(default_factory=dict)              # node -> {score, flag, evidence[], reliability, staleness_days,
+                                                           #          missing[], contradictions[], details{}}
+
+
+class EvidenceSummary(Msg):
+    round: int
+    reported: list
+    failed: list
+    nodes: dict                                            # node -> {elevated_by[], n_corroborating, contradictions[],
+                                                           #          missing[], reliability, follow_up}
+    follow_up: list = Field(default_factory=list)          # [{specialist, nodes, reason}]
+
+
+class RiskEstimate(Msg):
+    horizons: list = [7, 14, 30, 60]
+    probs: dict                                            # node -> {H: probability}  (validated model output)
+    phase3: dict                                           # node -> {H: Phase 3 probability}   (baseline, always kept)
+    interval: dict                                         # node -> {H: [lo, hi]} model uncertainty (Phase 3 reliability bins)
+    source: dict                                           # H -> "phase3" | "fusion:<variant>"
+    model_version: str
+
+
+class RiskReport(Msg):
+    node: str
+    tier: str
+    probs: dict                                            # H -> p   (copied from RiskEstimate; never from LLM text)
+    interval: dict
+    risk_level: Literal["high", "elevated", "watch", "low"]
+    evidence_reliability: Literal["high", "medium", "low", "none"]
+    drivers: list
+    contradictions: list
+    missing: list
+    affected: dict                                         # products, apis, critical medicines, downstream sites
+    impact: dict = Field(default_factory=dict)             # Phase 4 scenario indication (assessment only)
+    recommendations: list = Field(default_factory=list)    # recommendation ids
+    narrative: str = ""
+    narrative_source: Literal["template", "llm", "llm_rejected_fallback"] = "template"
+
+
+class NetworkRiskSummary(Msg):
+    n_nodes: int
+    levels: dict
+    top: list
+    critical_exposed: list
+    contradictions: int
+    failed_specialists: list
+    narrative: str
+    narrative_source: Literal["template", "llm", "llm_rejected_fallback"] = "template"
+
+
+class Recommendation(Msg):
+    rec_id: str
+    node: str
+    action: Literal["contact_supplier", "increase_monitoring", "review_safety_stock", "order_extra_inventory",
+                    "confirm_additional_supply", "qualify_alternative_supplier"]
+    products: list = Field(default_factory=list)
+    links: list = Field(default_factory=list)
+    executable: bool = False
+    rationale: str = ""
+
+
+class RecommendationUpdate(Msg):
+    rec_id: str
+    status: Literal["accepted", "rejected", "completed", "failed", "expired"]
+    decided_by: str = "simulated_human"
+    change: dict = Field(default_factory=dict)             # executed network change (completed executable actions only)
+    note: str = ""
+
+
+class ConfirmedDisruption(Msg):
+    node: str
+    reported_type: str
+    basis: Literal["authoritative_report", "corroborated_reports", "observed_line_stop"]
+    alert_ids: list = Field(default_factory=list)
+    sources: list = Field(default_factory=list)
+    links: list = Field(default_factory=list)
+    first_observed: int
+
+
+class RecoveryPlanProposal(PlanProposal):
+    weeks: int = 0
+    planned_unmet_by_week: list = Field(default_factory=list)
+    planned_unmet_critical: float = 0.0
+    w_na: int = 1
+    branch_weights: list = Field(default_factory=list)
+    confirmed: list = Field(default_factory=list)

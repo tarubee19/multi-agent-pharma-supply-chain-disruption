@@ -1,5 +1,77 @@
 # System architecture
 
+> **Current architecture: Phase 7R (two workflows).** Section 0 describes it. Sections 1–8 describe the Phase 7
+> single-graph architecture, which is preserved unchanged as a baseline.
+
+## 0. Phase 7R: two separated workflows
+
+The system now has two workflows with a hard boundary between them.
+
+* **Workflow A: before disruption.** Six specialist agents investigate risk **in parallel**. The Coordinator
+  aggregates their findings and handles missing, late or contradictory evidence (one bounded follow-up round). A
+  validated model computes disruption probabilities, the Risk Assessment agent writes reports, and **humans decide**
+  what preparation to do. Workflow A has **no planning or execution node**. Only preparedness actions that a human
+  accepted and that were actually completed can change the network.
+* **Workflow B: after confirmed disruption.** It starts only when a deterministic confirmation agent sees reliable
+  **observable** evidence: an authoritative report, two independent reports, or an observed line stop. It then plans
+  network-wide recovery from the **latest observed state**. The plan passes compliance, safety and an authorised
+  gateway, and is executed week by week through the simulator's own physics.
+
+```mermaid
+flowchart TB
+  subgraph A["WORKFLOW A — proactive risk intelligence (every week)"]
+    direction TB
+    IN["Intake: as-of features, completed human actions"] --> DSP{"Coordinator: dispatch"}
+    DSP -->|parallel| W1["Weather"] & W2["Logistics"] & W3["Supplier operations"] & W4["Regulatory"] & W5["Financial"] & W6["Network / dependencies"]
+    W1 & W2 & W3 & W4 & W5 & W6 --> AGG["Coordinator: aggregate<br/>contradictions · missing · late · failed"]
+    AGG -->|"contradictory / incomplete<br/>(one follow-up round)"| DSP
+    AGG --> FC["Forecast<br/>Phase 3 model (+ fusion only where validation chose it)"]
+    FC --> REC["Preparedness recommendations"]
+    REC --> RA["LLM Risk Assessment agent<br/>supplier reports + network summary<br/>(numbers copied, never generated)"]
+    RA --> HUM(["Human decision-maker<br/>accept / reject → complete / fail"])
+  end
+  HUM -->|"only COMPLETED executable actions"| PG["Preparedness gateway"] --> NET[("Actual network<br/>(simulator)")]
+  subgraph B["WORKFLOW B — recovery after CONFIRMED disruption"]
+    direction TB
+    CF{"Confirmation agent<br/>observable, reliable evidence only"} -->|confirmed| RS["Latest observed state + diagnosis<br/>(confirmed events only)"]
+    RS --> LP["Recovery LP (network-wide, Phase 5 costs,<br/>physical corrections C1–C9)"]
+    LP --> CMP["Compliance (deterministic)"] --> SAF["Safety + single-use authorisation"] --> GW["Execution gateway"]
+  end
+  NET -->|"observations as of today"| IN
+  NET --> CF
+  GW -->|"week-by-week levers: order split + stock level"| NET
+  FC -.->|"NO path: a prediction never starts recovery"| CF
+```
+
+| Workflow A agent | Kind | Information |
+|---|---|---|
+| Weather | rules + expert model | storm forecasts (probability, revisions, cancellations), regional disaster reports |
+| Logistics | rules + expert model | port-congestion forecasts, trade-risk index, lead-time deviation |
+| Supplier operations | rules + expert model | OTIF, fill variability, utilisation, quality signals, allocation notices; **buyer's own ledger** (additional) |
+| Regulatory | rules + expert model | warning letters, Form 483, CAPA, closed inspections |
+| Financial | rules + expert model | credit risk, payment stress, distress and discontinuation notices |
+| Network | rules + expert model | affected medicines, critical / single-source exposure, APIs, downstream sites; **partner / sister / region propagation** (additional) |
+| Coordinator | deterministic | dispatch, aggregation, contradictions, follow-up, failures and timeouts |
+| Forecasting | validated ML | Phase 3 probabilities (7/14/30/60 d) and reliability-bin intervals; fusion only where selected on validation |
+| Risk Assessment | LLM (narrative only) + template | per-supplier reports and network summary; any number not in the facts makes it fall back to the template |
+| Preparedness | rules + human | recommendations; ledger of accepted / completed / failed / expired actions |
+
+| Workflow B agent | Kind |
+|---|---|
+| Confirmation | deterministic rules on observable alerts and the buyer's own line status |
+| Recovery planning | recovery LP (HiGHS), Phase 5 costs, corrections C1–C9 |
+| Compliance | Phase 7 rules R1–R4, applied to every week of the schedule |
+| Safety | per-week checks + HMAC single-use authorisation |
+| Gateway | the only path to the simulator; week-by-week levers |
+
+Code: `mapsc/agents_v2/graph_v7r.py` (graphs, runner `V7RRunner`), `specialists.py`, `fusion.py`,
+`risk_assessment_agent.py`, `preparedness.py`, `confirmation.py`, `recovery_agent.py`, `recovery_lp.py`,
+`recovery_exec.py`. Design: [`v2/PHASE7R_DESIGN.md`](v2/PHASE7R_DESIGN.md). Results: [`v2/PHASE7R_REPORT.md`](v2/PHASE7R_REPORT.md).
+
+---
+
+# Phase 7 architecture (baseline, unchanged)
+
 This document explains how the pieces fit together. The detailed technical specification (message schemas, tool
 permissions, exact routing thresholds) is in [`v2/PHASE7_ARCHITECTURE.md`](v2/PHASE7_ARCHITECTURE.md).
 

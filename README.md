@@ -4,9 +4,14 @@
 > happens**, and then picks the **best plan for the whole supply network** (not just the cheapest-looking backup
 > supplier), with specialised AI agents coordinating the work and strict safety checks before anything is executed.
 
-**Status (December 2026):** Phases 1–7 are complete. Phase 7 (the multi-agent architecture) is an **architecture and
-implementation milestone**: it shows the system works end to end. It does **not** yet show that the agents improve
-outcomes. That is the job of the final evaluation phase (see [Roadmap](#6-roadmap-what-comes-next)).
+**Status (December 2026):** Phases 1–7 and **Phase 7R** are complete. Phase 7R separates the system into two
+workflows: **(A)** parallel specialist agents investigate risks *before* disruption and humans decide on preparation;
+**(B)** network-wide recovery runs *only after a disruption is confirmed* by observable evidence. It is an architecture
+milestone with targeted experiments. It does **not** yet show that the agents improve outcomes; that is the job of the
+final evaluation phase (see [Roadmap](#6-roadmap-what-comes-next)).
+
+> **Latest:** [`docs/PROFESSOR_UPDATE_PHASE7R.md`](docs/PROFESSOR_UPDATE_PHASE7R.md) (2-page progress update) ·
+> [`docs/v2/PHASE7R_REPORT.md`](docs/v2/PHASE7R_REPORT.md) (full report)
 
 | Start here | For |
 |---|---|
@@ -69,7 +74,8 @@ Each box is a real, tested component. The **multi-agent layer** (Phase 7) decide
 | 4 | **Scenario generation** | Turned risk estimates into "what could happen" scenarios: type, severity, duration, and which medicines run short | Done |
 | 5 | **Network-wide optimisation** | A stochastic optimiser that chooses safety stock and supplier mix for the whole network across all scenarios | Done |
 | 6 | **Closed-loop recovery** | Re-plan every week as new information arrives; diagnose disruptions; execute in the simulator | Done |
-| 7 | **Multi-agent architecture** | Nine specialised agents (LangGraph) coordinating Phases 1–6, with compliance, safety and audit | Done (architecture milestone) |
+| 7 | **Multi-agent architecture** | Nine specialised agents (LangGraph) coordinating Phases 1–6, with compliance, safety and audit | Done (baseline, preserved) |
+| 7R | **Two workflows** | (A) six specialists investigate risk in parallel → validated probabilities → LLM risk reports → human preparedness; (B) recovery only after a *confirmed* disruption, from the actual state, physically executable | Done (architecture revision) |
 | 8 | **Integration, evaluation and research completion** | Prove (or disprove) that the full system beats reactive and local approaches; robustness; deployment readiness; paper | **Next** |
 
 ## 4. Key results so far (honest summary)
@@ -83,11 +89,34 @@ Full tables: [`docs/RESULTS_SUMMARY.md`](docs/RESULTS_SUMMARY.md).
 | 5 | Does planning over scenarios beat simpler methods? | **Yes.** Stochastic plan **−8.3% cost** [95% CI −12.4, −3.7] and **−4.6% critical-medicine unmet demand** vs reactive; **−5.7%** vs a deterministic plan. Learned risk ≈ historical risk (no significant difference). |
 | 6 | Does weekly re-planning beat planning once? | **Not on total cost** (−0.05%, CI [−1.7, +2.3]). It does reduce shortages (−1.1% shortage cost, significant) but over-prepares in quiet periods. Still −6.1% vs reactive. Found a **plan-vs-reality gap** (executed unmet demand 5.5× planned). |
 | 7 | Do the agents coordinate the components correctly and safely? | **Yes.** The fixed agent graph reproduces Phase 6 **exactly** (12/12 cases); 0 agent errors, 0 solver failures, 100% message provenance, unsafe plans rejected, LLM failure falls back to rules safely. **Not yet shown:** that agents or an LLM improve outcomes. |
+| 7R | Do parallel specialists improve prediction? | **No significant gain** over Phase 3 on held-out data; their value is explanation (evidence, sources, contradictions, reliability). |
+| 7R | Is recovery separated from prediction, and does it use only observable confirmation? | **Yes** (tested; 0 recovery actions before confirmation in 36 runs). |
+| 7R | Is the old plan-vs-execution gap fixed? | **Partially.** Root cause found: outstanding orders at failed suppliers had been treated as certain arrivals. Executed shortage was 3.4× the plan; now 0.86× (true conditions) to 1.23× (realistic). Case-level error remains; recovery did not yet reduce shortages versus the default buyer. |
 
 **What we do not claim:** that the system is globally optimal in the real world, that it is ready for real deployment,
 or that the multi-agent layer or LLM already improves results. These are tested in the next phase.
 
-## 5. The multi-agent architecture (Phase 7)
+## 5. The multi-agent architecture
+
+### Phase 7R (current): two workflows
+
+```mermaid
+flowchart LR
+  subgraph A["A · Before disruption (every week)"]
+    S["6 specialists in parallel<br/>weather · logistics · operations ·<br/>regulatory · financial · network"] --> C["Coordinator<br/>aggregate, contradictions,<br/>follow-up"] --> F["Validated forecast<br/>(Phase 3)"] --> R["LLM risk reports<br/>(numbers copied)"] --> H(["Human decides<br/>preparation"])
+  end
+  subgraph B["B · After CONFIRMED disruption"]
+    K{"Confirmation<br/>observable evidence only"} --> O["Network-wide recovery LP<br/>from actual state"] --> G["Compliance · Safety ·<br/>authorised gateway"]
+  end
+  H -->|completed actions only| N[("Supply network")]
+  G -->|week-by-week| N
+  N --> S
+  N --> K
+```
+
+Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) §0.
+
+### Phase 7 (baseline, preserved)
 
 ```mermaid
 flowchart TB

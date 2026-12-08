@@ -32,7 +32,8 @@ flowchart TB
     P5 --> P6["6 · Re-plan as new information arrives; execute physically"]
   end
   P6 --> P7["7 · Multi-agent architecture coordinating 1–6 ✅"]
-  P7 --> UPD["Progress update (this repository)"]
+  P7 --> P7R["7R · Two workflows: parallel risk intelligence + human preparedness,<br/>confirmed-disruption recovery ✅"]
+  P7R --> UPD["Progress update (this repository)"]
   UPD --> P8["8 · Integration, experimental validation and research completion ⏳"]
 ```
 
@@ -46,6 +47,7 @@ flowchart TB
 | 5 | Uses those scenarios to optimise preparation and allocation network-wide | ✅ |
 | 6 | Introduces changing observations, diagnosis, re-planning and physical execution | ✅ |
 | 7 | Coordinates these capabilities through specialised agents with safety and audit | ✅ (architecture milestone) |
+| 7R | Separates proactive risk intelligence (parallel specialists, validated probabilities, LLM reports, human preparedness) from recovery after a **confirmed** disruption (state-based network LP, physically executable schedule) | ✅ (architecture revision; see PHASE7R_REPORT) |
 | 8 | Proves or disproves the research objective with the complete system | ⏳ next |
 
 ## 3. What Phase 7 is, and is not

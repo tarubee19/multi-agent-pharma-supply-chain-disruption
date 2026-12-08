@@ -29,3 +29,24 @@ class OrchestrationConfig(BaseModel):
     concentration_share: float = 0.8
     unnecessary_replan_tol: float = 0.01
     seed_base: int = 1000
+
+
+class V7RConfig(BaseModel):
+    """Phase 7R (two-workflow architecture). Separate from OrchestrationConfig so Phase 7 runs are unchanged."""
+    W: int = 26
+    seed_base: int = 1000
+    specialists: list = Field(default_factory=lambda: ["weather", "logistics", "operations", "regulatory", "financial", "network"])
+    specialist_timeout_s: float = 30.0
+    max_rounds: int = 2                      # 1 investigation round + at most 1 coordinator follow-up round
+    stale_days: int = 30                     # newest observation older than this -> stale evidence
+    high_risk: float = 0.10                  # F_30 high-risk threshold (as Phase 7)
+    concentration_share: float = 0.8         # compliance R4 (as Phase 7)
+    report_min_p30: float = 0.066            # individual reports for nodes at/above the Phase 3 frozen H=30 alert threshold
+    fusion_dir: str = "results/v7r/fusion/model"
+    use_fusion: bool = True                  # fusion is used only for horizons where validation selected it
+    human_policy: str = "none"               # none | high_risk | all
+    prep_expiry_weeks: int = 8
+    recovery_horizon_weeks: int = 12
+    loss_source: str = "piml"                # recovery diagnosis loss estimate: piml (Phase 6) | observed (selected on validation)
+    impact_scenarios: int = 50               # Phase 4 scenarios for report impact indication (assessment only)
+    recursion_limit: int = 60

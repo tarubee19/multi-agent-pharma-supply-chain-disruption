@@ -10,6 +10,7 @@ current stage of the research.
 | **Reproducible research software** | Anyone can install it, regenerate the data, run the tests and reproduce every result | ✅ Yes |
 | **Runnable decision system on a simulated network** | The multi-agent system runs week by week on a supply network, makes plans, checks them and executes them in a simulator, with a full audit trail | ✅ Yes |
 | **Pluggable LLM** | OpenAI, Anthropic or any OpenAI-compatible endpoint (e.g. Gemini) via environment variables; safe rule fallback if absent | ✅ Implemented; real-provider run pending |
+| **Human-in-the-loop preparedness** | Recommendations → human accept / reject → completed / failed actions, tracked separately; only completed actions change the network | ✅ Implemented with simulated decision-makers (Phase 7R) |
 | **Connected to real company data** | Live supplier feeds, ERP inventory, regulatory databases | ❌ Not yet. Needs data adapters and partner data (Phase 8) |
 | **Validated for real operations** | Human approval workflow, monitoring, security review, validation with industry | ❌ Not yet (Phase 8) |
 
@@ -73,7 +74,29 @@ python experiments/v2_p7_traces.py        # example decision traces → results/
 Results go to `results/v2/phase7/` (`rows.json`, `summary.csv`). Without an LLM configured, B3 uses the built-in
 **mock** LLM (tests the plumbing, not reasoning).
 
-To use the system in your own code, see `mapsc/agents_v2/runner.py`:
+**Phase 7R (current architecture, two workflows):**
+
+```bash
+python -m pytest -q tests/test_v7r.py          # 22 tests (parallelism, confirmation, recovery, safety, consistency)
+python experiments/v7r_fusion.py               # evidence fusion vs Phase 3 (uses cached Phase 3 features)
+python experiments/v7r_gap.py --split test     # plan-vs-execution consistency of recovery decisions
+python experiments/v7r_workflows.py            # Workflow A + B on the 12 Phase 7 cases x 3 simulated human policies
+```
+
+```python
+from mapsc.agents_v2.config import V7RConfig
+from mapsc.agents_v2.graph_v7r import V7RRunner
+
+runner = V7RRunner(world, twin, tables, forecaster, duration_model,
+                   cfg=V7RConfig(human_policy="high_risk"),   # none | high_risk | all  (simulated decision-maker)
+                   network_index=i)
+result = runner.run(t0=180)        # result["ledger"]: recommended / accepted / completed / failed / expired
+```
+
+A real human replaces the simulated policy by calling `PreparednessAgent.decide(...)` / completing actions with their
+own input; only completed, executable actions reach the network.
+
+**Phase 7 (baseline):** to use the original single-graph system, see `mapsc/agents_v2/runner.py`:
 
 ```python
 from mapsc.agents_v2.config import OrchestrationConfig
@@ -161,5 +184,5 @@ os.environ["MAPSC_LLM_API_KEY"] = userdata.get("LLM_KEY")
 * **Full audit trail**: every decision is traceable to its evidence.
 * **Plan-vs-observed monitoring** flags when reality diverges from the plan.
 
-For real use, a **human approval step** would sit between the safety agent and the execution target. This is planned for
-Phase 8.
+For real use, a **human approval step** would also sit between the safety agent and the execution target of Workflow B
+(Workflow A's preparedness actions are already human-decided). This is planned for Phase 8.
