@@ -18,7 +18,6 @@ environment with a physics simulator. All results in this repository are simulat
 
 | Document | Contents |
 |---|---|
-| [`docs/PROFESSOR_UPDATE_PHASE7R.md`](docs/PROFESSOR_UPDATE_PHASE7R.md) | 2-page research summary |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | All architecture diagrams and agent details |
 | [`docs/RESULTS_SUMMARY.md`](docs/RESULTS_SUMMARY.md) | Every result table, phase by phase |
 | [`docs/v2/PHASE7R_REPORT.md`](docs/v2/PHASE7R_REPORT.md) | Full report on the final architecture |
@@ -523,8 +522,8 @@ tags), and reported with its own design and report documents in [`docs/v2/`](doc
 * **Limitation discovered.** An audit showed that 88.9 % of its "early-warning" positives were days already
   disrupted. It *detected* disruptions after onset rather than *predicting* them, because the v1 data had almost no
   leading indicators ([`docs/v2/AUDIT.md`](docs/v2/AUDIT.md)).
-* **Next.** Define and enable true prediction. (Historical v1 documents: [`docs/v1/`](docs/v1/), `docs/RESULTS.md`,
-  `docs/PAPER_DRAFT.md`.)
+* **Next.** Define and enable true prediction. (Historical v1 documents: [`docs/v1/`](docs/v1/) and
+  [`docs/RESULTS.md`](docs/RESULTS.md).)
 
 ### Phase 1: future-disruption labels
 

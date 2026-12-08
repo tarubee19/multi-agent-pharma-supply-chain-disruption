@@ -6,8 +6,7 @@
 plans globally coordinated, pharma-feasible recovery - evaluated on a calibrated synthetic pharma network
 (PIML paper baseline vs. agents, added one at a time).**
 
-> New here? Read [`docs/LEARN.md`](../LEARN.md) first (15-minute plain-language guide), then
-> [`docs/PAPER_DRAFT.md`](../PAPER_DRAFT.md). All numbers are in [`docs/RESULTS.md`](../RESULTS.md).
+> All v1 numbers are in [`docs/RESULTS.md`](../RESULTS.md).
 
 ## The research question
 
