@@ -7,3 +7,5 @@ torch>=2.1         # PIML fitting and the GRU baseline (CPU is enough)
 matplotlib>=3.8
 langgraph>=1.2       # Phase 7 multi-agent orchestration
 pydantic>=2.6        # Phase 7 typed agent messages
+joblib>=1.3          # saved forecaster / scenario-generator artefacts
+lightgbm>=4.0        # the selected 30-day forecaster is a LightGBM model
