@@ -44,7 +44,7 @@ pip install -r requirements.txt
 Data is not stored in git; it regenerates **deterministically** and is verified by content hashes.
 
 ```bash
-# v2 dataset used by Phases 2–7R (~10 min on 2 CPU cores, 2.7 GB)
+# v2 dataset used by Phases 2–7 (3,600 scenarios) (~10 min on 2 CPU cores, 2.7 GB)
 python -m mapsc.sim2.generate_v2 --out data_v2 --scale full --workers 2
 python mapsc/sim/verify.py check data_v2 mapsc/sim2/MANIFEST_v2_content.json
 
@@ -99,9 +99,9 @@ with their own input. Only completed, executable actions reach the network.
 active, site not held, stock level in [1, 3]). They are not protected by the full compliance / safety / signed
 authorisation pathway that Workflow B recovery uses.
 
-### Historical: Phase 7 orchestration layer
+### Historical: first Phase 7 version (single-graph orchestration)
 
-The earlier single-graph system is preserved so its results stay reproducible:
+This development step of Phase 7 is preserved so its results stay reproducible:
 
 ```bash
 python experiments/v2_p7_experiments.py   # B0, B1, B2, B3, B3f on 12 cases (~1 h on 2 cores)

@@ -31,9 +31,8 @@ flowchart TB
     P4 --> P5["5 · Optimise preparation across scenarios"]
     P5 --> P6["6 · Re-plan as new information arrives; execute physically"]
   end
-  P6 --> P7["7 · Multi-agent architecture coordinating 1–6 ✅"]
-  P7 --> P7R["7R · Two workflows: parallel risk intelligence + human preparedness,<br/>confirmed-disruption recovery ✅"]
-  P7R --> UPD["Progress update (this repository)"]
+  P6 --> P7["7 · Multi-agent architecture: parallel risk intelligence + human preparedness,<br/>confirmed-disruption recovery ✅"]
+  P7 --> UPD["Progress update (this repository)"]
   UPD --> P8["8 · Integration, experimental validation and research completion ⏳"]
 ```
 
@@ -46,13 +45,12 @@ flowchart TB
 | 4 | Estimates possible consequences of disruptions as weighted scenarios | ✅ |
 | 5 | Uses those scenarios to optimise preparation and allocation network-wide | ✅ |
 | 6 | Introduces changing observations, diagnosis, re-planning and physical execution | ✅ |
-| 7 | Coordinates these capabilities through specialised agents with safety and audit | ✅ (historical orchestration layer; safety components reused in 7R) |
-| 7R | Separates proactive risk intelligence (concurrent specialists, Phase 3 probabilities, guarded risk reports, simulated human preparedness) from recovery after a **confirmed** disruption (state-based network LP, physically executable schedule) | ✅ (final architecture; see [PHASE7R_REPORT](v2/PHASE7R_REPORT.md)) |
+| 7 | Multi-agent architecture: concurrent specialists, Phase 3 probabilities, guarded risk reports and simulated human preparedness (Workflow A), separated from recovery after a **confirmed** disruption (Workflow B) | ✅ (final architecture; see [PHASE7R_REPORT](v2/PHASE7R_REPORT.md)) |
 | 8 | Proves or disproves the research objective with the complete system | ⏳ next |
 
 ## 3. Where the research stands
 
-Phase 7R completed the architecture:
+Phase 7 completed the architecture:
 
 * **Workflow A (before disruption).** Concurrent specialists, Coordinator aggregation, Phase 3 probabilities, guarded
   reports and human preparedness.
@@ -105,20 +103,22 @@ See [`RESULTS_SUMMARY.md`](RESULTS_SUMMARY.md).
 
 | Issue | Where found | Planned response |
 |---|---|---|
-| Recovery does not beat the default buyer | Phase 7R (fresh networks: +0.3 % / −0.4 % unmet) | Headroom test; richer levers |
-| Realistic-input plan-vs-execution gap remains (1.41×) | Phase 7R | Decompose by input; improve diagnosis and demand forecasts |
-| Fusion of specialist evidence gave no significant gain | Phase 7R | Test coordination outputs, not just re-grouped features |
-| Early warning not validated end to end | Phase 7R (9 onsets, 13 % precision) | Large-scale evaluation |
-| Preparedness: −2.3 % unmet at +34–35 % cost | Phase 7R (12 cases) | Cost-aware thresholds chosen on validation |
-| Preparedness gateway weaker than recovery path | Phase 7R | Full compliance + authorisation |
+| Recovery does not beat the default buyer | Phase 7 (fresh networks: +0.3 % / −0.4 % unmet) | Headroom test; richer levers |
+| Realistic-input plan-vs-execution gap remains (1.41×) | Phase 7 | Decompose by input; improve diagnosis and demand forecasts |
+| Fusion of specialist evidence gave no significant gain | Phase 7 | Test coordination outputs, not just re-grouped features |
+| Early warning not validated end to end | Phase 7 (9 onsets, 13 % precision) | Large-scale evaluation |
+| Preparedness: −2.3 % unmet at +34–35 % cost | Phase 7 (12 cases) | Cost-aware thresholds chosen on validation |
+| Preparedness gateway weaker than recovery path | Phase 7 | Full compliance + authorisation |
 | Learned risk not better than historical risk for decisions | Phases 5–6 | Test where learned risk should matter (shifted networks) |
-| LLM value not demonstrated | Phases 7 and 7R (mock / no LLM) | Real-LLM run |
-| Some development used test networks 0–29 | Phase 7R | Final claims on untouched networks |
+| LLM value not demonstrated | Phase 7 (mock / no LLM) | Real-LLM run |
+| Some development used test networks 0–29 | Phase 7 | Final claims on untouched networks |
 | Capacity reservation and new-site qualification not executable | Simulator limitation | Extend the simulator or treat as planning-only actions |
 | Synthetic data only | All phases | Real or partner data for deployment validation |
 
 ## Historical note
 
 * Phase 6's plan-vs-execution gap (executed unmet demand 5.5× planned) was traced to outstanding orders being treated
-  as certain arrivals. Phase 7R corrected this in the recovery optimiser.
+  as certain arrivals. The final Phase 7 recovery optimiser corrected this.
+* Phase 7 was built in two steps: a first single-graph version (tag `v2-phase7`), whose safety layer is reused, and
+  the final two-workflow architecture (tag `v2-phase7r`, labelled "7R" in code and result folders).
 * An earlier plan to split Phase 8 into five phases (8–12) was consolidated into one phase.

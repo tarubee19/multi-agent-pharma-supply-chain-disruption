@@ -1,4 +1,4 @@
-# Results summary (baseline, Phases 1–7 and final Phase 7R architecture)
+# Results summary (baseline and Phases 1–7)
 
 All numbers below come from the phase reports in [`v2/`](v2/) and the result files in `results/`. Unless stated,
 results are on **held-out test networks**, with **95% cluster-bootstrap confidence intervals** in brackets.
@@ -39,7 +39,8 @@ indicators. This motivated Phases 1–2. ([`v2/AUDIT.md`](v2/AUDIT.md))
 
 ## Phase 2: dataset with genuine warning signs
 
-3,400 networks × 730 days; same networks as v1, but supply failures are now driven by a hidden supplier "health" state
+3,600 scenarios × 730 days: the six v1 splits (3,400 networks, reused) plus a new 200-scenario shifted-signal test
+split. Supply failures are now driven by a hidden supplier "health" state
 (equipment, quality system, labour, finances, regional risk, capacity pressure, and a hidden factor with no signal).
 
 | Check | Result |
@@ -151,7 +152,10 @@ vs 2.0% realised). ([`v2/PHASE4_REPORT.md`](v2/PHASE4_REPORT.md))
 optimiser's internal model of the supply chain is too optimistic compared with the simulator's physics. This
 **plan-vs-execution gap** is the main issue for the next phase. ([`v2/PHASE6_REPORT.md`](v2/PHASE6_REPORT.md))
 
-## Phase 7: agent orchestration layer (historical; superseded by Phase 7R)
+## Phase 7, development step: first orchestration version (historical)
+
+> This first version (tag `v2-phase7`) placed nine agents in one graph around the Phase 1–6 pipeline. Its safety
+> layer is reused in the final architecture below; its planning against predicted scenarios was replaced.
 
 6 test networks × 2 start days = 12 cases, 26 weeks each. Identical worlds and seeds for every configuration.
 
@@ -188,7 +192,7 @@ optimiser's internal model of the supply chain is too optimistic compared with t
 
 ([`v2/PHASE7.md`](v2/PHASE7.md), traces in `results/v2/phase7/traces.md`)
 
-## Phase 7R: final two-workflow architecture
+## Phase 7: final multi-agent architecture (two workflows; tag `v2-phase7r`)
 
 Final runtime: **Phase 3 is the only probability source**; reports are templates (no LLM in any experiment); human
 decisions are simulated.
@@ -210,7 +214,7 @@ nothing measurable. Only feature re-grouping was tested, not coordination.
 
 | Set | Optimiser | Executed ÷ planned unmet | WAPE | Correlation |
 |---|---|---|---|---|
-| **Fresh test networks 30–59** (39 cases, not used in Phase 7R development; used earlier in the Phase 5 evaluation) | old | 16.8 (realistic) / 5.5 (true conditions) | 0.94 / 0.82 | 0.77 / 0.76 |
+| **Fresh test networks 30–59** (39 cases, not used in the final architecture's development; used earlier in the Phase 5 evaluation) | old | 16.8 (realistic) / 5.5 (true conditions) | 0.94 / 0.82 | 0.77 / 0.76 |
 | | new | **1.41** (realistic) / **0.99** (true conditions) | 0.57 / **0.13** | 0.76 / **0.99** |
 | Development test 0–29 (38 cases) | old | 3.46 / 3.35 | 0.75 / 0.77 | 0.66 / 0.63 |
 | | new | 1.23 / 0.86 | 0.62 / 0.36 | 0.80 / 0.94 |
@@ -225,7 +229,7 @@ because some corrections were developed while inspecting those cases.
 |---|---|---|
 | Humans reject all recommendations | −0.6 % | −0.8 % |
 | Humans accept recommendations | +34 to +35 % | −2.3 % |
-| Phase 7 B0 | +44 % | −5.0 % |
+| First Phase 7 version (B0 = Phase 6 loop) | +44 % | −5.0 % |
 
 * Network 2's surge pricing dominates the cost differences.
 * 0 recovery actions occurred before an observable confirmation.
@@ -243,11 +247,11 @@ because some corrections were developed while inspecting those cases.
 | Network-wide decisions beat local ones | Phase 5: stochastic network plan −8.3% vs reactive; greedy/local gives ≈ 0 to −1.9% | Supported (in simulation) |
 | Learned risk adds value over historical rates | Phases 5–6: no significant difference in decisions | Not yet supported |
 | Adapting to new information helps | Phase 6: fewer shortages, same total cost | Mixed |
-| Agents coordinate components correctly and safely | Phase 7: exact reproduction, safety, traceability, fallback | Supported (architecture) |
-| Specialist coordination improves prediction | Phase 7R: feature re-grouping gave no significant gain over Phase 3; coordination itself not tested | Not supported / untested |
-| Early warning in the end-to-end system | Phase 7R: 3 of 9 onsets warned within 60 days, 13 % warning precision, tiny sample | Not validated |
-| Prediction and recovery cleanly separated; recovery only on confirmed evidence | Phase 7R: tested | Supported (architecture) |
-| Recovery plans physically executable | Phase 7R, fresh networks: executed/planned 16.8 / 5.5 → 1.41 (realistic) / 0.99 (true conditions) | Partially supported |
-| Recovery optimiser beats the default buyer | Phase 7R: about equal (−0.4 % to +0.3 % unmet) | Not supported |
-| Human preparedness improves outcomes | Phase 7R: −2.3 % unmet at +35 % cost (12 cases) | Not supported |
+| Agents coordinate components correctly and safely | Phase 7: exact reproduction (first version), safety, traceability, workflow separation (tests) | Supported (architecture) |
+| Specialist coordination improves prediction | Phase 7: feature re-grouping gave no significant gain over Phase 3; coordination itself not tested | Not supported / untested |
+| Early warning in the end-to-end system | Phase 7: 3 of 9 onsets warned within 60 days, 13 % warning precision, tiny sample | Not validated |
+| Prediction and recovery cleanly separated; recovery only on confirmed evidence | Phase 7: tested | Supported (architecture) |
+| Recovery plans physically executable | Phase 7, fresh networks: executed/planned 16.8 / 5.5 → 1.41 (realistic) / 0.99 (true conditions) | Partially supported |
+| Recovery optimiser beats the default buyer | Phase 7: about equal (−0.4 % to +0.3 % unmet) | Not supported |
+| Human preparedness improves outcomes | Phase 7: −2.3 % unmet at +35 % cost (12 cases) | Not supported |
 | An LLM improves outcomes | No LLM invoked in any reported experiment | Not tested |

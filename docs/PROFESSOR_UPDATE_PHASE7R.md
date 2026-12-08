@@ -1,4 +1,4 @@
-# Research progress update: final architecture (Phase 7R)
+# Research progress update: final multi-agent architecture (Phase 7)
 
 **Scope of the evidence.**
 
@@ -26,9 +26,11 @@ The system separates **prediction** from **recovery**:
   2. A Coordinator aggregates their findings. It records failed or timed-out agents and stale, missing and
      contradictory evidence, and runs at most one follow-up round.
   3. **Disruption probabilities (7/14/30/60 days) and their uncertainty intervals come only from the validated
-     Phase 3 model.** Evidence reliability is reported separately and is not merged into the probability.
-  4. The system writes per-supplier risk reports and a network summary from templates. An optional LLM may rewrite
-     the narrative, but any number not in the facts makes it fall back to the template.
+     Phase 3 model**, computed from as-of features. The specialist findings are a separate evidence path: they
+     inform the reports and recommendations, not the probabilities.
+  4. The system writes per-supplier risk reports and a network summary from templates. A guarded LLM rewrite of the
+     narrative is implemented (any number not in the facts makes it fall back to the template), but it was not
+     invoked in the experiments. The specialists are deterministic rules, not LLMs.
   5. Recommendations go to a human (simulated here). The ledger records recommended, accepted, rejected, completed,
      failed and expired actions separately. Only completed actions that the simulator can execute change the
      network.
@@ -46,8 +48,8 @@ The system separates **prediction** from **recovery**:
 ## 3. What was tested
 
 * **Test suite.** 22 tests for this architecture; full suite **137 passed, 0 failed**.
-* **Earlier phases unchanged.** Phases 1–6 and the Phase 7 orchestration layer are unchanged, verified by git diff
-  and a regression test.
+* **Earlier phases unchanged.** Phases 1–6 and the first Phase 7 version are unchanged, verified by git diff and a
+  regression test. The recorded final run of the full suite gave 137 passed.
 
 | Property | Evidence |
 |---|---|
@@ -61,7 +63,7 @@ The system separates **prediction** from **recovery**:
 
 | Finding | Detail |
 |---|---|
-| Plan–execution inconsistency diagnosed and corrected under true conditions | Root cause: the earlier optimiser treated all outstanding orders as certain to arrive, even from a stopped supplier. On test networks 30–59 (39 cases, not used in Phase 7R development), executed ÷ planned shortage moved from 16.8× to **1.41×** with realistic inputs, and from 5.5× to **0.99×** under true conditions (weighted error 0.13, correlation 0.99) |
+| Plan–execution inconsistency diagnosed and corrected under true conditions | Root cause: the earlier optimiser treated all outstanding orders as certain to arrive, even from a stopped supplier. On test networks 30–59 (39 cases, not used in the final architecture's development), executed ÷ planned shortage moved from 16.8× to **1.41×** with realistic inputs, and from 5.5× to **0.99×** under true conditions (weighted error 0.13, correlation 0.99) |
 | Specialist evidence fusion did **not** improve forecasting | The validation-selected fusion model was not significantly better than Phase 3 on test at any horizon, so the runtime keeps Phase 3. Only feature re-grouping and two additional sources were tested, not coordination. Specialists alone were worse |
 | Early warning **not validated** | Warnings counted only within 60 days before a true onset. Of 9 onsets in the 12 cases: 3 warned (10–55 days ahead), 2 ambiguous, 4 missed. 6 of 8 confirmed disruptions were already active at the start. 13 % of warnings were followed by an onset within 60 days |
 | Recovery did **not** reduce shortages versus the default buyer | Test networks 30–59: +0.3 % (realistic inputs), −0.4 % (true conditions). 12 workflow cases: −0.8 % |

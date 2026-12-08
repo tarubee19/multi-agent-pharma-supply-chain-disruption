@@ -11,7 +11,7 @@ environment with a physics simulator. All results in this repository are simulat
 | | |
 |---|---|
 | **Implementation version** | tag `v2-phase7r` (commit `40052e1`) |
-| **Tests** | `python -m pytest -q tests`: 137 passed, 0 failed |
+| **Tests** | Recorded final run of `python -m pytest -q tests`: 137 passed, 0 failed |
 | **Status** | Architecture complete and tested in simulation. Several research claims are not yet demonstrated (see [§16](#16-experimental-results)) |
 
 **Reading guide:**
@@ -73,7 +73,8 @@ these steps. Each agent uses the method suited to its job:
 | Disruption probabilities | Validated, calibrated machine-learning models |
 | Allocations | A linear programme (HiGHS solver) |
 | Pharmaceutical constraints | Deterministic rules |
-| Writing explanations (optional) | A language model (LLM), which may not create, alter or approve any number |
+| Specialist investigation | Deterministic rule-based agents (not LLMs) |
+| Writing explanations | Templates. An optional, guarded LLM rewrite path is implemented but was not invoked in the reported experiments; it may not create, alter or approve any number |
 
 ## 2. The pharmaceutical supply-chain problem
 
@@ -145,10 +146,15 @@ flowchart TB
   NET[("Pharmaceutical supply network<br/>(physics simulator)")]
   subgraph A["WORKFLOW A — Proactive risk intelligence (weekly)"]
     direction TB
-    CO1{"Coordinator"} -->|fan-out| SP["6 specialist agents<br/>run concurrently"]
-    SP -->|fan-in| AG["Evidence aggregation<br/>contradictions · missing · late · failed<br/>(one bounded follow-up round)"]
-    AG --> FC["ML risk forecasting<br/>Phase 3 models: P(disruption) at 7/14/30/60 d<br/>+ model uncertainty interval"]
-    FC --> RP["Risk assessment & reporting<br/>per-supplier reports + network summary"]
+    subgraph EVP["Specialist evidence path"]
+      CO1{"Coordinator"} -->|fan-out| SP["6 specialist agents<br/>run concurrently"]
+      SP -->|fan-in| AG["Evidence aggregation<br/>contradictions · missing · late · failed<br/>(one bounded follow-up round)"]
+    end
+    subgraph MLP["ML forecasting path"]
+      FE["Phase 3 as-of features"] --> FC["Validated Phase 3 models<br/>P(disruption) at 7/14/30/60 d<br/>+ model uncertainty interval"]
+    end
+    AG -->|"evidence context:<br/>reliability, drivers, contradictions"| RP["Risk assessment & reporting<br/>per-supplier reports + network summary"]
+    FC -->|"probabilities"| RP
     RP --> HU(["Human decision-maker<br/>accept / reject recommendations"])
   end
   subgraph B["WORKFLOW B — Confirmed-disruption recovery"]
@@ -160,12 +166,19 @@ flowchart TB
     SF --> EX["Execution gateway"]
   end
   NET -->|"observations available today"| CO1
+  NET -->|"observations available today"| FE
   NET -->|"observations available today"| CF
   HU -->|"completed preparedness actions only"| PG["Preparedness gateway"] --> NET
   EX -->|"week-by-week order split + stock level"| NET
   NET -.->|"next week: re-assess, re-optimise"| CF
   FC -.->|"no path: predictions cannot start recovery"| CF
 ```
+
+Workflow A has **two separate paths** that meet only at the recommendations and risk reports. The probabilities come from the
+validated Phase 3 models, computed from as-of features. The specialist findings do **not** feed the model. They
+supply the evidence context (reliability, drivers, contradictions, affected medicines) shown alongside the
+probabilities. Feeding specialist evidence into the forecast was tested experimentally and gave no significant gain
+(§9, §16.2), so it is not part of the system.
 
 Both workflows run every simulated week (`mapsc/agents_v2/graph_v7r.py`, class `V7RRunner`). Workflow A always runs.
 Workflow B enters planning only if the confirmation agent finds an observable, reliable confirmation; otherwise it
@@ -179,9 +192,12 @@ flowchart LR
   D --> W1["Weather"] & W2["Logistics"] & W3["Supplier operations"] & W4["Regulatory"] & W5["Financial"] & W6["Network"]
   W1 & W2 & W3 & W4 & W5 & W6 --> G["Coordinator:<br/>aggregate"]
   G -->|"contradictory / stale / failed<br/>evidence on a flagged node<br/>(max. 1 follow-up round)"| D
-  G --> F["Forecast<br/>(Phase 3)"]
-  F --> R["Recommendations"]
+  I -->|"as-of features only"| F["Forecast<br/>(Phase 3 models)"]
+  F -->|probabilities| R["Recommendations"]
+  G -->|"evidence summary"| R
   R --> T["Risk reports +<br/>network summary"]
+  G -->|"findings, contradictions"| T
+  F -->|"probabilities + intervals"| T
   T --> H(["Human decision"])
 ```
 
@@ -190,7 +206,8 @@ Weekly sequence:
 1. **Intake.** Builds the as-of feature table for every supply node and completes or fails human actions that are
    due.
 2. **Dispatch → specialists → aggregate.** Concurrent investigation (§7–8).
-3. **Forecast.** Probabilities from the validated Phase 3 models (§9).
+3. **Forecast.** Probabilities from the validated Phase 3 models, computed from the as-of features built at intake
+   (§9). The forecast node runs after aggregation in the graph, but it does not use the specialist findings.
 4. **Recommendations and reports** (§10).
 5. **Human decision.** Accept or reject; completed actions are recorded (§11).
 
@@ -329,7 +346,16 @@ The Risk Assessment agent (`mapsc/agents_v2/risk_assessment_agent.py`) produces:
 * **A network summary**: counts per risk level, highest-risk nodes, exposed critical medicines and unavailable
   specialists.
 
-**Role of the LLM.** The narrative is generated from a template. An LLM *may* rewrite it, but:
+**Role of the LLM: implemented vs intended.**
+
+| | Status |
+|---|---|
+| Template-generated reports | **Implemented and used** in all reported experiments |
+| Guarded LLM rewrite of the report narrative | **Implemented and tested with a mock LLM**; no real LLM was invoked in the reported experiments |
+| LLM interpretation of unstructured alerts (e.g. news text) inside the specialists | **Potential extension**, not implemented: specialists are deterministic rules |
+
+The intended role of the LLM is explanation: turning the structured facts into readable narrative for decision-makers.
+When a narrative rewrite is enabled:
 
 1. probability and interval fields are copied from the model output and never parsed from text;
 2. a rewrite containing any number not present in the facts is rejected, and the template is kept;
@@ -447,8 +473,11 @@ supplier.
 **PharmaNet-Disrupt** (`mapsc/sim`, `mapsc/sim2`; details in [`docs/DATASET.md`](docs/DATASET.md) and
 [`docs/v2/PHASE2.md`](docs/v2/PHASE2.md)):
 
-* **Size.** 3,400 independent supply networks, 2 years of daily data each: about 25k medicines and 43k
-  supplier–product links, in tiers (API suppliers → manufacturers → buyer).
+* **Size (v2, used by Phases 2–7).** 3,600 scenarios (independent supply networks), 2 years of daily data each:
+  about 26.5k medicines and 45k supplier–product links, in tiers (API suppliers → manufacturers → buyer). Counts are
+  from the generator (`mapsc/sim2/generate_v2.py`) and the generated data. The v1 dataset of the baseline study had
+  3,400 networks: the same splits without the shifted-signal split. The 3,400 v2 scenarios in those shared splits reuse
+  their v1 networks.
 * **Splits.**
 
 | Split | Networks |
@@ -459,7 +488,8 @@ supplier.
 | out-of-distribution: severe disruptions | 200 |
 | out-of-distribution: unseen network structures | 200 |
 | out-of-distribution: noisy observations | 200 |
-| out-of-distribution: shifted signals | 200 |
+| out-of-distribution: shifted signals (v2 only) | 200 |
+| **total (v2)** | **3,600** |
 
 * **Physics.** Production with capacity dynamics, surge, API supply and stock, batch QC release and rejects, transit,
   buyer ordering, hoarding and dispensing.
@@ -475,7 +505,7 @@ supplier.
 
 ```mermaid
 flowchart LR
-  V1["Baseline<br/>PIML paper<br/>reproduction"] --> P1["1 · Labels"] --> P2["2 · Data with<br/>leading signals"] --> P3["3 · Risk<br/>forecasting"] --> P4["4 · Scenario<br/>generation"] --> P5["5 · Stochastic<br/>optimisation"] --> P6["6 · Closed-loop<br/>recovery"] --> P7["7 · Agent<br/>orchestration"] --> P7R["7R · Two-workflow<br/>architecture (final)"] --> P8["8 · Integrated<br/>evaluation (next)"]
+  V1["Baseline<br/>PIML paper<br/>reproduction"] --> P1["1 · Labels"] --> P2["2 · Data with<br/>leading signals"] --> P3["3 · Risk<br/>forecasting"] --> P4["4 · Scenario<br/>generation"] --> P5["5 · Stochastic<br/>optimisation"] --> P6["6 · Closed-loop<br/>recovery"] --> P7["7 · Multi-agent<br/>architecture<br/>(two workflows)"] --> P8["8 · Integrated<br/>evaluation (next)"]
 ```
 
 Each phase was designed before implementation, preserved unchanged afterwards (verified by git diffs against phase
@@ -507,7 +537,8 @@ tags), and reported with its own design and report documents in [`docs/v2/`](doc
 
 * **Problem.** Without warning signs, prediction is impossible.
 * **Implemented.** The latent supplier-health process; hazard-driven onsets; numeric and text signals with decoys
-  and delays; the as-of mechanism. Same networks and physics as v1.
+  and delays; the as-of mechanism. Same physics as v1. The six v1 splits reuse their v1 networks, and a new
+  200-scenario shifted-signal test split brings the total to 3,600 scenarios.
 * **Results.** All 10 acceptance criteria met:
   * signals are predictive (composite AUROC 0.63–0.67);
   * signals are not labels in disguise (oracle on hidden health 0.73);
@@ -561,35 +592,35 @@ tags), and reported with its own design and report documents in [`docs/v2/`](doc
 
 ![Planned vs executed (Phase 6)](figures/v2/phase6/fig_planned_vs_executed.png)
 
-### Phase 7: agent orchestration layer
+### Phase 7: multi-agent architecture (final system)
 
-* **Implemented.** A LangGraph graph of nine agents coordinating Phases 1–6, with typed messages and provenance, tool
-  permissions, deterministic compliance (R1–R4), safety checks with HMAC single-use authorisation, an execution
-  gateway, an audit trail, and an optional LLM coordinator with rule fallback.
-* **Results (12 cases).**
-  * A fixed-sequence configuration reproduced Phase 6 **exactly** (12/12).
-  * 0 agent errors and 100 % message provenance.
-  * Injected unsafe plans were rejected.
-  * An always-failing LLM fell back to rules in all 802 routing decisions.
-* **Limitation.** Agents still prepared allocations against *predicted* scenarios, and the plan-execution gap
-  remained.
-* **Next.** Separate prediction from recovery.
-
-### Phase 7R: two-workflow architecture (final)
-
-* **Implemented.** Workflows A and B (§5–13): six concurrent specialists with Coordinator aggregation; Phase 3
-  probabilities; guarded reports; a preparedness ledger; observable-only confirmation; a recovery LP with physical
-  corrections; week-by-week execution; Phase 7 compliance, safety and authorisation reused.
+* **Problem.** Coordinate prediction, human preparation and recovery in one auditable multi-agent system, without
+  letting a prediction trigger network changes.
+* **Implemented.** The two-workflow architecture described in §5–13:
+  * Workflow A: six concurrent specialists with Coordinator aggregation, Phase 3 probabilities, guarded reports, and a
+    human preparedness ledger.
+  * Workflow B: observable-only confirmation, a recovery LP with physical corrections, week-by-week execution, and
+    deterministic compliance, safety checks and signed authorisation before anything executes.
 * **Experiments:**
   1. Exploratory evidence fusion vs Phase 3.
   2. Recovery plan-vs-execution consistency.
   3. End-to-end runs with three simulated human policies.
 * **Results.** See §16.
-* **Root cause of the Phase 6 gap.** The earlier optimiser treated *all outstanding orders as certain arrivals*,
-  including backlog at a supplier that had stopped producing. The simulator ships backlog only as capacity allows, so
-  plans predicted no shortage and changed nothing. The recovery LP models this, together with the buyer's ordering
+* **Key correction.** The earlier optimiser treated *all outstanding orders as certain arrivals*, including backlog at
+  a supplier that had stopped producing. The simulator ships backlog only as capacity allows, so plans predicted no
+  shortage and changed nothing (the Phase 6 gap). The recovery LP models this, together with the buyer's ordering
   rule, surge ramp-up, QC-release lag, transit timing, shared API capacity and terminal stock.
-* Full report: [`docs/v2/PHASE7R_REPORT.md`](docs/v2/PHASE7R_REPORT.md).
+* Full report: [`docs/v2/PHASE7R_REPORT.md`](docs/v2/PHASE7R_REPORT.md). In the code and result folders the final
+  version is labelled "7R" (`graph_v7r.py`, `results/v7r/`, tag `v2-phase7r`).
+
+**Development note.** The architecture was built in two steps. A first version (tag `v2-phase7`) placed nine agents
+in one LangGraph graph around the Phase 1–6 pipeline. It established the safety layer still used today: typed
+messages with provenance, compliance rules R1–R4, safety checks with HMAC single-use authorisation, the execution
+gateway and the audit trail. That version reproduced Phase 6 exactly (12/12 cases), rejected injected unsafe plans,
+and fell back to rules in all 802 decisions when its LLM failed. However, it still prepared allocations against
+*predicted* scenarios, and the plan–execution gap remained. The final design therefore separated prediction
+(Workflow A) from recovery on confirmed disruptions (Workflow B). The first version's code and results are preserved
+unchanged ([`docs/v2/PHASE7.md`](docs/v2/PHASE7.md)).
 
 ## 16. Experimental results
 
@@ -650,7 +681,7 @@ All numbers come from committed result files: `results/v7r/**/summary.json`, `re
   * *Realistic inputs*: what the system knows (diagnosed loss and duration, forecast demand).
   * *True conditions*: the planner is given the simulator's true events and demand (evaluation only). This isolates
     model and execution fidelity from estimation error.
-* **Sample.** **Fresh test networks 30–59** (39 cases). These were not used in Phase 7R development; they were part
+* **Sample.** **Fresh test networks 30–59** (39 cases). These were not used in the final architecture's development; they were part
   of the earlier, unrelated Phase 5 evaluation. `results/v7r/gap/test_fresh_summary.json`.
 
 | Method | Executed ÷ planned shortages | WAPE (8 weeks) | Correlation (cases) | Shortage vs doing nothing |
@@ -698,7 +729,8 @@ WAPE is the weighted absolute percentage error between planned and executed unme
 
 ## 17. Testing and reproducibility
 
-* **Tests.** `python -m pytest -q tests` gives **137 passed, 0 failed** (about 3 minutes on 2 cores). They cover every
+* **Tests.** The recorded final run of `python -m pytest -q tests` gave **137 passed, 0 failed** (about 4 minutes on
+  2 cores, in the development environment with the generated data and full git history). They cover every
   phase plus 22 tests for the final architecture: concurrency, failures and timeouts, contradictions, as-of
   invariance, probability source, LLM guard, ledger separation, workflow separation, confirmation rules, latest-state
   recovery, tamper and forgery resistance, compliance, plan–execution consistency, and preservation of earlier phases.
@@ -723,14 +755,14 @@ WAPE is the weighted absolute percentage error between planned and executed unme
 │   ├── forecast/       # Phases 1, 3, 4: labels, features, RiskForecaster, impact models, scenario generator
 │   ├── prescribe/      # Phase 5: two-stage stochastic LP (+ CVaR), evaluation
 │   ├── closedloop/     # Phase 6: state, diagnosis (PIML + survival), re-optimisation, gating, World, execution
-│   ├── agents_v2/      # Phases 7 / 7R: LangGraph agents
+│   ├── agents_v2/      # Phase 7: LangGraph agents
 │   │   ├── graph_v7r.py            # final Workflow A + B graphs, V7RRunner
 │   │   ├── specialists.py          # six specialist agents, registry, aggregation
 │   │   ├── risk_assessment_agent.py, preparedness.py, confirmation.py
 │   │   ├── recovery_lp.py, recovery_exec.py, recovery_agent.py
 │   │   ├── compliance_agent.py, safety_agent.py, messages.py, state.py, llm_config.py
 │   │   ├── fusion.py               # exploratory fusion experiment (not used at runtime)
-│   │   └── graph.py, runner.py, coordinator.py, ...   # Phase 7 orchestration layer
+│   │   └── graph.py, runner.py, coordinator.py, ...   # first Phase 7 version (preserved; see development note)
 │   ├── agents/, piml.py, ...       # baseline agents and PIML model
 ├── experiments/        # one script per experiment (v2_p*: Phases 2-7, v7r_*: final architecture)
 ├── tests/              # 137 tests
@@ -792,7 +824,7 @@ and Colab instructions are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 * **Recovery did not outperform the default buyer policy.** The remaining realistic-input gap (1.41×) is not fully
   explained.
 * **Not all results are clean held-out estimates.** Some development used test networks 0–29. The fresh recovery
-  subset (networks 30–59) was not used in Phase 7R development, but it was part of the earlier Phase 5 evaluation
+  subset (networks 30–59) was not used in the final architecture's development, but it was part of the earlier Phase 5 evaluation
   with a different method.
 * **Preparedness and human decisions are simulated.** The preparedness path has weaker validation than recovery (no
   signed authorisation) and is not production-ready.
