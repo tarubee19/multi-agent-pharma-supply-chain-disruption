@@ -1,5 +1,8 @@
 # Phase 7 architecture: hybrid multi-agent system for proactive pharmaceutical disruption management
 
+> **Historical (Phase 7 orchestration layer).** Preserved unchanged. The final architecture is described in
+> [`../ARCHITECTURE.md`](../ARCHITECTURE.md) and [`PHASE7R_REPORT.md`](PHASE7R_REPORT.md).
+
 Package: `mapsc/agents_v2/`. Orchestration: LangGraph `StateGraph` (one invocation per weekly decision cycle).
 Numerical work is done by the unchanged Phase 3–6 components. LLMs only route, interpret ambiguous text among
 enumerated candidates, and explain.

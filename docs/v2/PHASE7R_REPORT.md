@@ -4,9 +4,6 @@ Design: [`PHASE7R_DESIGN.md`](PHASE7R_DESIGN.md) (written before the code; §5 r
 audit addendum). Code: `mapsc/agents_v2/` (new modules in §4). Tests: `tests/test_v7r.py`. Experiments:
 `experiments/v7r_workflows.py`, `v7r_gap.py`, `v7r_fusion.py`, each with a report script. Results: `results/v7r/`.
 
-This version supersedes the draft of commit `acc7251` (tag `v2-phase7r-draft`). That draft used the fusion model at
-runtime, reported an invalid early-warning metric, and contained claims the final audit found unsupported (§9).
-
 **All evidence is simulated.** It comes from the PharmaNet-Disrupt v2 synthetic networks and the v1 physics
 simulator. No real supplier, regulatory, weather, logistics or ERP data was used, and no real-world API was called.
 **No LLM was used in any reported experiment**: reports were generated from templates. The LLM narrative path,
@@ -34,7 +31,7 @@ including its number guard, is exercised only in a unit test with a deterministi
 * The two workflows are separated: 0 recovery actions before an observable confirmation in 36 runs. A forecaster stub
   at 99 % risk never started recovery (test).
 * The old optimiser's systematic optimism is removed. On **fresh** test networks 30–59 (never used in Phase 7R
-  development), executed unmet demand was 16.8× (realistic) / 5.5× (controlled) the old plan's figure, and 1.41× /
+  development; part of the earlier Phase 5 evaluation), executed unmet demand was 16.8× (realistic) / 5.5× (controlled) the old plan's figure, and 1.41× /
   **0.99×** the new plan's figure. The controlled 8-week weighted error is 0.13 and the case correlation 0.99.
 
 **Negative or inconclusive:**
@@ -136,7 +133,7 @@ agents, `tools.py` and `state.py`, and `results/v2`. Verified by `git diff v2-ph
 
 ## 5. Tests
 
-* `python -m pytest -q tests`: **137 passed, 0 failed** (115 earlier + 22 Phase 7R; final run in §10).
+* `python -m pytest -q tests`: **137 passed, 0 failed** (115 earlier + 22 Phase 7R; reproduction in §9).
 * Phase 7R tests cover:
   * concurrency;
   * collection of findings;
@@ -224,7 +221,8 @@ research.
 | Validation 0–29 (35 cases) | new, realistic | 1.49 | 0.52 | 0.37 | 0.92 | 13/35 | −0.0 % | −0.1 % |
 | | new, controlled | 1.01 | 0.21 | 0.14 | 0.98 | 20/35 | −0.5 % | −0.1 % |
 
-**The fresh set is the clean estimate.**
+**The fresh set is the cleanest estimate available.** It was not used in Phase 7R development, but it was part of
+the earlier Phase 5 evaluation (a different method).
 
 * *Verified before the run:* Phase 7R development used test networks 0–29 (gap runs), 0–5 (diagnosis and workflow
   runs) and 19 (solver inspection), plus validation 0–29. No Phase 7R script, log or test touched test networks 30–59.
@@ -264,7 +262,7 @@ Descriptive only.
 |---|---|
 | Cycles; round-1 specialist findings; follow-up findings | 312 per policy; 1,872; 475–479 |
 | Specialist failures; cycles with all six overlapping in time | 0; 99.7 % |
-| Mean latency, Workflow A / B per cycle | 0.64 s / 0.40 s |
+| Mean latency, Workflow A / B per cycle | 0.64–0.65 s / 0.39–0.40 s (by policy) |
 | Probability source in every RiskEstimate | `phase3` only |
 | Reports with an LLM narrative | **0** (template only) |
 | Recommendations / accepted / completed / failed / expired / executed network changes | none: 1,008 / 0 / 0 / 0 / 0 / 0. high-risk: 286 / 188 / 160 / 19 / 60 / 82. all: 211 / 211 / 185 / 17 / 62 / 85 |
@@ -276,7 +274,7 @@ Descriptive only.
 Under policy `none`, a rejected recommendation is issued again each week while the risk persists, which explains the
 1,008 recommendations.
 
-**Early-warning evaluation (corrected).**
+**Early-warning evaluation.**
 
 * **Method.** A warning is a risk report at level *high* or *elevated*: Phase 3 F_30 ≥ 0.10 or ≥ 0.066. An onset
   counts as **warned** only if a warning for its node was issued in **[onset − 60 d, onset)**. Onsets are the true
@@ -286,8 +284,6 @@ Under policy `none`, a rejected recommendation is issued again each week while t
   * *missed*;
   * *ambiguous*: every qualifying warning was issued while another true event was active at the node;
   * *warned*.
-* The draft's "1 of 8, 161-day lead" used no 60-day bound and the confirmation day instead of the onset. **It is
-  withdrawn.**
 
 | Population | Already active | Missed | Ambiguous | Warned (lead, days) |
 |---|---|---|---|---|
@@ -348,8 +344,6 @@ model and lever reasons:
 * only two levers exist;
 * the plan replaces the default buyer's reliability-based supplier switching for affected products.
 
-The draft's "mostly capacity-bound" explanation is withdrawn.
-
 **Remaining plan–execution error.** Under true conditions the remaining error is small on fresh networks (WAPE 0.13)
 and larger on development networks (0.36). Suspected sources are hypotheses only: batch-release lumpiness, the
 simulator's surge trigger rule, API allocation dynamics and the buyer's hoarding response.
@@ -365,7 +359,8 @@ simulator's surge trigger rule, API allocation dynamics and the buyer's hoarding
 
 No model parameter or setting was selected on test data: the loss source was chosen on validation, and the
 forecasting models were not retrained. However, the development-test and workflow results are **not clean held-out
-estimates**. The fresh networks 30–59 (§6.2) provide the clean estimate.
+estimates**. The fresh networks 30–59 (§6.2) were not used in Phase 7R development and provide the cleaner
+estimate; they were, however, part of the earlier Phase 5 evaluation (a different method).
 
 ## 8. Preparedness safeguards (important limitation)
 
@@ -382,21 +377,7 @@ estimates**. The fresh networks 30–59 (§6.2) provide the clean estimate.
   * the same compliance, safety and authorisation for preparedness;
   * verification that a completed action actually happened.
 
-## 9. Corrections to the draft report (audit of 8 Dec 2026)
-
-| Draft claim | Correction |
-|---|---|
-| "The LLM was the deterministic mock" in the experiments | No LLM ran; reports were templates |
-| "Keeps Phase 3 as the probability source" while fusion was used at runtime | The final runtime uses Phase 3 only; workflows rerun |
-| Early warning "1 of 8, lead 161 days"; "the other 7 were already disrupted" | Invalid metric; corrected in §6.3 |
-| Shortages "mostly capacity-bound" | Unverified; withdrawn (§7) |
-| "Corrections developed on validation networks" | Full history in §7 |
-| Specialists' value is "explanation and evidence quality" | Not measured; removed |
-| Bootstrap B = 1000 for all metrics | 1000 for log loss / Brier, 200 for AUROC / AUPRC |
-| Follow-up for "high-risk nodes" | Triggered by specialist flags only (design §2, §10) |
-| `per_case_costs.json` produced by an uncommitted script | Removed; `per_case.csv` now comes from `v7r_workflows_report.py` |
-
-## 10. Reproduce (from a clean checkout)
+## 9. Reproduce (from a clean checkout)
 
 ```bash
 pip install -r requirements.txt

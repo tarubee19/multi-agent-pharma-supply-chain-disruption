@@ -1,5 +1,8 @@
 # Phase 7: dynamic hybrid multi-agent architecture (implementation report and user guide)
 
+> **Historical (Phase 7 orchestration layer).** Preserved unchanged. The final architecture is Phase 7R
+> ([`PHASE7R_REPORT.md`](PHASE7R_REPORT.md)), which reuses Phase 7 compliance, safety, authorisation, gateway and audit.
+
 Design: `docs/v2/PHASE7_DESIGN.md` (written before implementation). Architecture and diagram:
 `docs/v2/PHASE7_ARCHITECTURE.md`. Code: `mapsc/agents_v2/`. Tests: `tests/test_v2_phase7.py`. Experiment:
 `experiments/v2_p7_experiments.py`. Traces: `experiments/v2_p7_traces.py` → `results/v2/phase7/traces.md`.

@@ -45,9 +45,10 @@ We built the system in layers, each tested before the next was added.
 | 4 | *Imagining the possible futures* | From those chances, generate hundreds of "what could happen" stories: which supplier fails, what kind of failure, how bad, how long, and which medicines run short |
 | 5 | *Packing for every weather* | An optimiser that chooses how much safety stock to hold and how to split orders across suppliers so that the plan is good **across all the imagined futures**, not just one |
 | 6 | *Re-planning the journey as you drive* | Every week, take in new information, work out what has actually happened (diagnosis), update the futures and re-plan, then carry out the plan in the simulator |
-| 7 | *A team with a manager* | Nine specialised "agents" (a manager, a news reader, a doctor, a forecaster, a scenario planner, a planner, a compliance officer, a safety officer and an auditor) who coordinate the steps above |
+| 7 | *A team with a manager* | Nine specialised "agents" (a manager, a news reader, a doctor, a forecaster, a scenario planner, a planner, a compliance officer, a safety officer and an auditor) who coordinate the steps above. This was an intermediate design; its safety officers are kept in the final system |
+| 7R (final) | *Weather service and emergency team* | Two separate teams. A **watch team** of six specialists (weather, transport, factory operations, regulators, finances, network links) looks for warning signs every week; a forecaster gives the chances; a writer explains them; a **human** decides what to prepare. An **emergency team** acts only once a disruption is **confirmed** by real evidence, and plans the recovery for the whole network |
 
-## 4. Why a team of agents?
+## 4. Why two teams of agents?
 
 Each task needs a different kind of intelligence and a different level of trust:
 
@@ -56,15 +57,26 @@ Each task needs a different kind of intelligence and a different level of trust:
 * allocating supply needs exact mathematics;
 * pharmaceutical rules (only approved suppliers, regulatory holds) must be **never** broken.
 
-So we split the work. A **Coordinator** looks at what has changed each week and calls only the specialists that are
-needed. A quiet week ends quickly. A warning letter triggers a risk re-check. A confirmed disruption triggers
-diagnosis, new scenarios and a new plan. **Every plan must pass a compliance officer and a safety officer** before it
-can be executed, and the safety officer signs each approved plan with a one-time digital key so that nothing else can
-slip through.
+So we split the work into two teams, like a weather service and an emergency team.
 
-The language model is deliberately kept on a short leash. It may interpret text and choose which specialist to call
-next, from an approved list. It never produces numbers, never touches the optimiser, and never executes anything. If
-the LLM fails or gives nonsense, the system falls back to fixed rules automatically. We tested this.
+* **The watch team (before anything goes wrong).**
+  * Every week, six specialists look at the same suppliers at the same time, each from its own angle.
+  * A **Coordinator** collects what they found. It notes where they disagree, where information is old or missing,
+    and where a specialist failed, and asks for one second look if needed.
+  * A forecaster gives the chance of a problem in the next 7, 14, 30 and 60 days.
+  * A writer turns this into a short report for a human, who decides whether to prepare (for example, order extra
+    stock).
+  * The watch team **never** changes orders by itself.
+* **The emergency team (after a disruption is confirmed).**
+  * It wakes up only when there is real evidence, such as an official notice, two independent news reports, or
+    deliveries visibly stopping. A forecast alone is never enough.
+  * It then plans how to split orders across the whole network.
+  * **Every plan must pass a compliance officer and a safety officer**, and the safety officer signs each approved
+    plan with a one-time digital key so that nothing else can slip through.
+
+The language model is deliberately kept on a short leash. In the final system it may only rephrase the human-readable
+report. It never produces numbers: if its text contains a number that is not in the facts, its text is thrown away.
+In our experiments no language model was actually used; the reports were written from templates.
 
 ## 5. What we have found so far
 
@@ -77,13 +89,21 @@ the LLM fails or gives nonsense, the system falls back to fixed rules automatica
 * **Re-planning every week did not reduce total cost further.** It reduced shortages a little, but it also built extra
   stock in calm periods "just in case". We also found that what the plan *expects* to happen and what actually happens
   in the simulator differ substantially. Finding this gap is a useful result: it tells us exactly what to fix next.
-* **The agent team works.** It reproduces the earlier pipeline exactly when run in fixed mode, reacts to new evidence
-  when run dynamically, blocks unsafe plans, records every decision, and survives an LLM failure.
+* **The agent team works.** It reproduces the earlier pipeline exactly when run in fixed mode, blocks unsafe plans,
+  records every decision, and survives an LLM failure.
+* **We found why plans and reality differed, and fixed the plan's maths.** The old planner assumed every order
+  already placed would arrive, even from a factory that had stopped. With that corrected, and when the planner is told
+  the true situation, its predicted shortages match what actually happens (on networks not used while building it).
+* **But the final system does not yet beat simpler behaviour.**
+  * The recovery plans did not reduce shortages compared with an ordinary buyer.
+  * Letting specialists' evidence feed the forecaster did not improve it.
+  * Too few disruptions occurred in our end-to-end runs to judge early warning.
+  * Following the preparation advice cut shortages by about 2 % but raised cost by about a third.
 
 ## 6. What we are *not* claiming yet
 
-We have not yet shown that the agent team, or the LLM, **improves** results. Phase 7 was about building it correctly.
-The next phase runs the complete system against alternatives (reactive, rule-based, greedy "cheapest backup", single
+We have not yet shown that the agent teams, or a language model, **improve** results. Phases 7 and 7R were about
+building the system correctly and finding out where it stands. The next phase runs the complete system against alternatives (reactive, rule-based, greedy "cheapest backup", single
 forecast planning) on many networks and conditions. Only that will tell us whether the system achieves the research
 goal. The data is synthetic (carefully calibrated to public FDA and ASHP shortage statistics), so real-world use would
 also need real data and validation with industry partners.

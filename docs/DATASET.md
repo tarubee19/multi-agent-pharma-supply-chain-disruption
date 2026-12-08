@@ -1,5 +1,8 @@
 # PharmaNet-Disrupt v1.0
 
+> **Dataset v1 specification.** Still valid for the networks, physics and disruption model shared by both versions.
+> v2 adds latent supplier health, leading signals and the as-of mechanism: see [`v2/PHASE2.md`](v2/PHASE2.md).
+
 A physics-grounded, multi-tier pharmaceutical supply-network dataset for **disruption detection,
 root-cause localisation, shortage early warning and mitigation**, designed for evaluating
 multi-agent and physics-informed ML systems.

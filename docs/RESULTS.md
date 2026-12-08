@@ -1,5 +1,9 @@
 # Results (generated from `results/*.json` by `experiments/make_tables.py`)
 
+> **Historical (v1 baseline).** These tables are from the v1 study (reproduction of the PIML paper and the first
+> reactive agent system). The v1 "early warning" results were later shown to measure detection after onset
+> ([`v2/AUDIT.md`](v2/AUDIT.md)). Current results: [`RESULTS_SUMMARY.md`](RESULTS_SUMMARY.md).
+
 ## Experiment 1 - Early warning
 
 ### 1a. Supplier-link detection (test split; threshold = 5% false-alarm rate on validation)

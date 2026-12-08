@@ -1,5 +1,8 @@
 # Understanding this project in 15 minutes
 
+> **Historical (v1 baseline).** This guide explains the v1 system. For the final two-workflow architecture see the
+> [README](../README.md) and [`PLAIN_LANGUAGE_GUIDE.md`](PLAIN_LANGUAGE_GUIDE.md).
+
 This guide explains the project from zero, in plain words. Read it top to bottom once, and you should be able to
 explain the whole paper to anyone.
 

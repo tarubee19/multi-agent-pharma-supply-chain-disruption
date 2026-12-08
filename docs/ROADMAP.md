@@ -46,62 +46,79 @@ flowchart TB
 | 4 | Estimates possible consequences of disruptions as weighted scenarios | ✅ |
 | 5 | Uses those scenarios to optimise preparation and allocation network-wide | ✅ |
 | 6 | Introduces changing observations, diagnosis, re-planning and physical execution | ✅ |
-| 7 | Coordinates these capabilities through specialised agents with safety and audit | ✅ (architecture milestone) |
-| 7R | Separates proactive risk intelligence (concurrent specialists, Phase 3 probabilities, guarded risk reports, simulated human preparedness) from recovery after a **confirmed** disruption (state-based network LP, physically executable schedule) | ✅ (architecture revision; see PHASE7R_REPORT) |
+| 7 | Coordinates these capabilities through specialised agents with safety and audit | ✅ (historical orchestration layer; safety components reused in 7R) |
+| 7R | Separates proactive risk intelligence (concurrent specialists, Phase 3 probabilities, guarded risk reports, simulated human preparedness) from recovery after a **confirmed** disruption (state-based network LP, physically executable schedule) | ✅ (final architecture; see [PHASE7R_REPORT](v2/PHASE7R_REPORT.md)) |
 | 8 | Proves or disproves the research objective with the complete system | ⏳ next |
 
-## 3. What Phase 7 is, and is not
+## 3. Where the research stands
 
-Phase 7 builds the **coordination layer**: a LangGraph system of nine agents with tool calling, dynamic routing,
-event-driven updates, feedback loops, compliance and safety gates, and deterministic fallbacks. It is **not** the final
-proof that the research objective is achieved. Phase 5 and 6 results are component-level and preliminary system-level
-evidence. The complete, dynamically coordinated system has not yet been evaluated as a whole.
+Phase 7R completed the architecture:
 
-## 4. Phase 8 (consolidated): integration, experimental validation and research completion
+* **Workflow A (before disruption).** Concurrent specialists, Coordinator aggregation, Phase 3 probabilities, guarded
+  reports and human preparedness.
+* **Workflow B (after confirmed disruption).** Network-wide recovery with physically grounded constraints, compliance,
+  safety and authorised execution.
 
-Earlier plans split this into five phases (8–12). They were combined into one phase so the architecture could be
-completed and reported first.
+It is **not** the final proof that the research objective is achieved. The architecture is tested, but several
+claims are not demonstrated:
+
+* specialist coordination improving prediction;
+* end-to-end early warning;
+* recovery benefit over the default buyer;
+* preparedness benefit at acceptable cost;
+* LLM value.
+
+See [`RESULTS_SUMMARY.md`](RESULTS_SUMMARY.md).
+
+## 4. Phase 8: integrated evaluation and research completion
 
 **Planned work**
 
-1. **Real-LLM configuration.** Run B3 with a real LLM (OpenAI or Gemini) and compare it with the rule-based
-   coordinator (B2): decisions, routing, tokens, cost, fallbacks and outcomes.
-2. **Close the plan-vs-execution gap** found in Phase 6 (executed unmet demand 5.5× planned): align the optimiser's
-   model of lead times, surge and capacity with the simulator's physics.
-3. **Reduce over-preparation in quiet periods**, e.g. better-calibrated risk, materiality thresholds chosen on
-   validation, or cost-aware re-planning.
-4. **Complete-system evaluation** against:
-   * reactive supply-chain management;
-   * conventional rule-based approaches;
-   * greedy/local supplier selection;
-   * deterministic optimisation;
-   * stochastic optimisation without agents;
-   * historical-risk forecasting;
-   * the full predictive–prescriptive multi-agent system.
-5. **Three non-negotiable measurements:**
-   * **Global vs local:** does the network-wide optimiser find better feasible allocations, lower total cost and fewer
-     critical shortages than greedy/local selection?
-   * **Proactive value:** how much earlier is risk identified, and does preparing before a disruption beat reacting
-     after it?
-   * **Closed-loop effectiveness:** do new observations genuinely improve decisions, and are plans physically executed
-     as intended?
-6. **Robustness and generalisation:** many networks, disruption types, severities, supplier dependencies, demand
-   conditions, and noisy or delayed observations.
-7. **Deployment-oriented validation:** interfaces for real supplier data, regulatory information, inventory and ERP
-   systems; monitoring, security, human approval and fallback behaviour.
-8. **Final research outputs:** architecture, methodology, comparisons, ablations, results, limitations,
-   reproducibility, and the paper.
+1. **Coordination as a predictive input.** Feed the Coordinator's aggregated evidence (flags, contradictions,
+   reliability, follow-up results) into forecasting; train, select and test it under the same protocol as Phase 3.
+2. **Large-scale early-warning evaluation.** Lead time, warning precision and missed onsets on many test onsets, not
+   the 9 seen in the workflow runs.
+3. **Recovery headroom.** Test whether recovery is limited by physical capacity or by the model and levers (e.g. a
+   perfect-information physical oracle). Keep the default buyer's adaptive supplier switching as a baseline.
+4. **Realistic-input gap.** Decompose the remaining 1.41× gap into loss, duration and demand estimation error.
+   Ablate each recovery correction (C1–C10).
+5. **Cost-aware preparedness.** Choose recommendation thresholds on validation. Route preparedness actions through the
+   full compliance, safety and signed-authorisation path.
+6. **Real LLM.** Run the Risk Assessment narrative with a real provider and evaluate usefulness with practitioners;
+   keep the numeric guard.
+7. **Complete-system comparison** against reactive, rule-based, greedy/local, deterministic and stochastic
+   optimisation without agents, and historical-risk baselines. Use more cases and the out-of-distribution splits.
+8. **Deployment-oriented validation:** interfaces for real supplier, regulatory, inventory and ERP data; monitoring,
+   security, human approval and fallback behaviour.
+9. **Final research outputs:** methodology, comparisons, ablations, limitations, reproducibility and the paper.
 
-**Principles that continue:** design before implementation; never modify earlier phases; choose settings on validation
-only; report weak or negative results honestly; keep the historical-risk and reactive baselines.
+**Principles that continue:**
+
+* design before implementation;
+* never modify earlier phases;
+* choose settings on validation only;
+* report weak or negative results honestly;
+* keep the historical-risk and reactive baselines;
+* evaluate on held-out networks not used in development.
 
 ## 5. Known open issues carried into Phase 8
 
 | Issue | Where found | Planned response |
 |---|---|---|
-| Plan predicts far fewer unmet units than are executed | Phase 6 (5.5×), Phase 7 (monitored) | Model alignment; use the in-loop discrepancy signal |
-| Weekly re-planning over-prepares in quiet windows | Phase 6 (+57% in quiet cases) | Calibrated triggers, cost-aware gating |
-| Learned risk not better than historical risk for decisions | Phases 5–6 | Better forecasters; test where learned risk should matter (shifted networks) |
-| LLM value not demonstrated | Phase 7 (mock only) | Real-LLM run; ambiguous-alert stress tests |
+| Recovery does not beat the default buyer | Phase 7R (fresh networks: +0.3 % / −0.4 % unmet) | Headroom test; richer levers |
+| Realistic-input plan-vs-execution gap remains (1.41×) | Phase 7R | Decompose by input; improve diagnosis and demand forecasts |
+| Fusion of specialist evidence gave no significant gain | Phase 7R | Test coordination outputs, not just re-grouped features |
+| Early warning not validated end to end | Phase 7R (9 onsets, 13 % precision) | Large-scale evaluation |
+| Preparedness: −2.3 % unmet at +34–35 % cost | Phase 7R (12 cases) | Cost-aware thresholds chosen on validation |
+| Preparedness gateway weaker than recovery path | Phase 7R | Full compliance + authorisation |
+| Learned risk not better than historical risk for decisions | Phases 5–6 | Test where learned risk should matter (shifted networks) |
+| LLM value not demonstrated | Phases 7 and 7R (mock / no LLM) | Real-LLM run |
+| Some development used test networks 0–29 | Phase 7R | Final claims on untouched networks |
 | Capacity reservation and new-site qualification not executable | Simulator limitation | Extend the simulator or treat as planning-only actions |
 | Synthetic data only | All phases | Real or partner data for deployment validation |
+
+## Historical note
+
+* Phase 6's plan-vs-execution gap (executed unmet demand 5.5× planned) was traced to outstanding orders being treated
+  as certain arrivals. Phase 7R corrected this in the recovery optimiser.
+* An earlier plan to split Phase 8 into five phases (8–12) was consolidated into one phase.

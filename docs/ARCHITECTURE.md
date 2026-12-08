@@ -1,28 +1,46 @@
 # System architecture
 
-> **Current architecture: Phase 7R (two workflows).** Section 0 describes it. Sections 1–8 describe the Phase 7
-> single-graph architecture, which is preserved unchanged as a baseline.
+This document describes the final architecture of the framework (implementation tag `v2-phase7r`). It contains the
+five reference diagrams:
 
-## 0. Phase 7R: two separated workflows
+1. Overall architecture
+2. Workflow A: proactive risk intelligence
+3. Coordinator fan-out / fan-in
+4. Workflow B: confirmed-disruption recovery
+5. Data and decision flow: where ML, the optional LLM, optimisation and humans act
 
-The system now has two workflows with a hard boundary between them.
+Every box corresponds to implemented code (`mapsc/agents_v2/graph_v7r.py` and the modules named below).
 
-* **Workflow A: before disruption.** Six specialist agents investigate risk **concurrently**: threads within one
-  LangGraph step, not separate processes. The Coordinator
-  aggregates their findings and handles missing, late or contradictory evidence (one bounded follow-up round). A
-  validated model computes disruption probabilities, the Risk Assessment agent writes reports, and **humans decide**
-  what preparation to do. Workflow A has **no planning or execution node**. Only preparedness actions that a human
-  accepted and that were actually completed can change the network.
-* **Workflow B: after confirmed disruption.** It starts only when a deterministic confirmation agent sees reliable
-  **observable** evidence: an authoritative report, two independent reports, or an observed line stop. It then plans
-  network-wide recovery from the **latest observed state**. The plan passes compliance, safety and an authorised
-  gateway, and is executed week by week through the simulator's own physics.
+> The earlier Phase 7 orchestration layer is described at the end as **historical**. Its compliance, safety,
+> authorisation, gateway and audit components are reused by Workflow B.
+
+## 1. Overall architecture
+
+The system has two workflows with a hard boundary between them.
+
+* **Workflow A: before disruption.**
+  * Six specialist agents investigate risk **concurrently**: threads within one LangGraph step, not separate
+    processes.
+  * The Coordinator aggregates their findings and handles missing, late or contradictory evidence (one bounded
+    follow-up round).
+  * The validated Phase 3 models compute disruption probabilities.
+  * The Risk Assessment agent writes reports.
+  * **Humans decide** what preparation to do.
+
+  Workflow A has **no planning or execution node**. Only preparedness actions that a human accepted and that were
+  actually completed can change the network.
+* **Workflow B: after confirmed disruption.**
+  * It starts only when a deterministic confirmation agent sees reliable **observable** evidence: an authoritative
+    report, two independent reports, or an observed line stop.
+  * It then plans network-wide recovery from the **latest observed state**.
+  * The plan passes compliance, safety and an authorised gateway, and is executed week by week through the
+    simulator's own physics.
 
 ```mermaid
 flowchart TB
   subgraph A["WORKFLOW A — proactive risk intelligence (every week)"]
     direction TB
-    IN["Intake: as-of features, completed human actions"] --> DSP{"Coordinator: dispatch"}
+    IN["Intake: as-of features, due human actions"] --> DSP{"Coordinator: dispatch"}
     DSP -->|parallel| W1["Weather"] & W2["Logistics"] & W3["Supplier operations"] & W4["Regulatory"] & W5["Financial"] & W6["Network / dependencies"]
     W1 & W2 & W3 & W4 & W5 & W6 --> AGG["Coordinator: aggregate<br/>contradictions · missing · late · failed"]
     AGG -->|"contradictory / incomplete<br/>(one follow-up round)"| DSP
@@ -35,7 +53,7 @@ flowchart TB
   subgraph B["WORKFLOW B — recovery after CONFIRMED disruption"]
     direction TB
     CF{"Confirmation agent<br/>observable, reliable evidence only"} -->|confirmed| RS["Latest observed state + diagnosis<br/>(confirmed events only)"]
-    RS --> LP["Recovery LP (network-wide, Phase 5 costs,<br/>physical corrections C1–C9)"]
+    RS --> LP["Recovery LP (network-wide, Phase 5 costs,<br/>physical corrections C1–C10)"]
     LP --> CMP["Compliance (deterministic)"] --> SAF["Safety + single-use authorisation"] --> GW["Execution gateway"]
   end
   NET -->|"observations as of today"| IN
@@ -44,40 +62,177 @@ flowchart TB
   FC -.->|"NO path: a prediction never starts recovery"| CF
 ```
 
+`V7RRunner` runs both workflows every simulated week. Workflow A always runs. Workflow B ends immediately unless a
+disruption is confirmed. While a confirmed disruption is active, it re-plans every week from the newest state.
+
+## 2. Workflow A: proactive risk intelligence
+
+```mermaid
+flowchart LR
+  I["intake<br/>build_features (as-of)<br/>complete / fail due actions"] --> D{"dispatch"}
+  D -->|Send| S1["weather"] & S2["logistics"] & S3["operations"] & S4["regulatory"] & S5["financial"] & S6["network"]
+  S1 & S2 & S3 & S4 & S5 & S6 --> G["aggregate<br/>specialists.aggregate"]
+  G -->|"follow-up needed and round = 1"| D
+  G --> F["forecast<br/>RiskForecaster (Phase 3)<br/>+ reliability-bin interval"]
+  F --> R["recommend<br/>PreparednessAgent"]
+  R --> T["risk_assessment<br/>RiskAssessmentAgent"]
+  T --> H["human<br/>simulated policy: none / high_risk / all"]
+  H --> E(["end of Workflow A"])
+```
+
 | Workflow A agent | Kind | Information |
 |---|---|---|
 | Weather | rules | storm forecasts (probability, revisions, cancellations), regional disaster reports |
 | Logistics | rules | port-congestion forecasts, trade-risk index, lead-time deviation |
-| Supplier operations | rules | OTIF, fill variability, utilisation, quality signals, allocation notices; **buyer's own ledger** (additional) |
+| Supplier operations | rules | OTIF, fill variability, utilisation, quality signals, allocation notices; **buyer's own ledger** |
 | Regulatory | rules | warning letters, Form 483, CAPA, closed inspections |
 | Financial | rules | credit risk, payment stress, distress and discontinuation notices |
-| Network | rules | affected medicines, critical / single-source exposure, APIs, downstream sites; **partner / sister / region propagation** (additional) |
+| Network | rules | affected medicines, critical / single-source exposure, APIs, downstream sites; **partner / sister / region evidence** |
 | Coordinator | deterministic | dispatch, aggregation, contradictions, follow-up, failures and timeouts |
-| Forecasting | validated ML | Phase 3 probabilities (7/14/30/60 d) and reliability-bin intervals. The fusion model is research only (no significant gain), so it is not used |
-| Risk Assessment | template; optional LLM (narrative only) | per-supplier reports and network summary. Any number not in the facts makes the narrative fall back to the template. The reported experiments used the template only (no LLM) |
-| Preparedness | rules + (simulated) human | recommendations; ledger of accepted / completed / failed / expired actions. Its gateway has simpler deterministic checks than Workflow B and **no** signed authorisation. Not production-ready |
+| Forecasting | validated ML | Phase 3 probabilities (7/14/30/60 d) and reliability-bin intervals. The exploratory fusion model (`fusion.py`) showed no significant gain and is not used at runtime |
+| Risk Assessment | template; optional LLM (narrative only) | per-supplier reports and network summary. Any number not in the facts makes the narrative fall back to the template. The reported experiments used the template only (no LLM was invoked) |
+| Preparedness | rules + (simulated) human | recommendations; ledger of recommended / accepted / rejected / completed / failed / expired actions. Its gateway has simpler deterministic checks than Workflow B and **no** signed authorisation. Not production-ready |
+
+## 3. Coordinator fan-out / fan-in
+
+```mermaid
+flowchart TB
+  D{"Coordinator: dispatch<br/>one SpecialistTask per registered specialist"}
+  D -->|"Send(task)"| T1["thread 1: Weather"]
+  D -->|"Send(task)"| T2["thread 2: Logistics"]
+  D -->|"Send(task)"| T3["thread 3: Operations"]
+  D -->|"Send(task)"| T4["thread 4: Regulatory"]
+  D -->|"Send(task)"| T5["thread 5: Financial"]
+  D -->|"Send(task)"| T6["thread 6: Network"]
+  T1 & T2 & T3 & T4 & T5 & T6 -->|"SpecialistFinding<br/>(ok / failed / timeout)"| L[["findings: list reducer<br/>(append-only; no overwrite)"]]
+  L --> A["Coordinator: aggregate → EvidenceSummary<br/>per node: flags, reliability, staleness,<br/>missing signals, contradictions, failures"]
+  A --> Q{"node flagged *elevated* AND<br/>contradictory / stale / failed evidence<br/>AND round = 1?"}
+  Q -->|yes| D2["follow-up round 2<br/>365-day look-back, flagged nodes only"] --> L
+  Q -->|no| OUT["to forecast"]
+```
+
+* Each specialist runs under a deadline. A failure or timeout is recorded as a finding and is never silently dropped.
+* Communication is hub-and-spoke: there is no peer-to-peer channel between specialists.
+* The follow-up trigger uses specialist flags only. The model probability is **not** an input to it.
+* Message types (`messages.py`): `SpecialistTask`, `SpecialistFinding`, `EvidenceSummary`, `RiskEstimate`,
+  `RiskReport`, `NetworkRiskSummary`, `Recommendation`, `RecommendationUpdate`, `ConfirmedDisruption`,
+  `RecoveryPlanProposal`.
+
+  Each message carries a run ID, cycle, producer, tool, evidence references and availability time. The availability
+  time must not be later than the decision day.
+
+## 4. Workflow B: confirmed-disruption recovery
+
+```mermaid
+flowchart LR
+  C{"confirm<br/>ConfirmationAgent"} -->|"no confirmed, active disruption"| X(["end"])
+  C -->|confirmed| P["recovery_plan<br/>build_state + diagnose (confirmed nodes)<br/>recovery_lp.plan (12 weeks)"]
+  P -->|solver failure| AU["audit"]
+  P --> CM{"compliance<br/>R1–R4 on every week"}
+  CM -->|reject| AU
+  CM --> SF{"safety<br/>validate_recovery (per week)<br/>+ HMAC single-use authorisation"}
+  SF -->|reject| AU
+  SF --> GW["execute<br/>RecoveryGateway.commit_recovery"]
+  GW --> AU
+  GW --> W[("simulator: RecoveryPolicy<br/>order shares + stock level")]
+```
+
+**Confirmation rules (observable evidence only).** A disruption is confirmed by any one of:
+
+* an authoritative report resolved to the node with confidence ≥ 0.9;
+* two news / trade-press reports within 30 days;
+* a line stop observed in the buyer's own data.
+
+Rumours, forecasts and model probabilities never confirm.
 
 | Workflow B agent | Kind |
 |---|---|
 | Confirmation | deterministic rules on observable alerts and the buyer's own line status |
-| Recovery planning | recovery LP (HiGHS), Phase 5 costs, corrections C1–C9 |
+| Recovery planning | recovery LP (HiGHS), Phase 5 costs, physical corrections C1–C10 (see [README §13](../README.md#13-mathematical-optimisation-and-physical-constraints)) |
 | Compliance | Phase 7 rules R1–R4, applied to every week of the schedule |
 | Safety | per-week checks + HMAC single-use authorisation |
 | Gateway | the only path to the simulator; week-by-week levers |
 
-Code: `mapsc/agents_v2/graph_v7r.py` (graphs, runner `V7RRunner`), `specialists.py`, `fusion.py` (exploratory, not
-used at runtime),
-`risk_assessment_agent.py`, `preparedness.py`, `confirmation.py`, `recovery_agent.py`, `recovery_lp.py`,
-`recovery_exec.py`. Design: [`v2/PHASE7R_DESIGN.md`](v2/PHASE7R_DESIGN.md). Results: [`v2/PHASE7R_REPORT.md`](v2/PHASE7R_REPORT.md).
+## 5. Data and decision flow: where ML, LLM, optimisation and humans act
+
+```mermaid
+flowchart TB
+  subgraph DATA["Observable data (as-of filtered; hidden simulator fields never reachable)"]
+    SIG["numeric signals + alerts<br/>(regulatory, news, weather, credit, ports)"]
+    LED["buyer's own orders, receipts,<br/>inventory, line status"]
+    NETS["network structure"]
+  end
+  subgraph RULES["Deterministic rules"]
+    SPC["6 specialists + Coordinator"]
+    CNF["Confirmation agent"]
+    CMP["Compliance R1–R4"]
+    SAF["Safety + HMAC authorisation"]
+  end
+  subgraph ML["Machine learning (validated)"]
+    P3["Phase 3 RiskForecaster<br/>P(disruption) 7/14/30/60 d"]
+    DIAG["Phase 6 diagnosis<br/>PIML loss + survival duration"]
+  end
+  subgraph LLM["LLM (optional, narrative only)"]
+    NAR["report rewrite<br/>rejected if it adds any number<br/>(not invoked in experiments)"]
+  end
+  subgraph OPT["Optimisation"]
+    RLP["Recovery LP (HiGHS)"]
+  end
+  subgraph HUMAN["Humans (simulated in experiments)"]
+    DEC["accept / reject preparedness"]
+  end
+  SIG & LED & NETS --> SPC
+  SIG & LED & NETS --> P3
+  SPC -->|"evidence reliability,<br/>contradictions (shown, not fused)"| REP["Risk reports"]
+  P3 -->|"probability + model uncertainty"| REP
+  REP --> NAR --> DEC
+  REP --> DEC
+  DEC -->|"completed actions"| WORLD[("Network")]
+  SIG & LED --> CNF
+  CNF -->|confirmed events| DIAG --> RLP --> CMP --> SAF --> WORLD
+  WORLD --> SIG & LED
+```
+
+* **ML produces numbers:**
+  * the disruption probabilities (Phase 3);
+  * the diagnosed capacity loss and residual duration of *confirmed* events (Phase 6).
+* **The LLM may only rephrase** text. Probability fields are copied from the model output, and a narrative that
+  contains any number not present in the facts is rejected.
+* **Optimisation** decides recovery allocations, only after confirmation.
+* **Deterministic rules** gate everything that reaches the network.
+* **Humans** decide on preparedness. In the experiments they are three seeded policies.
+
+## 6. Code map (final architecture)
+
+| File | Role |
+|---|---|
+| `graph_v7r.py` | `build_proactive_graph`, `build_recovery_graph`, `V7RRunner` |
+| `specialists.py` | specialist registry, six specialists, `aggregate` |
+| `risk_assessment_agent.py` | reports, network summary, LLM guard |
+| `preparedness.py` | recommendations, ledger, simulated humans, `PreparednessGateway` |
+| `confirmation.py` | `ConfirmationAgent` |
+| `recovery_lp.py` | recovery LP (C1–C10) |
+| `recovery_exec.py` | `RecoveryPolicy` (order shares + stock level) |
+| `recovery_agent.py` | recovery safety, `RecoveryGateway` |
+| `fusion.py` | exploratory fusion experiment, not used at runtime |
+| `messages.py` | typed messages |
+| `config.py` | `V7RConfig` |
+
+Design: [`v2/PHASE7R_DESIGN.md`](v2/PHASE7R_DESIGN.md). Results: [`v2/PHASE7R_REPORT.md`](v2/PHASE7R_REPORT.md).
 
 ---
 
-# Phase 7 architecture (baseline, unchanged)
+# Historical: Phase 7 orchestration layer (preserved baseline)
+
+> **Historical.** The sections below describe the Phase 7 single-graph orchestration layer. Its compliance rules,
+> safety checks, signed authorisation, gateway and audit trail are reused by Workflow B above. Its planning against
+> *predicted* scenarios is superseded by the two-workflow design. The code is preserved unchanged
+> (`mapsc/agents_v2/graph.py`, `runner.py`) so Phase 7 results stay reproducible.
 
 This document explains how the pieces fit together. The detailed technical specification (message schemas, tool
 permissions, exact routing thresholds) is in [`v2/PHASE7_ARCHITECTURE.md`](v2/PHASE7_ARCHITECTURE.md).
 
-## 1. Two layers: intelligence and coordination
+## H1. Two layers: intelligence and coordination
 
 The system has two layers:
 
@@ -109,7 +264,7 @@ flowchart TB
   SIM -->|observations available as of today| B
 ```
 
-## 2. How the phases feed each other
+## H2. How the phases feed each other
 
 ```mermaid
 flowchart LR
@@ -121,7 +276,7 @@ flowchart LR
   C6 --> A7["Phase 7<br/>Agents coordinate all of the above"]
 ```
 
-## 3. The agent graph (one weekly decision cycle)
+## H3. The agent graph (one weekly decision cycle)
 
 ```mermaid
 flowchart TB
@@ -141,7 +296,7 @@ flowchart TB
 
 The edges `plan → compliance → safety → execute` are fixed. The Coordinator **cannot** skip them.
 
-## 4. End-to-end story: what the system does over time
+## H4. End-to-end story: what the system does over time
 
 This is the intended operation, from first warning sign to recovery.
 
@@ -178,13 +333,13 @@ sequenceDiagram
   C->>P: Recovery plan from the current physical state
   P->>G: Shift shares, raise stock
   G-->>W: Executed
-  Note over W,A: Each week: compare planned vs observed inventory;<br/>a large gap triggers re-assessment
+  Note over W,A: Each week: compare planned vs observed inventory.<br/>a large gap triggers re-assessment
 ```
 
 Steps 1–9 and 10–18 correspond to example traces 2 and 3 recorded from real runs
 (`results/v2/phase7/traces.md`).
 
-## 5. Who may do what (trust boundaries)
+## H5. Who may do what (trust boundaries)
 
 | Capability | LLM allowed? | Why |
 |---|---|---|
@@ -198,7 +353,7 @@ Steps 1–9 and 10–18 correspond to example traces 2 and 3 recorded from real 
 If the LLM is missing, times out, or returns invalid output, the Coordinator falls back to deterministic rules. This was
 tested with an always-failing LLM (configuration B3f): all 802 routing decisions fell back and every run completed.
 
-## 6. Routing rules in plain words
+## H6. Routing rules in plain words
 
 | Situation this week | What the Coordinator does |
 |---|---|
@@ -213,7 +368,7 @@ tested with an always-failing LLM (configuration B3f): all 802 routing decisions
 
 Every cycle is bounded: at most 20 tool calls, 2 investigations, 2 plan attempts and 40 graph steps.
 
-## 7. Messages and traceability
+## H7. Messages and traceability
 
 Agents communicate through typed messages (Pydantic). Each carries: run id, decision day, producer agent, tool used,
 the evidence it relies on (alert ids, upstream messages, observation days), the time the information became available
@@ -226,7 +381,7 @@ So every executed decision can be traced back to its evidence:
 
 In the experiments, 100% of messages carried complete provenance.
 
-## 8. Code map
+## H8. Code map
 
 | Component | File |
 |---|---|

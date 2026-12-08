@@ -1,5 +1,7 @@
 # Phase 7 design: dynamic hybrid multi-agent architecture
 
+> **Historical (Phase 7 design).** Preserved unchanged. Final design: [`PHASE7R_DESIGN.md`](PHASE7R_DESIGN.md).
+
 Status: written after inspecting the repository and before implementation. Phases 1–6 and v1 are read-only.
 New code lives in `mapsc/agents_v2/`, `experiments/v2_p7_*.py` and `tests/test_v2_phase7.py`; outputs go to
 `results/v2/phase7/`.

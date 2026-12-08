@@ -1,4 +1,4 @@
-# Results summary (Phases v1–7)
+# Results summary (baseline, Phases 1–7 and final Phase 7R architecture)
 
 All numbers below come from the phase reports in [`v2/`](v2/) and the result files in `results/`. Unless stated,
 results are on **held-out test networks**, with **95% cluster-bootstrap confidence intervals** in brackets.
@@ -151,7 +151,7 @@ vs 2.0% realised). ([`v2/PHASE4_REPORT.md`](v2/PHASE4_REPORT.md))
 optimiser's internal model of the supply chain is too optimistic compared with the simulator's physics. This
 **plan-vs-execution gap** is the main issue for the next phase. ([`v2/PHASE6_REPORT.md`](v2/PHASE6_REPORT.md))
 
-## Phase 7: multi-agent architecture (preliminary experiment)
+## Phase 7: agent orchestration layer (historical; superseded by Phase 7R)
 
 6 test networks × 2 start days = 12 cases, 26 weeks each. Identical worlds and seeds for every configuration.
 
@@ -182,14 +182,13 @@ optimiser's internal model of the supply chain is too optimistic compared with t
 2. Dynamic routing works and is traceable: quiet weeks end early, warnings trigger only a risk check unless material,
    disruptions trigger the full chain.
 3. Re-planning more often did not lower cost (+1.0% total over 12 cases, mixed per case). Too few cases to conclude.
-4. **LLM value is not yet established**: B3 used a mock LLM. The real-LLM run is pending (see
-   [`DEPLOYMENT.md`](DEPLOYMENT.md)).
+4. **LLM value is not established**: B3 used a mock LLM.
 5. Safety works: an injected non-approved supplier was rejected by compliance and re-planned; forged, reused, stale or
    tampered authorisations are refused (tested).
 
 ([`v2/PHASE7.md`](v2/PHASE7.md), traces in `results/v2/phase7/traces.md`)
 
-## Phase 7R: two workflows (concurrent risk intelligence + simulated human preparedness; confirmed-disruption recovery)
+## Phase 7R: final two-workflow architecture
 
 Final runtime: **Phase 3 is the only probability source**; reports are templates (no LLM in any experiment); human
 decisions are simulated.
@@ -211,12 +210,14 @@ nothing measurable. Only feature re-grouping was tested, not coordination.
 
 | Set | Optimiser | Executed ÷ planned unmet | WAPE | Correlation |
 |---|---|---|---|---|
-| **Fresh test networks 30–59** (39 cases, clean) | old | 16.8 (realistic) / 5.5 (true conditions) | 0.94 / 0.82 | 0.77 / 0.76 |
+| **Fresh test networks 30–59** (39 cases, not used in Phase 7R development; used earlier in the Phase 5 evaluation) | old | 16.8 (realistic) / 5.5 (true conditions) | 0.94 / 0.82 | 0.77 / 0.76 |
 | | new | **1.41** (realistic) / **0.99** (true conditions) | 0.57 / **0.13** | 0.76 / **0.99** |
 | Development test 0–29 (38 cases) | old | 3.46 / 3.35 | 0.75 / 0.77 | 0.66 / 0.63 |
 | | new | 1.23 / 0.86 | 0.62 / 0.36 | 0.80 / 0.94 |
 
-Recovery decisions did not reduce executed shortages versus the default buyer (fresh: −0.4 % / +0.3 %).
+Recovery decisions did not reduce executed shortages versus the default buyer (fresh networks: +0.3 % with realistic
+inputs, −0.4 % under true conditions). Development-set results (networks 0–29) are not clean held-out estimates,
+because some corrections were developed while inspecting those cases.
 
 **End-to-end** (12 cases, 26 weeks; descriptive):
 
@@ -228,13 +229,13 @@ Recovery decisions did not reduce executed shortages versus the default buyer (f
 
 * Network 2's surge pricing dominates the cost differences.
 * 0 recovery actions occurred before an observable confirmation.
-* **Early warning (corrected, 60-day window before the true onset):** of 9 true onsets, 3 were warned (10–55 days
+* **Early warning (60-day window before the true onset):** of 9 true onsets, 3 were warned (10–55 days
   ahead), 2 ambiguous and 4 missed. Only 13 % of warnings were followed by an onset within 60 days. This is **not
   validated** (far too few onsets).
 
 ([`v2/PHASE7R_REPORT.md`](v2/PHASE7R_REPORT.md))
 
-## Overall picture so far
+## Overall picture
 
 | Research goal | Evidence so far | Status |
 |---|---|---|
@@ -249,4 +250,4 @@ Recovery decisions did not reduce executed shortages versus the default buyer (f
 | Recovery plans physically executable | Phase 7R, fresh networks: executed/planned 16.8 / 5.5 → 1.41 (realistic) / 0.99 (true conditions) | Partially supported |
 | Recovery optimiser beats the default buyer | Phase 7R: about equal (−0.4 % to +0.3 % unmet) | Not supported |
 | Human preparedness improves outcomes | Phase 7R: −2.3 % unmet at +35 % cost (12 cases) | Not supported |
-| Agents / LLM improve outcomes | Not tested with a real LLM | Next phase |
+| An LLM improves outcomes | No LLM invoked in any reported experiment | Not tested |

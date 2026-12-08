@@ -1,5 +1,9 @@
 # A Physics-Informed Multi-Agent Framework for Early Disruption Warning and Uncertainty-Aware Recovery in Pharmaceutical Supply Chains
 
+> **Historical (v1 paper draft).** Written for the v1 study. Its early-warning claims were superseded by the audit
+> ([`v2/AUDIT.md`](v2/AUDIT.md)), which showed v1 detected disruptions after onset. It does not describe the final
+> architecture ([README](../README.md)).
+
 *Draft. Numbers come from `docs/RESULTS.md` (generated from `results/*.json`). `[cite]` marks where references must be
 added; do not submit with placeholders.*
 
