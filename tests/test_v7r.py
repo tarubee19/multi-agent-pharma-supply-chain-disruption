@@ -208,10 +208,13 @@ def test_probabilities_come_from_validated_model(run_net1):
     pr = ctx.fc.predict_features(ctx.F[[c for c in ctx.F.columns if not c.startswith(("bb_", "pp_", "sis_", "reg_peers"))]])
     for row in pr.itertuples():
         assert est.phase3[row.node_id][int(row.horizon)] == pytest.approx(row.p_cal_monotone, abs=1e-12)
-    for H, src in est.source.items():
-        if src == "phase3":
-            for n in est.probs:
-                assert est.probs[n][H] == est.phase3[n][H]
+    assert set(est.source.values()) == {"phase3"}, "final runtime: Phase 3 is the only probability source"
+    assert ctx.experts is None and ctx.fusion is None
+    for H in est.source:
+        for n in est.probs:
+            assert est.probs[n][H] == est.phase3[n][H]
+            lo, hi = est.interval[n][H]
+            assert lo <= hi                                              # interval belongs to the same (Phase 3) model
     for rep in ctx.of_kind("RiskReport", t):
         assert rep.probs == {int(k): v for k, v in est.probs[rep.node].items()}
 

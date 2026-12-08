@@ -41,6 +41,10 @@ START -> dispatch -> [weather | logistics | operations | regulatory | financial 
   * Coordinator → shared state: `EvidenceSummary`.
 
   There is no peer-to-peer channel.
+* **Follow-up trigger, as implemented.** Follow-up is triggered by specialist flags only: a node flagged `elevated` by
+  at least one specialist that has contradictory, stale or failed evidence. The model probability is not passed to
+  the aggregation (`graph_v7r.py`, `aggregate(..., probs30=None)`), so "high-risk nodes" below means nodes flagged by
+  specialists.
 * **Evidence handling.** Each finding carries, per node:
   * evidence ids and observation times;
   * the age of the newest observation (delayed or stale evidence);
@@ -182,8 +186,9 @@ confirmation (observable evidence only) --none--> (Workflow B not invoked)
   * recommendations.
 * **Narrative.** The narrative is a template; an LLM may rewrite it. A validator rejects any LLM narrative containing
   a number not present in the facts, and the report then falls back to the template.
-* **Numbers.** Report probability fields are never parsed from LLM text. In this environment the LLM is the
-  deterministic mock (no API access).
+* **Numbers.** Report probability fields are never parsed from LLM text. In this environment there is no LLM access:
+  the reported experiments use the template only, and the LLM guard is exercised in a unit test with a deterministic
+  mock.
 
 ## 9. Tests (tests/test_v7r.py) and targeted experiments
 
@@ -196,3 +201,18 @@ confirmation (observable evidence only) --none--> (Workflow B not invoked)
      validation networks.
   3. `v7r_workflows.py`: Workflow A + B on the 12 Phase 7 cases × human policy {none, high_risk, all}, compared
      with the Phase 7 B0 numbers. This is descriptive and claims no superiority.
+
+
+## 10. Addendum (final Phase 7R audit, 8 Dec 2026)
+
+* **Probability source.** The final runtime uses the Phase 3 forecaster as the **only** source of probabilities and
+  intervals (`V7RConfig.use_fusion=False`, `fusion_dir=""`). The fusion experiment (§4) is kept as exploratory
+  research with a negative result. Because the fusion experts are not loaded, specialist findings carry
+  `score=None` and are flagged by their rules.
+* **Preparedness gate.** The preparedness gateway (`preparedness.PreparednessGateway.commit`) has only its own
+  deterministic checks: the recommendation must be accepted, the line active and the site not under a reported hold;
+  stock levels are clipped to [1, 3]. It does **not** pass through the Phase 7 compliance agent, the per-week safety
+  checks, the capacity rule, or the signed single-use authorisation used by Workflow B. Preparedness actions are
+  simulated, human-accepted actions. This path is not production-ready.
+* **Corrections C7–C10 and the development history.** These are documented in `PHASE7R_REPORT.md` §4 and §7,
+  including which corrections were informed by test cases.

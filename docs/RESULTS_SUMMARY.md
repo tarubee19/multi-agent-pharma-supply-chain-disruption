@@ -189,38 +189,48 @@ optimiser's internal model of the supply chain is too optimistic compared with t
 
 ([`v2/PHASE7.md`](v2/PHASE7.md), traces in `results/v2/phase7/traces.md`)
 
-## Phase 7R: two workflows (parallel risk intelligence + human preparedness; confirmed-disruption recovery)
+## Phase 7R: two workflows (concurrent risk intelligence + simulated human preparedness; confirmed-disruption recovery)
 
-**Fusion of specialist evidence vs Phase 3** (test; selected on validation, B = 1000 network bootstrap):
+Final runtime: **Phase 3 is the only probability source**; reports are templates (no LLM in any experiment); human
+decisions are simulated.
+
+**Exploratory: fusion of specialist evidence vs Phase 3** (test; experts on train, selected on validation;
+paired network bootstrap with **B = 1000 for log loss / Brier and B = 200 for AUROC / AUPRC**):
 
 | H | Phase 3 log loss / AUPRC | Selected fusion log loss / AUPRC | Δ log loss [95 % CI] | Verdict |
 |---|---|---|---|---|
 | 7 | 0.03706 / 0.103 | 0.03707 / 0.104 | [−0.00005, +0.00007] | no difference |
 | 14 | 0.06678 / 0.103 | 0.06674 / 0.105 | [−0.00014, +0.00005] | no difference |
 | 30 | 0.12437 / 0.129 | 0.12418 / 0.131 | [−0.00041, +0.00002] | no difference |
-| 60 | 0.21208 / 0.182 | Phase 3 kept | — | — |
+| 60 | 0.21208 / 0.182 | Phase 3 selected | — | — |
 
-Specialists alone are significantly worse than Phase 3. Information Phase 3 did not use (the buyer's ledger, network
-propagation) added nothing measurable.
+Specialists alone are significantly worse. Additional information (the buyer's ledger, network propagation) added
+nothing measurable. Only feature re-grouping was tested, not coordination.
 
-**Recovery plan vs physical execution** (test, 38 confirmed-disruption cases, next 8 weeks):
+**Recovery plan vs physical execution** (next 8 weeks after the first confirmed disruption):
 
-| Optimiser | Executed ÷ planned unmet | WAPE | Correlation |
-|---|---|---|---|
-| Old (Phase 5/6) | 3.46 | 0.75 | 0.66 |
-| New, realistic inputs | 1.23 | 0.62 | 0.80 |
-| New, true conditions (controlled) | 0.86 | 0.36 | 0.94 |
+| Set | Optimiser | Executed ÷ planned unmet | WAPE | Correlation |
+|---|---|---|---|---|
+| **Fresh test networks 30–59** (39 cases, clean) | old | 16.8 (realistic) / 5.5 (true conditions) | 0.94 / 0.82 | 0.77 / 0.76 |
+| | new | **1.41** (realistic) / **0.99** (true conditions) | 0.57 / **0.13** | 0.76 / **0.99** |
+| Development test 0–29 (38 cases) | old | 3.46 / 3.35 | 0.75 / 0.77 | 0.66 / 0.63 |
+| | new | 1.23 / 0.86 | 0.62 / 0.36 | 0.80 / 0.94 |
 
-**End-to-end** (12 cases, 26 weeks):
+Recovery decisions did not reduce executed shortages versus the default buyer (fresh: −0.4 % / +0.3 %).
 
-| Configuration | Cost vs default buyer | Unmet demand |
+**End-to-end** (12 cases, 26 weeks; descriptive):
+
+| Configuration | Cost vs default buyer | Unmet demand vs default |
 |---|---|---|
 | Humans reject all recommendations | −0.6 % | −0.8 % |
-| Humans accept recommendations | +22 to +23 % | −2.4 % |
+| Humans accept recommendations | +34 to +35 % | −2.3 % |
 | Phase 7 B0 | +44 % | −5.0 % |
 
 * Network 2's surge pricing dominates the cost differences.
 * 0 recovery actions occurred before an observable confirmation.
+* **Early warning (corrected, 60-day window before the true onset):** of 9 true onsets, 3 were warned (10–55 days
+  ahead), 2 ambiguous and 4 missed. Only 13 % of warnings were followed by an onset within 60 days. This is **not
+  validated** (far too few onsets).
 
 ([`v2/PHASE7R_REPORT.md`](v2/PHASE7R_REPORT.md))
 
@@ -233,8 +243,10 @@ propagation) added nothing measurable.
 | Learned risk adds value over historical rates | Phases 5–6: no significant difference in decisions | Not yet supported |
 | Adapting to new information helps | Phase 6: fewer shortages, same total cost | Mixed |
 | Agents coordinate components correctly and safely | Phase 7: exact reproduction, safety, traceability, fallback | Supported (architecture) |
-| Specialist coordination improves prediction | Phase 7R: no significant gain over Phase 3 | Not supported (so far) |
+| Specialist coordination improves prediction | Phase 7R: feature re-grouping gave no significant gain over Phase 3; coordination itself not tested | Not supported / untested |
+| Early warning in the end-to-end system | Phase 7R: 3 of 9 onsets warned within 60 days, 13 % warning precision, tiny sample | Not validated |
 | Prediction and recovery cleanly separated; recovery only on confirmed evidence | Phase 7R: tested | Supported (architecture) |
-| Recovery plans physically executable | Phase 7R: executed/planned 3.4 → 0.86–1.23 | Partially supported |
-| Human preparedness improves outcomes | Phase 7R: −2.4 % unmet at +23 % cost (12 cases) | Not yet supported |
+| Recovery plans physically executable | Phase 7R, fresh networks: executed/planned 16.8 / 5.5 → 1.41 (realistic) / 0.99 (true conditions) | Partially supported |
+| Recovery optimiser beats the default buyer | Phase 7R: about equal (−0.4 % to +0.3 % unmet) | Not supported |
+| Human preparedness improves outcomes | Phase 7R: −2.3 % unmet at +35 % cost (12 cases) | Not supported |
 | Agents / LLM improve outcomes | Not tested with a real LLM | Next phase |

@@ -42,8 +42,11 @@ class V7RConfig(BaseModel):
     high_risk: float = 0.10                  # F_30 high-risk threshold (as Phase 7)
     concentration_share: float = 0.8         # compliance R4 (as Phase 7)
     report_min_p30: float = 0.066            # individual reports for nodes at/above the Phase 3 frozen H=30 alert threshold
-    fusion_dir: str = "results/v7r/fusion/model"
-    use_fusion: bool = True                  # fusion is used only for horizons where validation selected it
+    # Final Phase 7R runtime: Phase 3 is the ONLY source of probabilities and intervals. The fusion experts / meta-model
+    # (results/v7r/fusion/model) are exploratory research: they were not significantly better than Phase 3 on test
+    # (docs/v2/PHASE7R_REPORT.md §6.1), so they are not loaded by default.
+    fusion_dir: str = ""
+    use_fusion: bool = False
     human_policy: str = "none"               # none | high_risk | all
     prep_expiry_weeks: int = 8
     recovery_horizon_weeks: int = 12

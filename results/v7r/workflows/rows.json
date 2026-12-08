@@ -16,7 +16,7 @@
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
   "end_inventory_value": 1984234.176253508,
-  "wall": 0.11218452453613281
+  "wall": 0.1591033935546875
  },
  {
   "i": 0,
@@ -35,26 +35,26 @@
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
   "end_inventory_value": 1984234.176253508,
-  "wall": 20.17148756980896,
+  "wall": 18.134318351745605,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 31,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.6024571932279147,
-  "latency_b": 0.01239307110126202,
-  "reports": 14,
+  "latency_a": 0.545072445502648,
+  "latency_b": 0.008722268618070163,
+  "reports": 19,
   "report_levels": {
-   "elevated": 8,
-   "watch": 4,
-   "high": 2
+   "watch": 9,
+   "high": 6,
+   "elevated": 4
   },
-  "contradictions": 27,
+  "contradictions": 33,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 58,
+   "recommended": 94,
    "accepted": 0,
-   "rejected": 58,
+   "rejected": 94,
    "completed": 0,
    "failed": 0,
    "expired": 0,
@@ -62,7 +62,16 @@
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 10,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
@@ -72,63 +81,72 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 604
+  "n_messages": 681
  },
  {
   "i": 0,
   "t": 180,
   "config": "R_high_risk",
-  "total": 391735.4344489345,
-  "premium": -1971.2343610617354,
-  "surge": 150764.33034958172,
-  "holding": 242942.33846041455,
+  "total": 376478.1228654022,
+  "premium": -2945.239800597479,
+  "surge": 137936.14941914286,
+  "holding": 241487.21324685682,
   "shortage": 0.0,
-  "purchase": 15444813.39870792,
+  "purchase": 15419903.28582078,
   "unmet_units": 0.0,
   "unmet_critical": 0.0,
   "fill_rate": 1.0,
   "critical_fill_rate": 1.0,
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
-  "end_inventory_value": 2813818.634822428,
-  "wall": 20.13863968849182,
+  "end_inventory_value": 2794853.2107204744,
+  "wall": 18.216118335723877,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 32,
+  "followup_findings": 31,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.6202942499747643,
-  "latency_b": 0.009681985928462101,
-  "reports": 14,
+  "latency_a": 0.506177177795997,
+  "latency_b": 0.013970099962674655,
+  "reports": 19,
   "report_levels": {
-   "elevated": 8,
-   "watch": 4,
-   "high": 2
+   "watch": 9,
+   "high": 6,
+   "elevated": 4
   },
-  "contradictions": 27,
+  "contradictions": 32,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 25,
+   "recommended": 27,
    "accepted": 13,
-   "rejected": 12,
-   "completed": 10,
-   "failed": 3,
-   "expired": 8,
-   "executed_changes": 8
+   "rejected": 14,
+   "completed": 9,
+   "failed": 4,
+   "expired": 7,
+   "executed_changes": 7
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 10,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
   "safety_rejections": 0,
   "recovery_before_confirmation": 0,
-  "preparedness_entries": 8,
+  "preparedness_entries": 7,
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 562
+  "n_messages": 567
  },
  {
   "i": 0,
@@ -147,63 +165,72 @@
   "stockout_product_days": 16,
   "critical_stockout_days": 16,
   "end_inventory_value": 1837727.2497918308,
-  "wall": 0.11309003829956055
+  "wall": 0.11751842498779297
  },
  {
   "i": 0,
   "t": 180,
   "config": "R_all",
-  "total": 369168.05974258925,
-  "premium": -6361.020087088062,
-  "surge": 130439.18010908892,
-  "holding": 245089.8997205884,
+  "total": 383732.2694096081,
+  "premium": -3728.475234263078,
+  "surge": 151549.2773657485,
+  "holding": 235911.46727812267,
   "shortage": 0.0,
-  "purchase": 15452129.34124794,
+  "purchase": 15369768.458839707,
   "unmet_units": 0.0,
   "unmet_critical": 0.0,
   "fill_rate": 1.0,
   "critical_fill_rate": 1.0,
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
-  "end_inventory_value": 2828249.7885931795,
-  "wall": 19.456886768341064,
+  "end_inventory_value": 2752173.9803747814,
+  "wall": 19.20236110687256,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 32,
+  "followup_findings": 31,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.5898960920480582,
-  "latency_b": 0.00991682822887714,
-  "reports": 14,
+  "latency_a": 0.5351441731819739,
+  "latency_b": 0.012729048728942871,
+  "reports": 19,
   "report_levels": {
-   "elevated": 8,
-   "watch": 4,
-   "high": 2
+   "watch": 9,
+   "high": 6,
+   "elevated": 4
   },
-  "contradictions": 27,
+  "contradictions": 32,
   "reports_llm": 0,
   "ledger": {
    "recommended": 15,
    "accepted": 15,
    "rejected": 0,
-   "completed": 11,
-   "failed": 4,
-   "expired": 7,
-   "executed_changes": 7
+   "completed": 13,
+   "failed": 2,
+   "expired": 9,
+   "executed_changes": 9
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 10,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
   "safety_rejections": 0,
   "recovery_before_confirmation": 0,
-  "preparedness_entries": 7,
+  "preparedness_entries": 9,
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 543
+  "n_messages": 547
  },
  {
   "i": 0,
@@ -222,26 +249,26 @@
   "stockout_product_days": 16,
   "critical_stockout_days": 16,
   "end_inventory_value": 1837727.2497918308,
-  "wall": 19.72966456413269,
+  "wall": 19.657592058181763,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 39,
   "specialist_failures": 0,
-  "parallel_overlap_share": 1.0,
-  "latency_a": 0.5816982159247766,
-  "latency_b": 0.011738071074852576,
-  "reports": 38,
+  "parallel_overlap_share": 0.9615384615384616,
+  "latency_a": 0.5927218015377338,
+  "latency_b": 0.009871519528902493,
+  "reports": 41,
   "report_levels": {
-   "watch": 28,
-   "elevated": 9,
-   "high": 1
+   "watch": 23,
+   "elevated": 15,
+   "high": 3
   },
-  "contradictions": 42,
+  "contradictions": 41,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 45,
+   "recommended": 88,
    "accepted": 0,
-   "rejected": 45,
+   "rejected": 88,
    "completed": 0,
    "failed": 0,
    "expired": 0,
@@ -249,7 +276,16 @@
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 18,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
@@ -259,109 +295,62 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 622
+  "n_messages": 711
  },
  {
   "i": 0,
   "t": 450,
   "config": "R_high_risk",
-  "total": 1620853.4734707703,
-  "premium": 242.71421246832506,
-  "surge": 102676.6795973354,
-  "holding": 238406.4003765366,
-  "shortage": 1279527.6792844299,
-  "purchase": 16353452.874850964,
-  "unmet_units": 40230.040170813365,
-  "unmet_critical": 40230.040170813365,
-  "fill_rate": 0.9778992843201441,
-  "critical_fill_rate": 0.9657286712982976,
+  "total": 1656087.3214302615,
+  "premium": -3769.9177848852996,
+  "surge": 101176.43476334948,
+  "holding": 273796.91785407194,
+  "shortage": 1284883.8865977253,
+  "purchase": 15332477.826997625,
+  "unmet_units": 40405.301549377,
+  "unmet_critical": 40405.301549377,
+  "fill_rate": 0.9778030029870693,
+  "critical_fill_rate": 0.9655793689290242,
   "stockout_product_days": 16,
   "critical_stockout_days": 16,
-  "end_inventory_value": 3397975.054165575,
-  "wall": 20.95106029510498,
+  "end_inventory_value": 2527295.379642488,
+  "wall": 19.558686017990112,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 39,
   "specialist_failures": 0,
-  "parallel_overlap_share": 1.0,
-  "latency_a": 0.6206940779319177,
-  "latency_b": 0.010431509751539964,
-  "reports": 38,
+  "parallel_overlap_share": 0.9615384615384616,
+  "latency_a": 0.5480331182479858,
+  "latency_b": 0.012784242630004883,
+  "reports": 41,
   "report_levels": {
-   "watch": 28,
-   "elevated": 9,
-   "high": 1
-  },
-  "contradictions": 39,
-  "reports_llm": 0,
-  "ledger": {
-   "recommended": 20,
-   "accepted": 16,
-   "rejected": 4,
-   "completed": 13,
-   "failed": 3,
-   "expired": 9,
-   "executed_changes": 9
-  },
-  "confirmations": 0,
-  "confirmation_basis": {},
-  "early_warning": [],
-  "recovery_plans": 0,
-  "recovery_executed": 0,
-  "compliance_rejections": 0,
-  "safety_rejections": 0,
-  "recovery_before_confirmation": 0,
-  "preparedness_entries": 9,
-  "pve": [],
-  "errors": [],
-  "provenance": 1.0,
-  "n_messages": 597
- },
- {
-  "i": 0,
-  "t": 450,
-  "config": "R_all",
-  "total": 1634740.6613656955,
-  "premium": -2671.1825404537576,
-  "surge": 118775.47290228162,
-  "holding": 239108.69171943772,
-  "shortage": 1279527.6792844299,
-  "purchase": 16320666.500284422,
-  "unmet_units": 40230.040170813365,
-  "unmet_critical": 40230.040170813365,
-  "fill_rate": 0.9778992843201441,
-  "critical_fill_rate": 0.9657286712982976,
-  "stockout_product_days": 16,
-  "critical_stockout_days": 16,
-  "end_inventory_value": 3386442.303764156,
-  "wall": 20.711942195892334,
-  "cycles": 26,
-  "specialist_findings": 156,
-  "followup_findings": 39,
-  "specialist_failures": 0,
-  "parallel_overlap_share": 1.0,
-  "latency_a": 0.6186026426462027,
-  "latency_b": 0.011238905099722056,
-  "reports": 37,
-  "report_levels": {
-   "watch": 27,
-   "elevated": 9,
-   "high": 1
+   "watch": 23,
+   "elevated": 15,
+   "high": 3
   },
   "contradictions": 38,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 16,
-   "accepted": 16,
-   "rejected": 0,
-   "completed": 13,
+   "recommended": 19,
+   "accepted": 17,
+   "rejected": 2,
+   "completed": 14,
    "failed": 3,
    "expired": 9,
    "executed_changes": 9
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 18,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
@@ -371,7 +360,7 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 588
+  "n_messages": 599
  },
  {
   "i": 1,
@@ -390,185 +379,72 @@
   "stockout_product_days": 159,
   "critical_stockout_days": 159,
   "end_inventory_value": 420682.2665256314,
-  "wall": 0.10951924324035645
+  "wall": 0.12954306602478027
  },
  {
-  "i": 1,
-  "t": 180,
-  "config": "R_high_risk",
-  "total": 12863131.331404086,
-  "premium": -1705.814100572379,
-  "surge": 61311.30016434117,
-  "holding": 18424.8533910114,
-  "shortage": 12785100.991949307,
-  "purchase": 2126467.103676579,
-  "unmet_units": 52681.17747810879,
-  "unmet_critical": 52681.17747810879,
-  "fill_rate": 0.8227807662537117,
-  "critical_fill_rate": 0.8227807662537117,
-  "stockout_product_days": 159,
-  "critical_stockout_days": 159,
-  "end_inventory_value": 504588.61605715356,
-  "wall": 85.73707294464111,
+  "i": 0,
+  "t": 450,
+  "config": "R_all",
+  "total": 1652665.5365464422,
+  "premium": -5207.787977209544,
+  "surge": 97284.32949746512,
+  "holding": 275705.1084284614,
+  "shortage": 1284883.8865977253,
+  "purchase": 15252396.775670864,
+  "unmet_units": 40405.301549377,
+  "unmet_critical": 40405.301549377,
+  "fill_rate": 0.9778030029870693,
+  "critical_fill_rate": 0.9655793689290242,
+  "stockout_product_days": 16,
+  "critical_stockout_days": 16,
+  "end_inventory_value": 2460056.0199398785,
+  "wall": 19.764605283737183,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 56,
+  "followup_findings": 39,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7418793990061834,
-  "latency_b": 2.432096738081712,
-  "reports": 92,
+  "latency_a": 0.5735213573162372,
+  "latency_b": 0.010608801474938026,
+  "reports": 41,
   "report_levels": {
-   "watch": 58,
-   "high": 22,
-   "elevated": 12
+   "watch": 23,
+   "elevated": 15,
+   "high": 3
   },
-  "contradictions": 43,
+  "contradictions": 38,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 48,
-   "accepted": 24,
-   "rejected": 24,
-   "completed": 21,
+   "recommended": 17,
+   "accepted": 17,
+   "rejected": 0,
+   "completed": 14,
    "failed": 3,
-   "expired": 10,
-   "executed_changes": 14
+   "expired": 9,
+   "executed_changes": 9
   },
-  "confirmations": 2,
-  "confirmation_basis": {
-   "authoritative_report": 2
+  "confirmations": 0,
+  "confirmation_basis": {},
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 18,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
   },
-  "early_warning": [
-   {
-    "node": "MFR-IN-04",
-    "confirmed_cycle": 184,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   },
-   {
-    "node": "MFR-US-01",
-    "confirmed_cycle": 184,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   }
+  "probability_sources": [
+   "phase3"
   ],
-  "recovery_plans": 26,
-  "recovery_executed": 26,
+  "recovery_plans": 0,
+  "recovery_executed": 0,
   "compliance_rejections": 0,
   "safety_rejections": 0,
   "recovery_before_confirmation": 0,
-  "preparedness_entries": 14,
-  "pve": [
-   [
-    7624.990328741562,
-    16163.364633388665
-   ],
-   [
-    7228.809695392049,
-    16675.681190254847
-   ],
-   [
-    8523.039155960672,
-    16336.368681545797
-   ],
-   [
-    8936.713444059737,
-    14582.704692545698
-   ],
-   [
-    7280.488707826578,
-    15618.815651564486
-   ],
-   [
-    6577.681156366938,
-    13700.662709875045
-   ],
-   [
-    6644.1726792837135,
-    12674.854039144499
-   ],
-   [
-    6465.528149128252,
-    14799.278445790822
-   ],
-   [
-    7527.922550830604,
-    12924.134837878302
-   ],
-   [
-    6929.991296427063,
-    12947.37300891063
-   ],
-   [
-    6248.623891292964,
-    11251.284082782355
-   ],
-   [
-    5484.654107524168,
-    8210.071954890445
-   ],
-   [
-    5939.956587308681,
-    5604.701015481345
-   ],
-   [
-    7119.6102124876725,
-    3170.9780767596035
-   ],
-   [
-    2310.061568701109,
-    2120.691963276502
-   ],
-   [
-    1930.8743044886796,
-    210.76671290821187
-   ],
-   [
-    2144.943149012823,
-    223.19176928601743
-   ],
-   [
-    2356.6306339145976,
-    284.51896997460983
-   ],
-   [
-    2209.8010901149887,
-    721.2275246017036
-   ],
-   [
-    2085.2329604534507,
-    1061.7757934113765
-   ],
-   [
-    2441.1658919406404,
-    1289.7071400949321
-   ],
-   [
-    2425.9067606916124,
-    1440.53121516052
-   ],
-   [
-    1847.8780668177446,
-    1158.6139311968398
-   ],
-   [
-    1657.9216589237863,
-    966.047409955423
-   ],
-   [
-    922.4584507494957,
-    933.2807831849789
-   ],
-   [
-    579.4685988289509,
-    779.2559478285549
-   ]
-  ],
+  "preparedness_entries": 9,
+  "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 908
+  "n_messages": 595
  },
  {
   "i": 1,
@@ -587,26 +463,26 @@
   "stockout_product_days": 159,
   "critical_stockout_days": 159,
   "end_inventory_value": 446099.6459445586,
-  "wall": 85.93506908416748,
+  "wall": 97.52139735221863,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 55,
+  "followup_findings": 42,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7835635405320388,
-  "latency_b": 2.3932886123657227,
-  "reports": 92,
+  "latency_a": 0.7371037098077627,
+  "latency_b": 2.8527527497364926,
+  "reports": 71,
   "report_levels": {
-   "watch": 58,
+   "watch": 42,
    "high": 22,
-   "elevated": 12
+   "elevated": 7
   },
-  "contradictions": 47,
+  "contradictions": 36,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 189,
+   "recommended": 181,
    "accepted": 0,
-   "rejected": 189,
+   "rejected": 181,
    "completed": 0,
    "failed": 0,
    "expired": 0,
@@ -616,21 +492,53 @@
   "confirmation_basis": {
    "authoritative_report": 2
   },
-  "early_warning": [
-   {
-    "node": "MFR-IN-04",
-    "confirmed_cycle": 184,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   },
-   {
-    "node": "MFR-US-01",
-    "confirmed_cycle": 184,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "MFR-IN-04",
+     "confirmed_day": 184,
+     "basis": "authoritative_report",
+     "true_onset": 19,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00001/t0=180"
+    },
+    {
+     "node": "MFR-US-01",
+     "confirmed_day": 184,
+     "basis": "authoritative_report",
+     "true_onset": 60,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00001/t0=180"
+    }
+   ],
+   "all_onsets": [
+    {
+     "node": "MFR-IN-04",
+     "type": "discontinuation",
+     "true_onset": 281,
+     "cls": "warned",
+     "lead_days": 55,
+     "warning_days": [
+      226,
+      233,
+      240,
+      247,
+      254,
+      261,
+      268,
+      275
+     ],
+     "case": "test-00001/t0=180"
+    }
+   ],
+   "n_warnings": 29,
+   "warnings_followed_by_onset_60d": 8,
+   "warnings_while_node_disrupted": 9
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 26,
   "recovery_executed": 26,
@@ -746,7 +654,217 @@
   ],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 1154
+  "n_messages": 1091
+ },
+ {
+  "i": 1,
+  "t": 180,
+  "config": "R_high_risk",
+  "total": 12863131.331404086,
+  "premium": -1705.814100572379,
+  "surge": 61311.30016434117,
+  "holding": 18424.8533910114,
+  "shortage": 12785100.991949307,
+  "purchase": 2126467.103676579,
+  "unmet_units": 52681.17747810879,
+  "unmet_critical": 52681.17747810879,
+  "fill_rate": 0.8227807662537117,
+  "critical_fill_rate": 0.8227807662537117,
+  "stockout_product_days": 159,
+  "critical_stockout_days": 159,
+  "end_inventory_value": 504588.61605715356,
+  "wall": 98.69705867767334,
+  "cycles": 26,
+  "specialist_findings": 156,
+  "followup_findings": 41,
+  "specialist_failures": 0,
+  "parallel_overlap_share": 1.0,
+  "latency_a": 0.7404969563850989,
+  "latency_b": 2.894611147733835,
+  "reports": 71,
+  "report_levels": {
+   "watch": 42,
+   "high": 22,
+   "elevated": 7
+  },
+  "contradictions": 26,
+  "reports_llm": 0,
+  "ledger": {
+   "recommended": 37,
+   "accepted": 27,
+   "rejected": 10,
+   "completed": 23,
+   "failed": 4,
+   "expired": 11,
+   "executed_changes": 14
+  },
+  "confirmations": 2,
+  "confirmation_basis": {
+   "authoritative_report": 2
+  },
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "MFR-IN-04",
+     "confirmed_day": 184,
+     "basis": "authoritative_report",
+     "true_onset": 19,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00001/t0=180"
+    },
+    {
+     "node": "MFR-US-01",
+     "confirmed_day": 184,
+     "basis": "authoritative_report",
+     "true_onset": 60,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00001/t0=180"
+    }
+   ],
+   "all_onsets": [
+    {
+     "node": "MFR-IN-04",
+     "type": "discontinuation",
+     "true_onset": 281,
+     "cls": "warned",
+     "lead_days": 55,
+     "warning_days": [
+      226,
+      233,
+      240,
+      247,
+      254,
+      261,
+      268,
+      275
+     ],
+     "case": "test-00001/t0=180"
+    }
+   ],
+   "n_warnings": 29,
+   "warnings_followed_by_onset_60d": 8,
+   "warnings_while_node_disrupted": 9
+  },
+  "probability_sources": [
+   "phase3"
+  ],
+  "recovery_plans": 26,
+  "recovery_executed": 26,
+  "compliance_rejections": 0,
+  "safety_rejections": 0,
+  "recovery_before_confirmation": 0,
+  "preparedness_entries": 14,
+  "pve": [
+   [
+    7624.990328741562,
+    16163.364633388665
+   ],
+   [
+    7228.809695392049,
+    16675.681190254847
+   ],
+   [
+    8523.039155960672,
+    16336.368681545797
+   ],
+   [
+    8936.713444059737,
+    14582.704692545698
+   ],
+   [
+    7280.488707826578,
+    15618.815651564486
+   ],
+   [
+    6577.681156366938,
+    13700.662709875045
+   ],
+   [
+    6644.1726792837135,
+    12674.854039144499
+   ],
+   [
+    6465.528149128252,
+    14799.278445790822
+   ],
+   [
+    7527.922550830604,
+    12924.134837878302
+   ],
+   [
+    6929.991296427063,
+    12947.37300891063
+   ],
+   [
+    6248.623891292964,
+    11251.284082782355
+   ],
+   [
+    5484.654107524168,
+    8210.071954890445
+   ],
+   [
+    5939.956587308681,
+    5604.701015481345
+   ],
+   [
+    7119.6102124876725,
+    3170.9780767596035
+   ],
+   [
+    2310.061568701109,
+    2120.691963276502
+   ],
+   [
+    1930.8743044886796,
+    210.76671290821187
+   ],
+   [
+    2144.943149012823,
+    223.19176928601743
+   ],
+   [
+    2356.6306339145976,
+    284.51896997460983
+   ],
+   [
+    2209.8010901149887,
+    721.2275246017036
+   ],
+   [
+    2085.2329604534507,
+    1061.7757934113765
+   ],
+   [
+    2441.1658919406404,
+    1289.7071400949321
+   ],
+   [
+    2425.9067606916124,
+    1440.53121516052
+   ],
+   [
+    1847.8780668177446,
+    1158.6139311968398
+   ],
+   [
+    2299.945873411022,
+    966.047409955423
+   ],
+   [
+    1024.4149672257913,
+    933.2807831849789
+   ],
+   [
+    583.6676855738073,
+    779.2559478285549
+   ]
+  ],
+  "errors": [],
+  "provenance": 1.0,
+  "n_messages": 837
  },
  {
   "i": 1,
@@ -765,7 +883,7 @@
   "stockout_product_days": 276,
   "critical_stockout_days": 276,
   "end_inventory_value": 623266.3943820163,
-  "wall": 0.10574913024902344
+  "wall": 0.10306310653686523
  },
  {
   "i": 1,
@@ -784,26 +902,26 @@
   "stockout_product_days": 271,
   "critical_stockout_days": 271,
   "end_inventory_value": 650097.6506115732,
-  "wall": 29.231600046157837,
+  "wall": 30.206809997558594,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 79,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7907654597209051,
-  "latency_b": 0.2013443525020893,
-  "reports": 95,
+  "latency_a": 0.7816506991019616,
+  "latency_b": 0.23862312390254095,
+  "reports": 80,
   "report_levels": {
-   "watch": 42,
-   "elevated": 34,
-   "high": 19
+   "watch": 35,
+   "elevated": 29,
+   "high": 16
   },
-  "contradictions": 88,
+  "contradictions": 76,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 203,
+   "recommended": 195,
    "accepted": 0,
-   "rejected": 203,
+   "rejected": 195,
    "completed": 0,
    "failed": 0,
    "expired": 0,
@@ -814,21 +932,84 @@
    "observed_line_stop": 1,
    "authoritative_report": 1
   },
-  "early_warning": [
-   {
-    "node": "MFR-IN-04",
-    "confirmed_cycle": 450,
-    "basis": "observed_line_stop",
-    "first_warning": null,
-    "lead_days": null
-   },
-   {
-    "node": "MFR-US-01",
-    "confirmed_cycle": 611,
-    "basis": "authoritative_report",
-    "first_warning": 450,
-    "lead_days": 161
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "MFR-IN-04",
+     "confirmed_day": 450,
+     "basis": "observed_line_stop",
+     "true_onset": 281,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00001/t0=450"
+    },
+    {
+     "node": "MFR-US-01",
+     "confirmed_day": 611,
+     "basis": "authoritative_report",
+     "true_onset": 598,
+     "cls": "ambiguous",
+     "lead_days": 43,
+     "warning_days": [
+      555,
+      562,
+      569,
+      576,
+      583,
+      590,
+      597
+     ],
+     "case": "test-00001/t0=450"
+    }
+   ],
+   "all_onsets": [
+    {
+     "node": "MFR-US-01",
+     "type": "quality_failure",
+     "true_onset": 460,
+     "cls": "warned",
+     "lead_days": 10,
+     "warning_days": [
+      450,
+      457
+     ],
+     "case": "test-00001/t0=450"
+    },
+    {
+     "node": "MFR-IN-02",
+     "type": "quality_failure",
+     "true_onset": 464,
+     "cls": "warned",
+     "lead_days": 14,
+     "warning_days": [
+      450
+     ],
+     "case": "test-00001/t0=450"
+    },
+    {
+     "node": "MFR-US-01",
+     "type": "regulatory_action",
+     "true_onset": 598,
+     "cls": "ambiguous",
+     "lead_days": 43,
+     "warning_days": [
+      555,
+      562,
+      569,
+      576,
+      583,
+      590,
+      597
+     ],
+     "case": "test-00001/t0=450"
+    }
+   ],
+   "n_warnings": 45,
+   "warnings_followed_by_onset_60d": 11,
+   "warnings_while_node_disrupted": 23
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 26,
   "recovery_executed": 26,
@@ -944,77 +1125,140 @@
   ],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 1233
+  "n_messages": 1202
  },
  {
   "i": 1,
   "t": 450,
   "config": "R_high_risk",
-  "total": 5648621.861325603,
-  "premium": 188.74768569230616,
-  "surge": 116656.5860754312,
-  "holding": 52654.877626872825,
+  "total": 5647919.735953999,
+  "premium": 140.84997925990717,
+  "surge": 115934.12412617364,
+  "holding": 52723.111910959036,
   "shortage": 5479121.649937606,
-  "purchase": 2422980.094741015,
+  "purchase": 2450731.617061982,
   "unmet_units": 23235.267723737044,
   "unmet_critical": 23235.267723737044,
   "fill_rate": 0.9249029771085145,
   "critical_fill_rate": 0.9249029771085145,
   "stockout_product_days": 264,
   "critical_stockout_days": 264,
-  "end_inventory_value": 957715.8869889412,
-  "wall": 29.34006357192993,
+  "end_inventory_value": 983778.8294439759,
+  "wall": 30.014978408813477,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 78,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.8050842835352972,
-  "latency_b": 0.1948221463423509,
-  "reports": 94,
+  "latency_a": 0.7934514467532818,
+  "latency_b": 0.20896437534919152,
+  "reports": 79,
   "report_levels": {
-   "watch": 41,
-   "elevated": 34,
-   "high": 19
+   "watch": 34,
+   "elevated": 29,
+   "high": 16
   },
-  "contradictions": 82,
+  "contradictions": 66,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 40,
-   "accepted": 26,
-   "rejected": 14,
-   "completed": 25,
+   "recommended": 49,
+   "accepted": 33,
+   "rejected": 16,
+   "completed": 29,
    "failed": 1,
    "expired": 7,
-   "executed_changes": 10
+   "executed_changes": 11
   },
   "confirmations": 2,
   "confirmation_basis": {
    "observed_line_stop": 1,
    "authoritative_report": 1
   },
-  "early_warning": [
-   {
-    "node": "MFR-IN-04",
-    "confirmed_cycle": 450,
-    "basis": "observed_line_stop",
-    "first_warning": null,
-    "lead_days": null
-   },
-   {
-    "node": "MFR-US-01",
-    "confirmed_cycle": 611,
-    "basis": "authoritative_report",
-    "first_warning": 450,
-    "lead_days": 161
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "MFR-IN-04",
+     "confirmed_day": 450,
+     "basis": "observed_line_stop",
+     "true_onset": 281,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00001/t0=450"
+    },
+    {
+     "node": "MFR-US-01",
+     "confirmed_day": 611,
+     "basis": "authoritative_report",
+     "true_onset": 598,
+     "cls": "ambiguous",
+     "lead_days": 43,
+     "warning_days": [
+      555,
+      562,
+      569,
+      576,
+      583,
+      590,
+      597
+     ],
+     "case": "test-00001/t0=450"
+    }
+   ],
+   "all_onsets": [
+    {
+     "node": "MFR-US-01",
+     "type": "quality_failure",
+     "true_onset": 460,
+     "cls": "warned",
+     "lead_days": 10,
+     "warning_days": [
+      450,
+      457
+     ],
+     "case": "test-00001/t0=450"
+    },
+    {
+     "node": "MFR-IN-02",
+     "type": "quality_failure",
+     "true_onset": 464,
+     "cls": "warned",
+     "lead_days": 14,
+     "warning_days": [
+      450
+     ],
+     "case": "test-00001/t0=450"
+    },
+    {
+     "node": "MFR-US-01",
+     "type": "regulatory_action",
+     "true_onset": 598,
+     "cls": "ambiguous",
+     "lead_days": 43,
+     "warning_days": [
+      555,
+      562,
+      569,
+      576,
+      583,
+      590,
+      597
+     ],
+     "case": "test-00001/t0=450"
+    }
+   ],
+   "n_warnings": 45,
+   "warnings_followed_by_onset_60d": 11,
+   "warnings_while_node_disrupted": 23
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 26,
   "recovery_executed": 26,
   "compliance_rejections": 0,
   "safety_rejections": 0,
   "recovery_before_confirmation": 0,
-  "preparedness_entries": 10,
+  "preparedness_entries": 11,
   "pve": [
    [
     0.0,
@@ -1097,103 +1341,166 @@
     5772.736402008753
    ],
    [
-    11038.77386281912,
+    11118.930156993312,
     5390.682378444049
    ],
    [
-    12907.904859862429,
+    12989.552003685047,
     4803.416179239652
    ],
    [
-    11208.030405073789,
+    11302.29025928167,
     4481.903260391946
    ],
    [
-    10907.63171104255,
+    11071.428414735303,
     4067.4677719357373
    ],
    [
-    11241.337329906648,
+    11329.77555963039,
     4040.828744303513
    ],
    [
-    6225.541927818877,
+    6188.711612855566,
     4024.307334369154
    ]
   ],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 937
+  "n_messages": 944
  },
  {
   "i": 1,
   "t": 450,
   "config": "R_all",
-  "total": 5648621.861325603,
-  "premium": 188.74768569230616,
-  "surge": 116656.5860754312,
-  "holding": 52654.877626872825,
+  "total": 5648444.975638474,
+  "premium": 129.0386988605377,
+  "surge": 116504.20620901004,
+  "holding": 52690.08079299747,
   "shortage": 5479121.649937606,
-  "purchase": 2422980.094741015,
+  "purchase": 2443639.535382738,
   "unmet_units": 23235.267723737044,
   "unmet_critical": 23235.267723737044,
   "fill_rate": 0.9249029771085145,
   "critical_fill_rate": 0.9249029771085145,
   "stockout_product_days": 264,
   "critical_stockout_days": 264,
-  "end_inventory_value": 957715.8869889412,
-  "wall": 29.251245260238647,
+  "end_inventory_value": 976159.8046444753,
+  "wall": 29.829391717910767,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 78,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.8046702513327966,
-  "latency_b": 0.1968480531985943,
-  "reports": 94,
+  "latency_a": 0.7872856305195735,
+  "latency_b": 0.2122944318331205,
+  "reports": 79,
   "report_levels": {
-   "watch": 41,
-   "elevated": 34,
-   "high": 19
+   "watch": 34,
+   "elevated": 29,
+   "high": 16
   },
-  "contradictions": 82,
+  "contradictions": 67,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 25,
-   "accepted": 25,
+   "recommended": 32,
+   "accepted": 32,
    "rejected": 0,
-   "completed": 25,
+   "completed": 29,
    "failed": 0,
-   "expired": 8,
-   "executed_changes": 10
+   "expired": 7,
+   "executed_changes": 11
   },
   "confirmations": 2,
   "confirmation_basis": {
    "observed_line_stop": 1,
    "authoritative_report": 1
   },
-  "early_warning": [
-   {
-    "node": "MFR-IN-04",
-    "confirmed_cycle": 450,
-    "basis": "observed_line_stop",
-    "first_warning": null,
-    "lead_days": null
-   },
-   {
-    "node": "MFR-US-01",
-    "confirmed_cycle": 611,
-    "basis": "authoritative_report",
-    "first_warning": 450,
-    "lead_days": 161
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "MFR-IN-04",
+     "confirmed_day": 450,
+     "basis": "observed_line_stop",
+     "true_onset": 281,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00001/t0=450"
+    },
+    {
+     "node": "MFR-US-01",
+     "confirmed_day": 611,
+     "basis": "authoritative_report",
+     "true_onset": 598,
+     "cls": "ambiguous",
+     "lead_days": 43,
+     "warning_days": [
+      555,
+      562,
+      569,
+      576,
+      583,
+      590,
+      597
+     ],
+     "case": "test-00001/t0=450"
+    }
+   ],
+   "all_onsets": [
+    {
+     "node": "MFR-US-01",
+     "type": "quality_failure",
+     "true_onset": 460,
+     "cls": "warned",
+     "lead_days": 10,
+     "warning_days": [
+      450,
+      457
+     ],
+     "case": "test-00001/t0=450"
+    },
+    {
+     "node": "MFR-IN-02",
+     "type": "quality_failure",
+     "true_onset": 464,
+     "cls": "warned",
+     "lead_days": 14,
+     "warning_days": [
+      450
+     ],
+     "case": "test-00001/t0=450"
+    },
+    {
+     "node": "MFR-US-01",
+     "type": "regulatory_action",
+     "true_onset": 598,
+     "cls": "ambiguous",
+     "lead_days": 43,
+     "warning_days": [
+      555,
+      562,
+      569,
+      576,
+      583,
+      590,
+      597
+     ],
+     "case": "test-00001/t0=450"
+    }
+   ],
+   "n_warnings": 45,
+   "warnings_followed_by_onset_60d": 11,
+   "warnings_while_node_disrupted": 23
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 26,
   "recovery_executed": 26,
   "compliance_rejections": 0,
   "safety_rejections": 0,
   "recovery_before_confirmation": 0,
-  "preparedness_entries": 10,
+  "preparedness_entries": 11,
   "pve": [
    [
     0.0,
@@ -1288,21 +1595,21 @@
     4481.903260391946
    ],
    [
-    10906.139711135935,
+    10976.57850615152,
     4067.4677719357373
    ],
    [
-    11239.294348535152,
+    11231.356692548241,
     4040.828744303513
    ],
    [
-    6226.313248133858,
+    6190.997248767064,
     4024.307334369154
    ]
   ],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 907
+  "n_messages": 909
  },
  {
   "i": 2,
@@ -1321,7 +1628,7 @@
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
   "end_inventory_value": 25477778.17698553,
-  "wall": 0.08642005920410156
+  "wall": 0.10338473320007324
  },
  {
   "i": 1,
@@ -1340,28 +1647,28 @@
   "stockout_product_days": 159,
   "critical_stockout_days": 159,
   "end_inventory_value": 504588.61605715356,
-  "wall": 94.13523626327515,
+  "wall": 98.76778960227966,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 56,
+  "followup_findings": 43,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7848704136334933,
-  "latency_b": 2.6922420354989858,
-  "reports": 92,
+  "latency_a": 0.7846616781674899,
+  "latency_b": 2.8519804936188917,
+  "reports": 71,
   "report_levels": {
-   "watch": 58,
+   "watch": 42,
    "high": 22,
-   "elevated": 12
+   "elevated": 7
   },
-  "contradictions": 43,
+  "contradictions": 32,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 30,
-   "accepted": 30,
+   "recommended": 31,
+   "accepted": 31,
    "rejected": 0,
    "completed": 28,
-   "failed": 2,
+   "failed": 3,
    "expired": 11,
    "executed_changes": 15
   },
@@ -1369,21 +1676,53 @@
   "confirmation_basis": {
    "authoritative_report": 2
   },
-  "early_warning": [
-   {
-    "node": "MFR-IN-04",
-    "confirmed_cycle": 184,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   },
-   {
-    "node": "MFR-US-01",
-    "confirmed_cycle": 184,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "MFR-IN-04",
+     "confirmed_day": 184,
+     "basis": "authoritative_report",
+     "true_onset": 19,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00001/t0=180"
+    },
+    {
+     "node": "MFR-US-01",
+     "confirmed_day": 184,
+     "basis": "authoritative_report",
+     "true_onset": 60,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00001/t0=180"
+    }
+   ],
+   "all_onsets": [
+    {
+     "node": "MFR-IN-04",
+     "type": "discontinuation",
+     "true_onset": 281,
+     "cls": "warned",
+     "lead_days": 55,
+     "warning_days": [
+      226,
+      233,
+      240,
+      247,
+      254,
+      261,
+      268,
+      275
+     ],
+     "case": "test-00001/t0=180"
+    }
+   ],
+   "n_warnings": 29,
+   "warnings_followed_by_onset_60d": 8,
+   "warnings_while_node_disrupted": 9
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 26,
   "recovery_executed": 26,
@@ -1499,7 +1838,7 @@
   ],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 879
+  "n_messages": 835
  },
  {
   "i": 2,
@@ -1518,26 +1857,26 @@
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
   "end_inventory_value": 25477778.17698553,
-  "wall": 23.476348161697388,
+  "wall": 22.085258722305298,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 65,
+  "followup_findings": 59,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7535187739592332,
-  "latency_b": 0.011541476616492638,
-  "reports": 60,
+  "latency_a": 0.6847953979785626,
+  "latency_b": 0.012850688054011418,
+  "reports": 53,
   "report_levels": {
-   "watch": 37,
-   "elevated": 19,
+   "watch": 34,
+   "elevated": 15,
    "high": 4
   },
-  "contradictions": 70,
+  "contradictions": 57,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 103,
+   "recommended": 91,
    "accepted": 0,
-   "rejected": 103,
+   "rejected": 91,
    "completed": 0,
    "failed": 0,
    "expired": 0,
@@ -1545,7 +1884,16 @@
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 19,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
@@ -1555,63 +1903,72 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 812
+  "n_messages": 769
  },
  {
   "i": 2,
   "t": 180,
   "config": "R_high_risk",
-  "total": 10621795.068422943,
-  "premium": -540019.3725345392,
-  "surge": 8413750.095615782,
-  "holding": 2748064.3453417015,
+  "total": 10589813.749216434,
+  "premium": -538759.9767066715,
+  "surge": 8384667.5662631225,
+  "holding": 2743906.159659982,
   "shortage": 0.0,
-  "purchase": 234017645.77350903,
+  "purchase": 233818572.89331707,
   "unmet_units": 0.0,
   "unmet_critical": 0.0,
   "fill_rate": 1.0,
   "critical_fill_rate": 1.0,
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
-  "end_inventory_value": 38163878.51874069,
-  "wall": 24.72534704208374,
+  "end_inventory_value": 38024201.05500738,
+  "wall": 23.662195444107056,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 65,
+  "followup_findings": 59,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7937565033252423,
-  "latency_b": 0.011998387483450083,
-  "reports": 60,
+  "latency_a": 0.7341413956422073,
+  "latency_b": 0.01306136754842905,
+  "reports": 53,
   "report_levels": {
-   "watch": 37,
-   "elevated": 19,
+   "watch": 34,
+   "elevated": 15,
    "high": 4
   },
-  "contradictions": 66,
+  "contradictions": 54,
   "reports_llm": 0,
   "ledger": {
    "recommended": 31,
    "accepted": 13,
    "rejected": 18,
-   "completed": 12,
-   "failed": 0,
-   "expired": 6,
-   "executed_changes": 7
+   "completed": 10,
+   "failed": 2,
+   "expired": 5,
+   "executed_changes": 5
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 19,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
   "safety_rejections": 0,
   "recovery_before_confirmation": 0,
-  "preparedness_entries": 7,
+  "preparedness_entries": 5,
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 686
+  "n_messages": 666
  },
  {
   "i": 2,
@@ -1630,53 +1987,62 @@
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
   "end_inventory_value": 21727979.400846906,
-  "wall": 0.1890547275543213
+  "wall": 0.1687471866607666
  },
  {
   "i": 2,
   "t": 180,
   "config": "R_all",
-  "total": 10214489.222210484,
+  "total": 10184441.879519448,
   "premium": -522755.43879833544,
-  "surge": 8124455.564281913,
-  "holding": 2612789.096726905,
+  "surge": 8098427.353455702,
+  "holding": 2608769.964862081,
   "shortage": 0.0,
-  "purchase": 227367687.14720228,
+  "purchase": 227175943.26075813,
   "unmet_units": 0.0,
   "unmet_critical": 0.0,
   "fill_rate": 1.0,
   "critical_fill_rate": 1.0,
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
-  "end_inventory_value": 33118090.797090814,
-  "wall": 23.037128448486328,
+  "end_inventory_value": 32984863.10464639,
+  "wall": 22.21278738975525,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 65,
+  "followup_findings": 59,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7504128401096051,
-  "latency_b": 0.01056842620556171,
-  "reports": 60,
+  "latency_a": 0.6944173757846539,
+  "latency_b": 0.012247360669649564,
+  "reports": 53,
   "report_levels": {
-   "watch": 37,
-   "elevated": 19,
+   "watch": 34,
+   "elevated": 15,
    "high": 4
   },
-  "contradictions": 66,
+  "contradictions": 54,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 16,
-   "accepted": 16,
+   "recommended": 17,
+   "accepted": 17,
    "rejected": 0,
    "completed": 13,
-   "failed": 2,
-   "expired": 5,
+   "failed": 3,
+   "expired": 6,
    "executed_changes": 6
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 19,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
@@ -1686,7 +2052,7 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 658
+  "n_messages": 643
  },
  {
   "i": 2,
@@ -1705,25 +2071,26 @@
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
   "end_inventory_value": 21727979.400846906,
-  "wall": 20.967838525772095,
+  "wall": 19.45579504966736,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 39,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.6705494568898127,
-  "latency_b": 0.012231239905724159,
-  "reports": 31,
+  "latency_a": 0.6029576063156128,
+  "latency_b": 0.01170646227323092,
+  "reports": 28,
   "report_levels": {
-   "watch": 30,
-   "elevated": 1
+   "watch": 24,
+   "elevated": 3,
+   "high": 1
   },
-  "contradictions": 40,
+  "contradictions": 37,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 9,
+   "recommended": 22,
    "accepted": 0,
-   "rejected": 9,
+   "rejected": 22,
    "completed": 0,
    "failed": 0,
    "expired": 0,
@@ -1731,7 +2098,16 @@
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 4,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
@@ -1741,62 +2117,72 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 542
+  "n_messages": 565
  },
  {
   "i": 2,
   "t": 450,
   "config": "R_high_risk",
-  "total": 2729590.4956673225,
-  "premium": -1089806.016781311,
-  "surge": 1431983.5461285508,
-  "holding": 2387412.966320083,
+  "total": 6964743.317962073,
+  "premium": -862604.823566811,
+  "surge": 4865692.413614426,
+  "holding": 2961655.7279144577,
   "shortage": 0.0,
-  "purchase": 205564119.02329245,
+  "purchase": 221207844.5400907,
   "unmet_units": 0.0,
   "unmet_critical": 0.0,
   "fill_rate": 1.0,
   "critical_fill_rate": 1.0,
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
-  "end_inventory_value": 21727979.400846906,
-  "wall": 22.11566734313965,
+  "end_inventory_value": 33431731.054508656,
+  "wall": 19.487814903259277,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 39,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7103322652670053,
-  "latency_b": 0.010294840886042668,
-  "reports": 31,
+  "latency_a": 0.6023033490547767,
+  "latency_b": 0.011397407605097843,
+  "reports": 28,
   "report_levels": {
-   "watch": 30,
-   "elevated": 1
+   "watch": 24,
+   "elevated": 3,
+   "high": 1
   },
-  "contradictions": 40,
+  "contradictions": 36,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 9,
-   "accepted": 3,
-   "rejected": 6,
-   "completed": 2,
+   "recommended": 22,
+   "accepted": 14,
+   "rejected": 8,
+   "completed": 9,
    "failed": 0,
-   "expired": 0,
-   "executed_changes": 0
+   "expired": 3,
+   "executed_changes": 3
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 4,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
   "safety_rejections": 0,
   "recovery_before_confirmation": 0,
-  "preparedness_entries": 0,
+  "preparedness_entries": 3,
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 544
+  "n_messages": 577
  },
  {
   "i": 3,
@@ -1815,62 +2201,72 @@
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
   "end_inventory_value": 1572521.0746749586,
-  "wall": 0.16645312309265137
+  "wall": 0.11626887321472168
  },
  {
   "i": 2,
   "t": 450,
   "config": "R_all",
-  "total": 2729590.4956673225,
-  "premium": -1089806.016781311,
-  "surge": 1431983.5461285508,
-  "holding": 2387412.966320083,
+  "total": 6964743.317962073,
+  "premium": -862604.823566811,
+  "surge": 4865692.413614426,
+  "holding": 2961655.7279144577,
   "shortage": 0.0,
-  "purchase": 205564119.02329245,
+  "purchase": 221207844.5400907,
   "unmet_units": 0.0,
   "unmet_critical": 0.0,
   "fill_rate": 1.0,
   "critical_fill_rate": 1.0,
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
-  "end_inventory_value": 21727979.400846906,
-  "wall": 22.532716274261475,
+  "end_inventory_value": 33431731.054508656,
+  "wall": 20.38599920272827,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 39,
   "specialist_failures": 0,
-  "parallel_overlap_share": 1.0,
-  "latency_a": 0.7123214373221765,
-  "latency_b": 0.013891155903155986,
-  "reports": 31,
+  "parallel_overlap_share": 0.9615384615384616,
+  "latency_a": 0.6189693671006423,
+  "latency_b": 0.012570876341599684,
+  "reports": 28,
   "report_levels": {
-   "watch": 30,
-   "elevated": 1
+   "watch": 24,
+   "elevated": 3,
+   "high": 1
   },
-  "contradictions": 40,
+  "contradictions": 36,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 5,
-   "accepted": 5,
+   "recommended": 16,
+   "accepted": 16,
    "rejected": 0,
-   "completed": 4,
+   "completed": 11,
    "failed": 0,
-   "expired": 0,
-   "executed_changes": 0
+   "expired": 3,
+   "executed_changes": 3
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 4,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
   "safety_rejections": 0,
   "recovery_before_confirmation": 0,
-  "preparedness_entries": 0,
+  "preparedness_entries": 3,
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 538
+  "n_messages": 567
  },
  {
   "i": 3,
@@ -1889,20 +2285,20 @@
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
   "end_inventory_value": 1572521.0746749586,
-  "wall": 19.64686679840088,
+  "wall": 18.254836797714233,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 21,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.5918983312753531,
-  "latency_b": 0.012357831001281738,
-  "reports": 13,
+  "latency_a": 0.5337937336701614,
+  "latency_b": 0.010676118043752817,
+  "reports": 11,
   "report_levels": {
-   "watch": 11,
+   "watch": 9,
    "elevated": 2
   },
-  "contradictions": 15,
+  "contradictions": 13,
   "reports_llm": 0,
   "ledger": {
    "recommended": 6,
@@ -1915,7 +2311,16 @@
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 2,
+   "warnings_followed_by_onset_60d": 2,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
@@ -1925,7 +2330,7 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 472
+  "n_messages": 470
  },
  {
   "i": 3,
@@ -1944,20 +2349,20 @@
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
   "end_inventory_value": 1572521.0746749586,
-  "wall": 18.798829078674316,
+  "wall": 18.259614944458008,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 21,
   "specialist_failures": 0,
-  "parallel_overlap_share": 0.9615384615384616,
-  "latency_a": 0.5662000637788039,
-  "latency_b": 0.011117660082303561,
-  "reports": 13,
+  "parallel_overlap_share": 1.0,
+  "latency_a": 0.5281209853979257,
+  "latency_b": 0.012346166830796462,
+  "reports": 11,
   "report_levels": {
-   "watch": 11,
+   "watch": 9,
    "elevated": 2
   },
-  "contradictions": 15,
+  "contradictions": 13,
   "reports_llm": 0,
   "ledger": {
    "recommended": 3,
@@ -1970,7 +2375,16 @@
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 2,
+   "warnings_followed_by_onset_60d": 2,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
@@ -1980,7 +2394,7 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 469
+  "n_messages": 467
  },
  {
   "i": 3,
@@ -1999,7 +2413,7 @@
   "stockout_product_days": 105,
   "critical_stockout_days": 105,
   "end_inventory_value": 398007.9402856135,
-  "wall": 0.1016545295715332
+  "wall": 0.13550639152526855
  },
  {
   "i": 3,
@@ -2018,20 +2432,20 @@
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
   "end_inventory_value": 1572521.0746749586,
-  "wall": 18.15102767944336,
+  "wall": 18.044625520706177,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 21,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.5652717902110174,
-  "latency_b": 0.009864742939288799,
-  "reports": 13,
+  "latency_a": 0.5290387593782865,
+  "latency_b": 0.01091457330263578,
+  "reports": 11,
   "report_levels": {
-   "watch": 11,
+   "watch": 9,
    "elevated": 2
   },
-  "contradictions": 15,
+  "contradictions": 13,
   "reports_llm": 0,
   "ledger": {
    "recommended": 3,
@@ -2044,7 +2458,16 @@
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 2,
+   "warnings_followed_by_onset_60d": 2,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
@@ -2054,7 +2477,7 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 469
+  "n_messages": 467
  },
  {
   "i": 3,
@@ -2073,26 +2496,26 @@
   "stockout_product_days": 106,
   "critical_stockout_days": 106,
   "end_inventory_value": 984227.5025513067,
-  "wall": 57.16750931739807,
+  "wall": 55.01675271987915,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 39,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.6275919400728666,
-  "latency_b": 1.442369112601647,
+  "latency_a": 0.5501933556336623,
+  "latency_b": 1.4271686627314641,
   "reports": 17,
   "report_levels": {
-   "elevated": 9,
-   "high": 5,
-   "watch": 3
+   "elevated": 7,
+   "watch": 6,
+   "high": 4
   },
-  "contradictions": 3,
+  "contradictions": 7,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 69,
+   "recommended": 53,
    "accepted": 0,
-   "rejected": 69,
+   "rejected": 53,
    "completed": 0,
    "failed": 0,
    "expired": 0,
@@ -2102,14 +2525,39 @@
   "confirmation_basis": {
    "authoritative_report": 1
   },
-  "early_warning": [
-   {
-    "node": "MFR-IN-00",
-    "confirmed_cycle": 450,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "MFR-IN-00",
+     "confirmed_day": 450,
+     "basis": "authoritative_report",
+     "true_onset": 371,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00003/t0=450"
+    }
+   ],
+   "all_onsets": [
+    {
+     "node": "MFR-IN-00",
+     "type": "quality_failure",
+     "true_onset": 480,
+     "cls": "ambiguous",
+     "lead_days": 30,
+     "warning_days": [
+      450,
+      457,
+      464
+     ],
+     "case": "test-00003/t0=450"
+    }
+   ],
+   "n_warnings": 11,
+   "warnings_followed_by_onset_60d": 3,
+   "warnings_while_node_disrupted": 11
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 26,
   "recovery_executed": 25,
@@ -2221,40 +2669,40 @@
   ],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 798
+  "n_messages": 766
  },
  {
   "i": 3,
   "t": 450,
   "config": "R_high_risk",
-  "total": 481133.4632927409,
-  "premium": -40223.30794856114,
-  "surge": 78152.04734202227,
-  "holding": 85883.26132387365,
+  "total": 479080.78548377554,
+  "premium": -38593.33858963409,
+  "surge": 78147.49373211346,
+  "holding": 82205.16776589007,
   "shortage": 357321.4625754061,
-  "purchase": 5098874.5106682945,
+  "purchase": 4896577.981415479,
   "unmet_units": 11824.41300175593,
   "unmet_critical": 11824.41300175593,
   "fill_rate": 0.9540928667748629,
   "critical_fill_rate": 0.9540928667748629,
   "stockout_product_days": 100,
   "critical_stockout_days": 100,
-  "end_inventory_value": 763827.302746484,
-  "wall": 56.7510769367218,
+  "end_inventory_value": 540952.8695330403,
+  "wall": 55.18208837509155,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 39,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.6325105428695679,
-  "latency_b": 1.4040854985897357,
+  "latency_a": 0.510823497405419,
+  "latency_b": 1.4743758531717153,
   "reports": 17,
   "report_levels": {
-   "elevated": 9,
-   "high": 5,
-   "watch": 3
+   "elevated": 7,
+   "watch": 6,
+   "high": 4
   },
-  "contradictions": 4,
+  "contradictions": 8,
   "reports_llm": 0,
   "ledger": {
    "recommended": 10,
@@ -2269,14 +2717,39 @@
   "confirmation_basis": {
    "authoritative_report": 1
   },
-  "early_warning": [
-   {
-    "node": "MFR-IN-00",
-    "confirmed_cycle": 450,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "MFR-IN-00",
+     "confirmed_day": 450,
+     "basis": "authoritative_report",
+     "true_onset": 371,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00003/t0=450"
+    }
+   ],
+   "all_onsets": [
+    {
+     "node": "MFR-IN-00",
+     "type": "quality_failure",
+     "true_onset": 480,
+     "cls": "ambiguous",
+     "lead_days": 30,
+     "warning_days": [
+      450,
+      457,
+      464
+     ],
+     "case": "test-00003/t0=450"
+    }
+   ],
+   "n_warnings": 11,
+   "warnings_followed_by_onset_60d": 3,
+   "warnings_while_node_disrupted": 11
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 26,
   "recovery_executed": 25,
@@ -2354,36 +2827,36 @@
     2002.4716922362777
    ],
    [
-    4904.883048577905,
+    4904.897930400203,
     2024.6038214629705
    ],
    [
-    4145.24921361361,
+    4145.250129418058,
     2269.4280381542494
    ],
    [
-    2281.063162261724,
+    2281.0598421622826,
     2187.892048691825
    ],
    [
-    2209.798340787119,
+    2209.790333488466,
     2587.1163649078126
    ],
    [
-    7724.920084061562,
+    2424.1122413369294,
     2474.368257948164
    ],
    [
-    2553.830255196557,
+    2553.8551559423686,
     2413.6048515526973
    ],
    [
-    1958.5591486483186,
+    2026.0936055753605,
     2224.6954655124096
    ],
    [
-    1378.5542588136532,
-    2422.2671001864837
+    1378.5700781109922,
+    2413.400697593437
    ]
   ],
   "errors": [],
@@ -2407,7 +2880,7 @@
   "stockout_product_days": 53,
   "critical_stockout_days": 41,
   "end_inventory_value": 919013.3303628375,
-  "wall": 0.13618898391723633
+  "wall": 0.1028585433959961
  },
  {
   "i": 4,
@@ -2426,25 +2899,26 @@
   "stockout_product_days": 53,
   "critical_stockout_days": 41,
   "end_inventory_value": 919013.3303628375,
-  "wall": 21.14736270904541,
+  "wall": 21.128968954086304,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 46,
+  "followup_findings": 45,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.6713033364369319,
-  "latency_b": 0.028705184276287373,
-  "reports": 27,
+  "latency_a": 0.6404502758613,
+  "latency_b": 0.03183457484612098,
+  "reports": 26,
   "report_levels": {
-   "watch": 24,
-   "high": 3
+   "watch": 22,
+   "high": 3,
+   "elevated": 1
   },
-  "contradictions": 30,
+  "contradictions": 20,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 39,
+   "recommended": 41,
    "accepted": 0,
-   "rejected": 39,
+   "rejected": 41,
    "completed": 0,
    "failed": 0,
    "expired": 0,
@@ -2454,14 +2928,42 @@
   "confirmation_basis": {
    "authoritative_report": 1
   },
-  "early_warning": [
-   {
-    "node": "API-EU-03",
-    "confirmed_cycle": 282,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "API-EU-03",
+     "confirmed_day": 282,
+     "basis": "authoritative_report",
+     "true_onset": 272,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00004/t0=180"
+    }
+   ],
+   "all_onsets": [
+    {
+     "node": "MFR-US-00",
+     "type": "quality_failure",
+     "true_onset": 190,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00004/t0=180"
+    },
+    {
+     "node": "API-EU-03",
+     "type": "api_shortage",
+     "true_onset": 272,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00004/t0=180"
+    }
+   ],
+   "n_warnings": 4,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 1
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 12,
   "recovery_executed": 0,
@@ -2472,7 +2974,7 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 638
+  "n_messages": 639
  },
  {
   "i": 4,
@@ -2491,86 +2993,115 @@
   "stockout_product_days": 53,
   "critical_stockout_days": 41,
   "end_inventory_value": 919013.3303628375,
-  "wall": 20.644778966903687,
+  "wall": 21.939032316207886,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 46,
+  "followup_findings": 45,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.6551458560503446,
-  "latency_b": 0.02983240897838886,
-  "reports": 27,
+  "latency_a": 0.6704309628559992,
+  "latency_b": 0.03237553743215708,
+  "reports": 26,
   "report_levels": {
-   "watch": 24,
-   "high": 3
+   "watch": 22,
+   "high": 3,
+   "elevated": 1
   },
-  "contradictions": 30,
+  "contradictions": 20,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 25,
+   "recommended": 27,
    "accepted": 7,
-   "rejected": 18,
-   "completed": 7,
-   "failed": 0,
+   "rejected": 20,
+   "completed": 6,
+   "failed": 1,
    "expired": 0,
-   "executed_changes": 4
+   "executed_changes": 3
   },
   "confirmations": 1,
   "confirmation_basis": {
    "authoritative_report": 1
   },
-  "early_warning": [
-   {
-    "node": "API-EU-03",
-    "confirmed_cycle": 282,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "API-EU-03",
+     "confirmed_day": 282,
+     "basis": "authoritative_report",
+     "true_onset": 272,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00004/t0=180"
+    }
+   ],
+   "all_onsets": [
+    {
+     "node": "MFR-US-00",
+     "type": "quality_failure",
+     "true_onset": 190,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00004/t0=180"
+    },
+    {
+     "node": "API-EU-03",
+     "type": "api_shortage",
+     "true_onset": 272,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00004/t0=180"
+    }
+   ],
+   "n_warnings": 4,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 1
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 12,
   "recovery_executed": 0,
   "compliance_rejections": 0,
   "safety_rejections": 0,
   "recovery_before_confirmation": 0,
-  "preparedness_entries": 4,
+  "preparedness_entries": 3,
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 617
+  "n_messages": 618
  },
  {
   "i": 3,
   "t": 450,
   "config": "R_all",
-  "total": 481133.4632927409,
-  "premium": -40223.30794856114,
-  "surge": 78152.04734202227,
-  "holding": 85883.26132387365,
+  "total": 479080.78548377554,
+  "premium": -38593.33858963409,
+  "surge": 78147.49373211346,
+  "holding": 82205.16776589007,
   "shortage": 357321.4625754061,
-  "purchase": 5098874.5106682945,
+  "purchase": 4896577.981415479,
   "unmet_units": 11824.41300175593,
   "unmet_critical": 11824.41300175593,
   "fill_rate": 0.9540928667748629,
   "critical_fill_rate": 0.9540928667748629,
   "stockout_product_days": 100,
   "critical_stockout_days": 100,
-  "end_inventory_value": 763827.302746484,
-  "wall": 55.936588525772095,
+  "end_inventory_value": 540952.8695330403,
+  "wall": 60.33036279678345,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 39,
   "specialist_failures": 0,
-  "parallel_overlap_share": 0.9230769230769231,
-  "latency_a": 0.6046805014977088,
-  "latency_b": 1.410747032899123,
+  "parallel_overlap_share": 1.0,
+  "latency_a": 0.5524277136876032,
+  "latency_b": 1.6016782155403724,
   "reports": 17,
   "report_levels": {
-   "elevated": 9,
-   "high": 5,
-   "watch": 3
+   "elevated": 7,
+   "watch": 6,
+   "high": 4
   },
-  "contradictions": 4,
+  "contradictions": 8,
   "reports_llm": 0,
   "ledger": {
    "recommended": 10,
@@ -2585,14 +3116,39 @@
   "confirmation_basis": {
    "authoritative_report": 1
   },
-  "early_warning": [
-   {
-    "node": "MFR-IN-00",
-    "confirmed_cycle": 450,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "MFR-IN-00",
+     "confirmed_day": 450,
+     "basis": "authoritative_report",
+     "true_onset": 371,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00003/t0=450"
+    }
+   ],
+   "all_onsets": [
+    {
+     "node": "MFR-IN-00",
+     "type": "quality_failure",
+     "true_onset": 480,
+     "cls": "ambiguous",
+     "lead_days": 30,
+     "warning_days": [
+      450,
+      457,
+      464
+     ],
+     "case": "test-00003/t0=450"
+    }
+   ],
+   "n_warnings": 11,
+   "warnings_followed_by_onset_60d": 3,
+   "warnings_while_node_disrupted": 11
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 26,
   "recovery_executed": 25,
@@ -2670,36 +3226,36 @@
     2002.4716922362777
    ],
    [
-    4904.883048577905,
+    4904.897930400203,
     2024.6038214629705
    ],
    [
-    4145.24921361361,
+    4145.250129418058,
     2269.4280381542494
    ],
    [
-    2281.063162261724,
+    2281.0598421622826,
     2187.892048691825
    ],
    [
-    2209.798340787119,
+    2209.790333488466,
     2587.1163649078126
    ],
    [
-    7724.920084061562,
+    2424.1122413369294,
     2474.368257948164
    ],
    [
-    2553.830255196557,
+    2553.8551559423686,
     2413.6048515526973
    ],
    [
-    1958.5591486483186,
+    2026.0936055753605,
     2224.6954655124096
    ],
    [
-    1378.5542588136532,
-    2422.2671001864837
+    1378.5700781109922,
+    2413.400697593437
    ]
   ],
   "errors": [],
@@ -2723,7 +3279,7 @@
   "stockout_product_days": 168,
   "critical_stockout_days": 168,
   "end_inventory_value": 776895.4652122486,
-  "wall": 0.11951780319213867
+  "wall": 0.18313121795654297
  },
  {
   "i": 4,
@@ -2742,26 +3298,27 @@
   "stockout_product_days": 53,
   "critical_stockout_days": 41,
   "end_inventory_value": 919013.3303628375,
-  "wall": 21.165172576904297,
+  "wall": 23.45178461074829,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 46,
+  "followup_findings": 45,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.6655318737030029,
-  "latency_b": 0.03053591801570012,
-  "reports": 27,
+  "latency_a": 0.6998145855390109,
+  "latency_b": 0.030035697496854342,
+  "reports": 26,
   "report_levels": {
-   "watch": 24,
-   "high": 3
+   "watch": 22,
+   "high": 3,
+   "elevated": 1
   },
-  "contradictions": 30,
+  "contradictions": 20,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 11,
-   "accepted": 11,
+   "recommended": 13,
+   "accepted": 13,
    "rejected": 0,
-   "completed": 11,
+   "completed": 13,
    "failed": 0,
    "expired": 0,
    "executed_changes": 4
@@ -2770,14 +3327,42 @@
   "confirmation_basis": {
    "authoritative_report": 1
   },
-  "early_warning": [
-   {
-    "node": "API-EU-03",
-    "confirmed_cycle": 282,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "API-EU-03",
+     "confirmed_day": 282,
+     "basis": "authoritative_report",
+     "true_onset": 272,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00004/t0=180"
+    }
+   ],
+   "all_onsets": [
+    {
+     "node": "MFR-US-00",
+     "type": "quality_failure",
+     "true_onset": 190,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00004/t0=180"
+    },
+    {
+     "node": "API-EU-03",
+     "type": "api_shortage",
+     "true_onset": 272,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00004/t0=180"
+    }
+   ],
+   "n_warnings": 4,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 1
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 12,
   "recovery_executed": 0,
@@ -2788,7 +3373,7 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 593
+  "n_messages": 596
  },
  {
   "i": 4,
@@ -2807,20 +3392,20 @@
   "stockout_product_days": 168,
   "critical_stockout_days": 168,
   "end_inventory_value": 803644.5824923278,
-  "wall": 21.966735363006592,
+  "wall": 23.813446283340454,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 22,
+  "followup_findings": 11,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.6633560474102314,
-  "latency_b": 0.0645294923048753,
+  "latency_a": 0.6429977692090548,
+  "latency_b": 0.09641376825479361,
   "reports": 12,
   "report_levels": {
    "high": 11,
    "watch": 1
   },
-  "contradictions": 29,
+  "contradictions": 23,
   "reports_llm": 0,
   "ledger": {
    "recommended": 83,
@@ -2835,21 +3420,34 @@
   "confirmation_basis": {
    "authoritative_report": 2
   },
-  "early_warning": [
-   {
-    "node": "API-EU-03",
-    "confirmed_cycle": 450,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   },
-   {
-    "node": "MFR-US-00",
-    "confirmed_cycle": 450,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "API-EU-03",
+     "confirmed_day": 450,
+     "basis": "authoritative_report",
+     "true_onset": 272,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00004/t0=450"
+    },
+    {
+     "node": "MFR-US-00",
+     "confirmed_day": 450,
+     "basis": "authoritative_report",
+     "true_onset": 429,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00004/t0=450"
+    }
+   ],
+   "all_onsets": [],
+   "n_warnings": 11,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 11
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 26,
   "recovery_executed": 25,
@@ -2961,7 +3559,7 @@
   ],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 782
+  "n_messages": 753
  },
  {
   "i": 4,
@@ -2980,20 +3578,20 @@
   "stockout_product_days": 168,
   "critical_stockout_days": 168,
   "end_inventory_value": 1933898.7251334218,
-  "wall": 24.19860863685608,
+  "wall": 24.305481910705566,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 22,
+  "followup_findings": 11,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7271954738176786,
-  "latency_b": 0.0743777660223154,
+  "latency_a": 0.6887070765862098,
+  "latency_b": 0.07856112260084885,
   "reports": 12,
   "report_levels": {
    "high": 11,
    "watch": 1
   },
-  "contradictions": 29,
+  "contradictions": 23,
   "reports_llm": 0,
   "ledger": {
    "recommended": 17,
@@ -3008,21 +3606,34 @@
   "confirmation_basis": {
    "authoritative_report": 2
   },
-  "early_warning": [
-   {
-    "node": "API-EU-03",
-    "confirmed_cycle": 450,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   },
-   {
-    "node": "MFR-US-00",
-    "confirmed_cycle": 450,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "API-EU-03",
+     "confirmed_day": 450,
+     "basis": "authoritative_report",
+     "true_onset": 272,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00004/t0=450"
+    },
+    {
+     "node": "MFR-US-00",
+     "confirmed_day": 450,
+     "basis": "authoritative_report",
+     "true_onset": 429,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00004/t0=450"
+    }
+   ],
+   "all_onsets": [],
+   "n_warnings": 11,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 11
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 26,
   "recovery_executed": 25,
@@ -3134,7 +3745,7 @@
   ],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 669
+  "n_messages": 640
  },
  {
   "i": 5,
@@ -3153,7 +3764,7 @@
   "stockout_product_days": 12,
   "critical_stockout_days": 0,
   "end_inventory_value": 5635312.756209356,
-  "wall": 0.11119580268859863
+  "wall": 0.18780279159545898
  },
  {
   "i": 4,
@@ -3172,20 +3783,20 @@
   "stockout_product_days": 168,
   "critical_stockout_days": 168,
   "end_inventory_value": 1933898.7251334218,
-  "wall": 23.873613595962524,
+  "wall": 23.773793935775757,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 22,
+  "followup_findings": 11,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7259753483992356,
-  "latency_b": 0.063796905370859,
+  "latency_a": 0.6719173284677359,
+  "latency_b": 0.0762866185261653,
   "reports": 12,
   "report_levels": {
    "high": 11,
    "watch": 1
   },
-  "contradictions": 29,
+  "contradictions": 23,
   "reports_llm": 0,
   "ledger": {
    "recommended": 15,
@@ -3200,21 +3811,34 @@
   "confirmation_basis": {
    "authoritative_report": 2
   },
-  "early_warning": [
-   {
-    "node": "API-EU-03",
-    "confirmed_cycle": 450,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   },
-   {
-    "node": "MFR-US-00",
-    "confirmed_cycle": 450,
-    "basis": "authoritative_report",
-    "first_warning": null,
-    "lead_days": null
-   }
+  "early_warning": {
+   "confirmed": [
+    {
+     "node": "API-EU-03",
+     "confirmed_day": 450,
+     "basis": "authoritative_report",
+     "true_onset": 272,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00004/t0=450"
+    },
+    {
+     "node": "MFR-US-00",
+     "confirmed_day": 450,
+     "basis": "authoritative_report",
+     "true_onset": 429,
+     "cls": "already_active",
+     "lead_days": null,
+     "case": "test-00004/t0=450"
+    }
+   ],
+   "all_onsets": [],
+   "n_warnings": 11,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 11
+  },
+  "probability_sources": [
+   "phase3"
   ],
   "recovery_plans": 26,
   "recovery_executed": 25,
@@ -3326,7 +3950,7 @@
   ],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 668
+  "n_messages": 639
  },
  {
   "i": 5,
@@ -3345,26 +3969,26 @@
   "stockout_product_days": 12,
   "critical_stockout_days": 0,
   "end_inventory_value": 5635312.756209356,
-  "wall": 24.11651587486267,
+  "wall": 21.667880058288574,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 36,
+  "followup_findings": 30,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7327781823965219,
-  "latency_b": 0.015813222298255332,
-  "reports": 37,
+  "latency_a": 0.6365488034028274,
+  "latency_b": 0.012517085442176232,
+  "reports": 30,
   "report_levels": {
-   "watch": 30,
-   "elevated": 5,
+   "watch": 17,
+   "elevated": 11,
    "high": 2
   },
-  "contradictions": 48,
+  "contradictions": 39,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 41,
+   "recommended": 59,
    "accepted": 0,
-   "rejected": 41,
+   "rejected": 59,
    "completed": 0,
    "failed": 0,
    "expired": 0,
@@ -3372,7 +3996,16 @@
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 13,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
@@ -3382,63 +4015,72 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 604
+  "n_messages": 616
  },
  {
   "i": 5,
   "t": 180,
   "config": "R_high_risk",
-  "total": 2022621.3069802863,
-  "premium": -51946.788187325634,
+  "total": 2022554.7178342042,
+  "premium": -51946.78818732564,
   "surge": 1194742.8513591816,
-  "holding": 404513.7660818798,
+  "holding": 404447.1769357978,
   "shortage": 475311.4777265506,
-  "purchase": 36617036.308718756,
+  "purchase": 36593515.21232578,
   "unmet_units": 306.9252946212821,
   "unmet_critical": 0.0,
   "fill_rate": 0.9995953007863829,
   "critical_fill_rate": 1.0,
   "stockout_product_days": 12,
   "critical_stockout_days": 0,
-  "end_inventory_value": 8158976.75313368,
-  "wall": 23.796013355255127,
+  "end_inventory_value": 8141529.219317402,
+  "wall": 22.943721055984497,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 36,
+  "followup_findings": 30,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7399462736569918,
-  "latency_b": 0.01131609769967886,
-  "reports": 36,
+  "latency_a": 0.6813265635417058,
+  "latency_b": 0.013815036186805138,
+  "reports": 29,
   "report_levels": {
-   "watch": 28,
-   "elevated": 6,
+   "watch": 16,
+   "elevated": 11,
    "high": 2
   },
-  "contradictions": 45,
+  "contradictions": 36,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 17,
-   "accepted": 13,
+   "recommended": 20,
+   "accepted": 16,
    "rejected": 4,
-   "completed": 9,
+   "completed": 12,
    "failed": 4,
-   "expired": 5,
-   "executed_changes": 6
+   "expired": 6,
+   "executed_changes": 7
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 13,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
   "safety_rejections": 0,
   "recovery_before_confirmation": 0,
-  "preparedness_entries": 6,
+  "preparedness_entries": 7,
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 573
+  "n_messages": 559
  },
  {
   "i": 5,
@@ -3457,53 +4099,62 @@
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
   "end_inventory_value": 4365381.134476898,
-  "wall": 0.12374472618103027
+  "wall": 0.16941428184509277
  },
  {
   "i": 5,
   "t": 180,
   "config": "R_all",
-  "total": 2022621.3069802863,
-  "premium": -51946.788187325634,
+  "total": 2001686.4523657283,
+  "premium": -66561.8941009494,
   "surge": 1194742.8513591816,
-  "holding": 404513.7660818798,
+  "holding": 398194.01738094556,
   "shortage": 475311.4777265506,
-  "purchase": 36617036.308718756,
+  "purchase": 34360894.11653182,
   "unmet_units": 306.9252946212821,
   "unmet_critical": 0.0,
   "fill_rate": 0.9995953007863829,
   "critical_fill_rate": 1.0,
   "stockout_product_days": 12,
   "critical_stockout_days": 0,
-  "end_inventory_value": 8158976.75313368,
-  "wall": 23.327329635620117,
+  "end_inventory_value": 6196555.859768005,
+  "wall": 22.826712369918823,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 36,
+  "followup_findings": 30,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7030904017961942,
-  "latency_b": 0.012651425141554613,
-  "reports": 36,
+  "latency_a": 0.6675761387898371,
+  "latency_b": 0.014137203876788799,
+  "reports": 29,
   "report_levels": {
-   "watch": 28,
-   "elevated": 6,
+   "watch": 16,
+   "elevated": 11,
    "high": 2
   },
-  "contradictions": 45,
+  "contradictions": 36,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 15,
-   "accepted": 15,
+   "recommended": 18,
+   "accepted": 18,
    "rejected": 0,
-   "completed": 11,
-   "failed": 4,
-   "expired": 5,
+   "completed": 13,
+   "failed": 5,
+   "expired": 6,
    "executed_changes": 6
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [],
+   "n_warnings": 13,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
@@ -3513,7 +4164,7 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 571
+  "n_messages": 557
  },
  {
   "i": 5,
@@ -3532,26 +4183,26 @@
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
   "end_inventory_value": 4365381.134476898,
-  "wall": 24.110612392425537,
+  "wall": 23.26130247116089,
   "cycles": 26,
   "specialist_findings": 156,
   "followup_findings": 44,
   "specialist_failures": 0,
-  "parallel_overlap_share": 0.9615384615384616,
-  "latency_a": 0.7547239707066462,
-  "latency_b": 0.011439708562997671,
-  "reports": 30,
+  "parallel_overlap_share": 1.0,
+  "latency_a": 0.6975684807850764,
+  "latency_b": 0.012912603525015024,
+  "reports": 31,
   "report_levels": {
-   "watch": 19,
-   "high": 6,
-   "elevated": 5
+   "watch": 18,
+   "high": 7,
+   "elevated": 6
   },
-  "contradictions": 53,
+  "contradictions": 54,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 81,
+   "recommended": 95,
    "accepted": 0,
-   "rejected": 81,
+   "rejected": 95,
    "completed": 0,
    "failed": 0,
    "expired": 0,
@@ -3559,7 +4210,33 @@
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [
+    {
+     "node": "API-CN-02",
+     "type": "api_shortage",
+     "true_onset": 570,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00005/t0=450"
+    },
+    {
+     "node": "API-PR-00",
+     "type": "api_shortage",
+     "true_onset": 604,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00005/t0=450"
+    }
+   ],
+   "n_warnings": 13,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
@@ -3569,118 +4246,170 @@
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 693
+  "n_messages": 722
  },
  {
   "i": 5,
   "t": 450,
   "config": "R_high_risk",
-  "total": 851570.3550888058,
-  "premium": 10749.874068269688,
-  "surge": 270011.03803733794,
-  "holding": 570809.4429831982,
+  "total": 871076.4407341372,
+  "premium": 20418.237856323693,
+  "surge": 233133.66770746317,
+  "holding": 617524.5351703503,
   "shortage": 0.0,
-  "purchase": 31545425.67998715,
+  "purchase": 31679826.435147062,
   "unmet_units": 0.0,
   "unmet_critical": 0.0,
   "fill_rate": 1.0,
   "critical_fill_rate": 1.0,
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
-  "end_inventory_value": 8254794.417531374,
-  "wall": 25.98061466217041,
+  "end_inventory_value": 8355368.829518463,
+  "wall": 22.43219017982483,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 44,
+  "followup_findings": 42,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.8031695530964778,
-  "latency_b": 0.014284601578345666,
-  "reports": 30,
+  "latency_a": 0.6674738021997305,
+  "latency_b": 0.011282590719369741,
+  "reports": 31,
   "report_levels": {
-   "watch": 19,
-   "high": 6,
-   "elevated": 5
+   "watch": 18,
+   "high": 7,
+   "elevated": 6
   },
-  "contradictions": 54,
+  "contradictions": 49,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 15,
-   "accepted": 15,
+   "recommended": 24,
+   "accepted": 24,
    "rejected": 0,
-   "completed": 15,
+   "completed": 24,
    "failed": 0,
-   "expired": 1,
-   "executed_changes": 4
+   "expired": 2,
+   "executed_changes": 6
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [
+    {
+     "node": "API-CN-02",
+     "type": "api_shortage",
+     "true_onset": 570,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00005/t0=450"
+    },
+    {
+     "node": "API-PR-00",
+     "type": "api_shortage",
+     "true_onset": 604,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00005/t0=450"
+    }
+   ],
+   "n_warnings": 13,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
   "safety_rejections": 0,
   "recovery_before_confirmation": 0,
-  "preparedness_entries": 4,
+  "preparedness_entries": 6,
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 577
+  "n_messages": 601
  },
  {
   "i": 5,
   "t": 450,
   "config": "R_all",
-  "total": 851570.3550888058,
-  "premium": 10749.874068269688,
-  "surge": 270011.03803733794,
-  "holding": 570809.4429831982,
+  "total": 871076.4407341372,
+  "premium": 20418.237856323693,
+  "surge": 233133.66770746317,
+  "holding": 617524.5351703503,
   "shortage": 0.0,
-  "purchase": 31545425.67998715,
+  "purchase": 31679826.435147062,
   "unmet_units": 0.0,
   "unmet_critical": 0.0,
   "fill_rate": 1.0,
   "critical_fill_rate": 1.0,
   "stockout_product_days": 0,
   "critical_stockout_days": 0,
-  "end_inventory_value": 8254794.417531374,
-  "wall": 25.621548891067505,
+  "end_inventory_value": 8355368.829518463,
+  "wall": 22.575154304504395,
   "cycles": 26,
   "specialist_findings": 156,
-  "followup_findings": 44,
+  "followup_findings": 42,
   "specialist_failures": 0,
   "parallel_overlap_share": 1.0,
-  "latency_a": 0.7972749288265522,
-  "latency_b": 0.012435023601238545,
-  "reports": 30,
+  "latency_a": 0.6635402074226966,
+  "latency_b": 0.012697779215299167,
+  "reports": 31,
   "report_levels": {
-   "watch": 19,
-   "high": 6,
-   "elevated": 5
+   "watch": 18,
+   "high": 7,
+   "elevated": 6
   },
-  "contradictions": 54,
+  "contradictions": 49,
   "reports_llm": 0,
   "ledger": {
-   "recommended": 15,
-   "accepted": 15,
+   "recommended": 24,
+   "accepted": 24,
    "rejected": 0,
-   "completed": 15,
+   "completed": 24,
    "failed": 0,
-   "expired": 1,
-   "executed_changes": 4
+   "expired": 2,
+   "executed_changes": 6
   },
   "confirmations": 0,
   "confirmation_basis": {},
-  "early_warning": [],
+  "early_warning": {
+   "confirmed": [],
+   "all_onsets": [
+    {
+     "node": "API-CN-02",
+     "type": "api_shortage",
+     "true_onset": 570,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00005/t0=450"
+    },
+    {
+     "node": "API-PR-00",
+     "type": "api_shortage",
+     "true_onset": 604,
+     "cls": "missed",
+     "lead_days": null,
+     "case": "test-00005/t0=450"
+    }
+   ],
+   "n_warnings": 13,
+   "warnings_followed_by_onset_60d": 0,
+   "warnings_while_node_disrupted": 0
+  },
+  "probability_sources": [
+   "phase3"
+  ],
   "recovery_plans": 0,
   "recovery_executed": 0,
   "compliance_rejections": 0,
   "safety_rejections": 0,
   "recovery_before_confirmation": 0,
-  "preparedness_entries": 4,
+  "preparedness_entries": 6,
   "pve": [],
   "errors": [],
   "provenance": 1.0,
-  "n_messages": 577
+  "n_messages": 601
  }
 ]

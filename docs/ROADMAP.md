@@ -47,7 +47,7 @@ flowchart TB
 | 5 | Uses those scenarios to optimise preparation and allocation network-wide | ✅ |
 | 6 | Introduces changing observations, diagnosis, re-planning and physical execution | ✅ |
 | 7 | Coordinates these capabilities through specialised agents with safety and audit | ✅ (architecture milestone) |
-| 7R | Separates proactive risk intelligence (parallel specialists, validated probabilities, LLM reports, human preparedness) from recovery after a **confirmed** disruption (state-based network LP, physically executable schedule) | ✅ (architecture revision; see PHASE7R_REPORT) |
+| 7R | Separates proactive risk intelligence (concurrent specialists, Phase 3 probabilities, guarded risk reports, simulated human preparedness) from recovery after a **confirmed** disruption (state-based network LP, physically executable schedule) | ✅ (architecture revision; see PHASE7R_REPORT) |
 | 8 | Proves or disproves the research objective with the complete system | ⏳ next |
 
 ## 3. What Phase 7 is, and is not

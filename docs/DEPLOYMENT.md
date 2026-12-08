@@ -10,7 +10,7 @@ current stage of the research.
 | **Reproducible research software** | Anyone can install it, regenerate the data, run the tests and reproduce every result | ✅ Yes |
 | **Runnable decision system on a simulated network** | The multi-agent system runs week by week on a supply network, makes plans, checks them and executes them in a simulator, with a full audit trail | ✅ Yes |
 | **Pluggable LLM** | OpenAI, Anthropic or any OpenAI-compatible endpoint (e.g. Gemini) via environment variables; safe rule fallback if absent | ✅ Implemented; real-provider run pending |
-| **Human-in-the-loop preparedness** | Recommendations → human accept / reject → completed / failed actions, tracked separately; only completed actions change the network | ✅ Implemented with simulated decision-makers (Phase 7R) |
+| **Human-in-the-loop preparedness** | Recommendations → human accept / reject → completed / failed actions, tracked separately; only completed actions change the network | ⚠️ Implemented with simulated decision-makers only; weaker validation path than recovery (no signed authorisation); not production-ready |
 | **Connected to real company data** | Live supplier feeds, ERP inventory, regulatory databases | ❌ Not yet. Needs data adapters and partner data (Phase 8) |
 | **Validated for real operations** | Human approval workflow, monitoring, security review, validation with industry | ❌ Not yet (Phase 8) |
 
@@ -76,11 +76,16 @@ Results go to `results/v2/phase7/` (`rows.json`, `summary.csv`). Without an LLM 
 
 **Phase 7R (current architecture, two workflows):**
 
+From a clean checkout, after `pip install -r requirements.txt` and regenerating `data_v2` (section 3):
+
 ```bash
-python -m pytest -q tests/test_v7r.py          # 22 tests (parallelism, confirmation, recovery, safety, consistency)
-python experiments/v7r_fusion.py               # evidence fusion vs Phase 3 (uses cached Phase 3 features)
-python experiments/v7r_gap.py --split test     # plan-vs-execution consistency of recovery decisions
-python experiments/v7r_workflows.py            # Workflow A + B on the 12 Phase 7 cases x 3 simulated human policies
+python -m pytest -q tests                                   # 137 tests (22 Phase 7R)
+python experiments/v7r_workflows.py && python experiments/v7r_workflows_report.py      # ~15 min, 2 cores
+python experiments/v7r_gap.py --split val  --n 30 && python experiments/v7r_gap_report.py val
+python experiments/v7r_gap.py --split test --n 30 && python experiments/v7r_gap_report.py test
+python experiments/v7r_gap.py --split test --start 30 --n 30 --tag fresh && python experiments/v7r_gap_report.py test_fresh
+# exploratory fusion experiment: needs the Phase 3 feature tables (built, not retrained) first
+python experiments/v2_p3_build_tables.py && python experiments/v7r_fusion.py              # ~20 min
 ```
 
 ```python
@@ -93,8 +98,12 @@ runner = V7RRunner(world, twin, tables, forecaster, duration_model,
 result = runner.run(t0=180)        # result["ledger"]: recommended / accepted / completed / failed / expired
 ```
 
-A real human replaces the simulated policy by calling `PreparednessAgent.decide(...)` / completing actions with their
-own input; only completed, executable actions reach the network.
+A real human replaces the simulated policy by calling `PreparednessAgent.decide(...)` and completing actions with their
+own input. Only completed, executable actions reach the network.
+
+**Not production-ready:** preparedness actions pass only the preparedness gateway's own checks (accepted, line
+active, site not held, stock level in [1, 3]). They are not protected by the full compliance / safety / signed
+authorisation pathway that Workflow B recovery uses.
 
 **Phase 7 (baseline):** to use the original single-graph system, see `mapsc/agents_v2/runner.py`:
 

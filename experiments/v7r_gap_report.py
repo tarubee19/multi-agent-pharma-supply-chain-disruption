@@ -1,4 +1,5 @@
-"""Summarise results/v7r/gap/{split}_rows.json (plan-vs-execution consistency and outcomes)."""
+"""Summarise results/v7r/gap/{name}_rows.json (plan-vs-execution consistency and outcomes).
+    python experiments/v7r_gap_report.py test          # or: val | test_fresh"""
 import json, sys
 import numpy as np
 split = sys.argv[1] if len(sys.argv) > 1 else "test"

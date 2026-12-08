@@ -1,65 +1,81 @@
 # Technical progress update: Phase 7R (two-workflow architecture)
 
-## 1. What changed in the research direction
+All results are from **simulation**: synthetic pharmaceutical networks and a physics simulator. No real data, no
+real-world APIs and no LLM were used in the reported experiments, and human decisions were simulated by seeded rules.
+Full report: `docs/v2/PHASE7R_REPORT.md`.
 
-The system is now split into two workflows that are never confused.
+## 1. Implemented architecture and tested functionality
 
-1. **Before disruption: proactive risk intelligence.** Six specialist agents run in parallel: weather, logistics,
-   supplier operations, regulatory, financial and network dependencies. A Coordinator combines their findings and
-   handles missing, late or contradictory evidence. A validated statistical model (Phase 3) produces the disruption
-   probabilities for 7, 14, 30 and 60 days. An LLM Risk Assessment agent writes per-supplier reports and a
-   network-level summary; it explains the numbers but cannot create or change them. The system **recommends**
-   preparedness actions to humans, and only human-accepted and actually completed actions change the network.
-2. **After a confirmed disruption: recovery.** Recovery starts only when reliable **observable** evidence confirms a
-   disruption: an authoritative report, two independent reports, or an observed line stop. It optimises network-wide
-   recovery from the latest observed state, passes deterministic compliance and safety checks with an authorised
-   gateway, and is executed week by week through the simulator's physics.
+The system is split into two workflows:
 
-Phases 1–6 and the original Phase 7 architecture are preserved unchanged and remain reproducible baselines. No data was
-regenerated and no forecaster was retrained.
+* **A. Before disruption (weekly)**
+  * Six specialist agents investigate risk **concurrently** in one LangGraph step: weather, logistics, supplier
+    operations, regulatory, financial and network dependencies. They run as threads.
+  * A Coordinator aggregates their findings. It records failed or timed-out agents and stale, missing and
+    contradictory evidence, and runs at most one follow-up round.
+  * **Disruption probabilities (7/14/30/60 days) and their uncertainty intervals come only from the validated
+    Phase 3 model.**
+  * Per-supplier risk reports and a network summary are generated from templates. An optional LLM may rewrite the
+    narrative, but any number not in the facts makes it fall back to the template.
+  * Recommendations go to a human (simulated here). The ledger records recommended, accepted, rejected, completed,
+    failed and expired actions separately. Only completed actions that the simulator can execute change the network.
+* **B. After a confirmed disruption**
+  * Recovery starts only on **observable** evidence: an authoritative report, two independent reports, or an
+    observed line stop.
+  * A network-wide recovery optimiser plans from the latest observed state. It reuses the Phase 5 cost model with
+    ten documented physical corrections.
+  * The plan passes deterministic compliance, per-week safety checks and a signed single-use authorisation, and is
+    then executed week by week through the simulator's two buyer levers: how orders are split across suppliers, and
+    the stock level.
 
-## 2. What was implemented
+**Tests:** 22 new; full suite **137 passed, 0 failed**. Phases 1–6 and the original Phase 7 are unchanged (verified
+by git diff and a regression test).
 
-* **Workflow A:** parallel specialist agents (LangGraph fan-out / fan-in) with a modular registry, an evidence
-  aggregator with one bounded follow-up round, a forecasting step (Phase 3 + validated fusion), the LLM Risk
-  Assessment agent with a guard on numbers, and a preparedness ledger (recommended → accepted / rejected →
-  completed / failed / expired).
-* **Workflow B:** an observable-only confirmation agent, a recovery optimiser rebuilt from the Phase 5 formulation
-  with ten documented physical corrections, a week-by-week execution policy that uses only the simulator's real
-  levers, and the Phase 7 compliance, safety and authorisation mechanisms.
-* **Testing:** 22 new tests; full suite 137 passed, 0 failed.
+## 2. Results demonstrated in simulation
 
-## 3. Key results (all simulated; small samples; no superiority claimed)
-
-| Topic | Result |
+| Result | Evidence |
 |---|---|
-| Parallel specialist investigation | Works: about 99 % of cycles show full time overlap; failures and timeouts are recorded, never silent |
-| Does specialist coordination improve probabilities? | **No significant improvement** over Phase 3 on held-out test data at any horizon for the validation-selected model. Reorganising the same signals gave a tiny gain at 30 days (not the selected variant); genuinely additional information (the buyer's own ledger, network propagation) added nothing; specialists alone were worse. The specialists' demonstrated value is explanation and evidence quality, not accuracy |
-| Separation of prediction and recovery | Verified: a 99 % predicted risk never triggered recovery; 0 recovery actions before observable confirmation in 36 end-to-end runs |
-| Plan vs physical execution (the old unmet-demand problem) | **Partially resolved.** Main root cause found: the old optimiser treated all outstanding orders as certain to arrive, even from failed suppliers. On test, executed shortage went from 3.4× the plan (old) to 0.86× (new, true conditions) and 1.23× (new, realistic estimates). Case-level error remains (WAPE 0.36 controlled, 0.62 realistic) |
-| Does recovery reduce shortages? | Not demonstrated: about unchanged versus the default buyer, because post-disruption shortages were mostly capacity-bound |
-| Human preparedness | Accepting recommendations reduced unmet demand by 2.4 % but raised cost by 23 % on 12 cases (over-preparation, dominated by one network) |
-| Early warning before confirmation | Assessable for only 1 of 8 confirmed disruptions in the 12 cases (lead 161 days); the others were already ongoing at the start |
+| Prediction cannot trigger recovery | Test with 99 % predicted risk everywhere; 0 recovery actions before observable confirmation in 36 end-to-end runs |
+| Old plan–execution gap found and largely corrected | Root cause: the old optimiser treated all outstanding orders as certain to arrive, even from a stopped supplier. On **fresh** test networks never used in development, executed ÷ planned shortage fell from 16.8× (old) to **1.41×** with realistic inputs, and from 5.5× to **0.99×** under true conditions (weighted error 0.13, correlation 0.99) |
+| Agents run concurrently and degrade safely | All six overlapped in 99.7 % of 936 cycles; injected failures and timeouts are recorded and forecasting continues |
+| Safety mechanisms hold | Tampered, forged or reused authorisations are refused; a share increase at a site under regulatory hold is rejected (tests) |
 
-## 4. Honest assessment
+## 3. Negative or inconclusive findings
 
-The architecture now matches the research objective. Prediction, human preparation and confirmed-disruption recovery
-are separated, traceable and safe. The plan-vs-execution consistency is substantially better and explained. However,
-three of the central research claims are **not yet supported**:
+| Finding | Detail |
+|---|---|
+| Specialist evidence fusion did **not** improve forecasting | On held-out test data the validation-selected fusion model was not significantly better than Phase 3 at any horizon, so the runtime keeps Phase 3. The experiment tested re-grouping of features, not coordination: coordinator outputs never fed the probabilities. Specialists alone were worse |
+| Early warning **not validated** | Counting warnings only within 60 days before a true onset: of 9 onsets in the 12 cases, 3 were warned (10–55 days ahead), 2 ambiguous and 4 missed. 6 of 8 confirmed disruptions were already active at the start. Only 13 % of warnings were followed by an onset within 60 days. The sample is too small for a claim. An earlier "1 of 8, 161 days" figure was wrong and is withdrawn |
+| Recovery did **not** reduce shortages versus the default buyer | Fresh networks: −0.4 % (true conditions), +0.3 % (realistic); 12 workflow cases: −0.8 % |
+| Preparedness: small shortage reduction at high cost | Accepting recommendations: −2.3 % unmet demand, **+35 % cost** on 12 cases (mostly one network's surge charges) |
 
-1. specialist coordination improving prediction;
-2. preparedness improving outcomes at acceptable cost;
-3. the recovery optimiser beating the default buyer.
+## 4. Hypotheses that remain unverified
 
-These are the questions for the consolidated evaluation phase (Phase 8), together with:
-* a real-LLM run (pending API access);
-* larger case sets for early-warning lead time;
-* cost-aware preparedness thresholds chosen on validation;
-* the remaining physics gaps in the recovery model.
+* **Why recovery equals the default buyer.** Under true conditions the optimiser's best plan predicts about the
+  shortage the default buyer achieves. Whether no better allocation exists (capacity limits) or the model and
+  levers are too limited has not been tested.
+* **Remaining plan–execution error.** Suspected sources are batch-release timing, the simulator's surge trigger, API
+  allocation and buyer hoarding. With realistic inputs, the error comes from diagnosis and forecast inputs; their
+  individual shares are not measured.
+* **Why the additional data did not help.** The hypothesised reason is that the buyer's own receipt data reacts
+  only after onset.
+* **Whether risk reports and specialist findings help human decisions.** This has not been measured.
 
-## 5. Where to look
+## 5. Transparency notes
 
-* `docs/v2/PHASE7R_REPORT.md`: full report, all tables and limitations.
-* `docs/v2/PHASE7R_DESIGN.md`: design and gap diagnosis.
-* `docs/ARCHITECTURE.md` §0: diagram.
-* `results/v7r/`: raw results.
+* **Test-set development history.** Several recovery corrections were developed by inspecting development test
+  cases (networks 0–29). The full history is in report §7. No model or parameter was selected on test data. The
+  fresh networks 30–59 give the clean estimate.
+* **Preparedness gate.** Preparedness actions pass a simpler deterministic gate than recovery, with no signed
+  authorisation and no capacity check. They are simulated and not production-ready.
+
+## 6. Future research (Phase 8)
+
+* Feed coordinator findings into forecasting and test whether coordination itself adds predictive value.
+* Run a larger early-warning evaluation (many onsets; precision and lead time).
+* Test whether recovery limits are physical capacity or optimiser and lever limits (e.g. a perfect-information
+  physical oracle).
+* Run per-correction ablations.
+* Develop cost-aware preparedness thresholds chosen on validation.
+* Give preparedness the full compliance and authorisation path.
+* Run with a real LLM, and evaluate report usefulness with users.

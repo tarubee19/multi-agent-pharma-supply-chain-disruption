@@ -18,7 +18,9 @@ Metrics over the 8 weeks after the decision: planned vs executed unmet units (4 
 error, executed cost (Phase 5 window_cost over 8 weeks), critical unmet. Outputs results/v7r/gap/{split}_rows.json.
 
     python experiments/v7r_gap.py --split val --n 30      # selection of the loss source (validation only)
-    python experiments/v7r_gap.py --split test --n 30     # final
+    python experiments/v7r_gap.py --split test --n 30     # development test set (networks 0-29; see report §7)
+    python experiments/v7r_gap.py --split test --start 30 --n 30 --tag fresh   # networks 30-59, never used in Phase 7R
+                                                                               # development -> results/v7r/gap/test_fresh_rows.json
 """
 from __future__ import annotations
 
@@ -173,9 +175,10 @@ def job(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="test"); ap.add_argument("--n", type=int, default=30); ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--start", type=int, default=0); ap.add_argument("--tag", default="")
     a = ap.parse_args()
     os.makedirs("results/v7r/gap", exist_ok=True)
-    cases = [(i, t0) for i in range(a.n) for t0 in (180, 450)]
+    cases = [(i, t0) for i in range(a.start, a.start + a.n) for t0 in (180, 450)]
     t1 = time.time()
     with Pool(a.workers, initializer=_init, initargs=(a.split,)) as pool:
         rows = []
@@ -183,7 +186,8 @@ def main():
             rows.append(r)
             print(time.strftime("%H:%M:%S"), r["i"], r["t0"], r.get("t"), r.get("confirmed"), {k: round(v) for k, v in r.items()
                   if isinstance(v, float) and (k.endswith("plan8") or k.endswith("exec8"))}, flush=True)
-    json.dump(rows, open(f"results/v7r/gap/{a.split}_rows.json", "w"), indent=1, default=float)
+    name = f"{a.split}_{a.tag}" if a.tag else a.split
+    json.dump(rows, open(f"results/v7r/gap/{name}_rows.json", "w"), indent=1, default=float)
     print("done", round(time.time() - t1), "s")
 
 

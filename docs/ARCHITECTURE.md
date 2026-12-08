@@ -7,7 +7,8 @@
 
 The system now has two workflows with a hard boundary between them.
 
-* **Workflow A: before disruption.** Six specialist agents investigate risk **in parallel**. The Coordinator
+* **Workflow A: before disruption.** Six specialist agents investigate risk **concurrently**: threads within one
+  LangGraph step, not separate processes. The Coordinator
   aggregates their findings and handles missing, late or contradictory evidence (one bounded follow-up round). A
   validated model computes disruption probabilities, the Risk Assessment agent writes reports, and **humans decide**
   what preparation to do. Workflow A has **no planning or execution node**. Only preparedness actions that a human
@@ -25,12 +26,12 @@ flowchart TB
     DSP -->|parallel| W1["Weather"] & W2["Logistics"] & W3["Supplier operations"] & W4["Regulatory"] & W5["Financial"] & W6["Network / dependencies"]
     W1 & W2 & W3 & W4 & W5 & W6 --> AGG["Coordinator: aggregate<br/>contradictions · missing · late · failed"]
     AGG -->|"contradictory / incomplete<br/>(one follow-up round)"| DSP
-    AGG --> FC["Forecast<br/>Phase 3 model (+ fusion only where validation chose it)"]
+    AGG --> FC["Forecast<br/>Phase 3 model (only source of probabilities)"]
     FC --> REC["Preparedness recommendations"]
-    REC --> RA["LLM Risk Assessment agent<br/>supplier reports + network summary<br/>(numbers copied, never generated)"]
+    REC --> RA["Risk Assessment agent<br/>supplier reports + network summary<br/>(template; optional guarded LLM;<br/>numbers copied, never generated)"]
     RA --> HUM(["Human decision-maker<br/>accept / reject → complete / fail"])
   end
-  HUM -->|"only COMPLETED executable actions"| PG["Preparedness gateway"] --> NET[("Actual network<br/>(simulator)")]
+  HUM -->|"only COMPLETED executable actions"| PG["Preparedness gateway<br/>(simpler checks; no signed authorisation)"] --> NET[("Actual network<br/>(simulator)")]
   subgraph B["WORKFLOW B — recovery after CONFIRMED disruption"]
     direction TB
     CF{"Confirmation agent<br/>observable, reliable evidence only"} -->|confirmed| RS["Latest observed state + diagnosis<br/>(confirmed events only)"]
@@ -45,16 +46,16 @@ flowchart TB
 
 | Workflow A agent | Kind | Information |
 |---|---|---|
-| Weather | rules + expert model | storm forecasts (probability, revisions, cancellations), regional disaster reports |
-| Logistics | rules + expert model | port-congestion forecasts, trade-risk index, lead-time deviation |
-| Supplier operations | rules + expert model | OTIF, fill variability, utilisation, quality signals, allocation notices; **buyer's own ledger** (additional) |
-| Regulatory | rules + expert model | warning letters, Form 483, CAPA, closed inspections |
-| Financial | rules + expert model | credit risk, payment stress, distress and discontinuation notices |
-| Network | rules + expert model | affected medicines, critical / single-source exposure, APIs, downstream sites; **partner / sister / region propagation** (additional) |
+| Weather | rules | storm forecasts (probability, revisions, cancellations), regional disaster reports |
+| Logistics | rules | port-congestion forecasts, trade-risk index, lead-time deviation |
+| Supplier operations | rules | OTIF, fill variability, utilisation, quality signals, allocation notices; **buyer's own ledger** (additional) |
+| Regulatory | rules | warning letters, Form 483, CAPA, closed inspections |
+| Financial | rules | credit risk, payment stress, distress and discontinuation notices |
+| Network | rules | affected medicines, critical / single-source exposure, APIs, downstream sites; **partner / sister / region propagation** (additional) |
 | Coordinator | deterministic | dispatch, aggregation, contradictions, follow-up, failures and timeouts |
-| Forecasting | validated ML | Phase 3 probabilities (7/14/30/60 d) and reliability-bin intervals; fusion only where selected on validation |
-| Risk Assessment | LLM (narrative only) + template | per-supplier reports and network summary; any number not in the facts makes it fall back to the template |
-| Preparedness | rules + human | recommendations; ledger of accepted / completed / failed / expired actions |
+| Forecasting | validated ML | Phase 3 probabilities (7/14/30/60 d) and reliability-bin intervals. The fusion model is research only (no significant gain), so it is not used |
+| Risk Assessment | template; optional LLM (narrative only) | per-supplier reports and network summary. Any number not in the facts makes the narrative fall back to the template. The reported experiments used the template only (no LLM) |
+| Preparedness | rules + (simulated) human | recommendations; ledger of accepted / completed / failed / expired actions. Its gateway has simpler deterministic checks than Workflow B and **no** signed authorisation. Not production-ready |
 
 | Workflow B agent | Kind |
 |---|---|
@@ -64,7 +65,8 @@ flowchart TB
 | Safety | per-week checks + HMAC single-use authorisation |
 | Gateway | the only path to the simulator; week-by-week levers |
 
-Code: `mapsc/agents_v2/graph_v7r.py` (graphs, runner `V7RRunner`), `specialists.py`, `fusion.py`,
+Code: `mapsc/agents_v2/graph_v7r.py` (graphs, runner `V7RRunner`), `specialists.py`, `fusion.py` (exploratory, not
+used at runtime),
 `risk_assessment_agent.py`, `preparedness.py`, `confirmation.py`, `recovery_agent.py`, `recovery_lp.py`,
 `recovery_exec.py`. Design: [`v2/PHASE7R_DESIGN.md`](v2/PHASE7R_DESIGN.md). Results: [`v2/PHASE7R_REPORT.md`](v2/PHASE7R_REPORT.md).
 
