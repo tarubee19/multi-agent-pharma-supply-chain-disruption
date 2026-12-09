@@ -18,16 +18,9 @@ The architecture was designed so that the real-data step mainly replaces the **o
 simulator's `World.observe`) and the **execution target** (today: the simulator's decision log). The agents, safety
 checks and audit trail stay the same.
 
-```mermaid
-flowchart LR
-  subgraph NOW["Today (research)"]
-    S1["Simulator observations"] --> AG1["Agents + safety"] --> X1["Simulator execution"]
-  end
-  subgraph LATER["Deployment path (future)"]
-    S2["Supplier feeds, FDA/EMA alerts,<br/>ERP inventory, orders"] --> AG2["Same agents + safety"] --> H2["Human approval"] --> X2["ERP / procurement system"]
-  end
-  NOW -.replace adapters.-> LATER
-```
+<p align="center">
+  <img src="images/08_deployment.png" alt="Deployment path" width="100%">
+</p>
 
 ## 2. Install
 

@@ -22,19 +22,9 @@ claim the absolute best decision in the real world, because any model is an appr
 
 The agents need something substantial to coordinate. So we first built the intelligence they use, then the agents.
 
-```mermaid
-flowchart TB
-  subgraph F["Foundation (Phases 1–6) ✅"]
-    P1["1 · Define what a future disruption is"] --> P2["2 · Data in which disruptions can be predicted"]
-    P2 --> P3["3 · Predict disruption probabilities"]
-    P3 --> P4["4 · Estimate possible consequences (scenarios)"]
-    P4 --> P5["5 · Optimise preparation across scenarios"]
-    P5 --> P6["6 · Re-plan as new information arrives; execute physically"]
-  end
-  P6 --> P7["7 · Multi-agent architecture: parallel risk intelligence + human preparedness,<br/>confirmed-disruption recovery ✅"]
-  P7 --> UPD["Progress update (this repository)"]
-  UPD --> P8["8 · Integration, experimental validation and research completion ⏳"]
-```
+<p align="center">
+  <img src="images/07_phases.png" alt="Project phases" width="100%">
+</p>
 
 | Phase | Contribution | Status |
 |---|---|---|

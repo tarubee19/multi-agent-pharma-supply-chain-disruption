@@ -1,0 +1,15 @@
+digraph G {
+  rankdir=LR; bgcolor="white"; nodesep=0.4; ranksep=0.5; compound=true;
+  node [fontname="Inter", fontsize=13, shape=box, style="rounded,filled", penwidth=1.6, margin="0.2,0.12", color="#5B6B7F", fillcolor="#EEF1F5"];
+  edge [fontname="Inter", fontsize=11, color="#5B6B7F", penwidth=1.6];
+  subgraph cluster_now { label="Today (research)"; fontname="Inter"; fontsize=14; style="rounded,dashed"; color="#C9A227";
+    s1 [label="Simulator\nobservations", fillcolor="#FFF3C4", color="#C9A227"];
+    a1 [label="Agents +\nsafety checks", fillcolor="#DCEBFF", color="#2F6FD6"];
+    x1 [label="Simulator\nexecution", fillcolor="#FFF3C4", color="#C9A227"]; s1->a1->x1; }
+  subgraph cluster_next { label="Deployment path (future)"; fontname="Inter"; fontsize=14; style="rounded,dashed"; color="#2E9E57";
+    s2 [label="Supplier feeds, FDA / EMA alerts,\nERP inventory and orders", fillcolor="#FFF3C4", color="#C9A227"];
+    a2 [label="Same agents +\nsafety checks", fillcolor="#DCEBFF", color="#2F6FD6"];
+    h2 [label="Human\napproval", fillcolor="#DDF5E3", color="#2E9E57"];
+    x2 [label="ERP / procurement\nsystem", fillcolor="#FFF3C4", color="#C9A227"]; s2->a2->h2->x2; }
+  x1 -> s2 [style=dashed, label="replace the adapters", ltail=cluster_now, lhead=cluster_next];
+}

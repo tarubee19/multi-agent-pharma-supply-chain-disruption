@@ -1,0 +1,17 @@
+digraph G {
+rankdir=LR;
+graph [fontname="Inter", fontsize=14, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=0.65, splines=true, compound=true];
+node [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, margin="0.2,0.12", penwidth=1.5, fillcolor="#EEF1F5", color="#5B6B7F", fontcolor="#1F2933"];
+edge [fontname="Inter", fontsize=10, color="#5B6B7F", fontcolor="#3E4C59", penwidth=1.4, arrowsize=0.8];
+node [fillcolor="#DDF5E3", color="#2E9E57"];
+V1 [label="Baseline\nPIML paper\nreproduction"];
+P1 [label="Phase 1\nFuture-disruption\nlabels"];
+P2 [label="Phase 2\nData with\nleading signals"];
+P3 [label="Phase 3\nRisk forecasting"];
+P4 [label="Phase 4\nScenario\ngeneration"];
+P5 [label="Phase 5\nStochastic\noptimisation"];
+P6 [label="Phase 6\nClosed-loop\nrecovery"];
+P7 [label="Phase 7\nTwo-workflow\nmulti-agent system"];
+P8 [label="Phase 8 · in progress\nIntegrated\nevaluation", fillcolor="#FFF3C4", color="#C9A227", style="rounded,filled,dashed"];
+V1 -> P1 -> P2 -> P3 -> P4 -> P5 -> P6 -> P7 -> P8;
+}

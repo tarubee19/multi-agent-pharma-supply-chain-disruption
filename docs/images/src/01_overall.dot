@@ -1,0 +1,42 @@
+digraph G {
+rankdir=TB;
+
+graph [fontname="Inter", fontsize=14, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=0.65, splines=true, compound=true];
+node [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, margin="0.2,0.12", penwidth=1.5, fillcolor="#EEF1F5", color="#5B6B7F", fontcolor="#1F2933"];
+edge [fontname="Inter", fontsize=10, color="#5B6B7F", fontcolor="#3E4C59", penwidth=1.4, arrowsize=0.8];
+
+NETIN [label="Pharmaceutical supply network (physics simulator)\nobservations available as of today", shape=cylinder, fillcolor="#FFF3C4", color="#C9A227"];
+NETOUT [label="Supply network\nchanges applied; the cycle repeats next week", shape=cylinder, fillcolor="#FFF3C4", color="#C9A227"];
+
+subgraph cluster_A { label="WORKFLOW A  ·  Proactive risk intelligence (every week)"; labeljust=l; style="rounded,filled"; fillcolor="#F3F8FF"; color="#2F6FD6"; penwidth=2; fontsize=14; fontcolor="#1D4FA3";
+  subgraph cluster_ev { label="Specialist evidence path"; style="rounded,filled"; fillcolor="#FFFFFF"; color="#9AA5B1"; fontsize=12;
+    COORD [label="Coordinator (dispatch)"];
+    SPEC  [label="6 specialist agents\nrun concurrently (rule-based)"];
+    AGG   [label="Evidence aggregation\ncontradictions · missing · late · failed"];
+  }
+  subgraph cluster_ml { label="ML forecasting path"; style="rounded,filled"; fillcolor="#FFFFFF"; color="#9AA5B1"; fontsize=12;
+    FEAT  [label="Phase 3 as-of features"];
+    MODEL [label="Validated Phase 3 models\nP(disruption) at 7 / 14 / 30 / 60 days\n+ model uncertainty", fillcolor="#DCEBFF", color="#2F6FD6"];
+  }
+  RISK  [label="Risk assessment & reporting\n(templates; optional guarded LLM rewrite)", fillcolor="#EFE3FF", color="#7A4FD6"];
+  HUMAN [label="Human decision-maker\naccept / reject recommendations", fillcolor="#DDF5E3", color="#2E9E57"];
+  PG [label="Preparedness gateway\n(only completed, executable actions)", fillcolor="#FFE0E0", color="#D64545"];
+}
+
+subgraph cluster_B { label="WORKFLOW B  ·  Recovery after a CONFIRMED disruption"; labeljust=l; style="rounded,filled"; fillcolor="#FFF8EF"; color="#D9822B"; penwidth=2; fontsize=14; fontcolor="#A5610F";
+  CONF [label="Confirmation\n(observable evidence only)"];
+  STATE[label="Latest observed state\n+ diagnosis of the confirmed event"];
+  LP   [label="Network-wide recovery optimiser\n(linear programme)", fillcolor="#FFE0BF", color="#D9822B"];
+  CHK  [label="Compliance + safety checks\nsigned single-use authorisation", fillcolor="#FFE0E0", color="#D64545"];
+  GATE [label="Execution gateway\n(order split + stock level, weekly)"];
+}
+
+NETIN -> COORD; NETIN -> FEAT; NETIN -> CONF;
+COORD -> SPEC -> AGG;
+FEAT -> MODEL;
+AGG -> RISK [label=" evidence context"];
+MODEL -> RISK [label=" probabilities", color="#2F6FD6", fontcolor="#2F6FD6"];
+RISK -> HUMAN -> PG;
+CONF -> STATE -> LP -> CHK -> GATE;
+PG -> NETOUT; GATE -> NETOUT;
+}

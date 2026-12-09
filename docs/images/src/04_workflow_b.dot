@@ -1,0 +1,25 @@
+digraph G {
+rankdir=TB;
+
+graph [fontname="Inter", fontsize=14, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=0.65, splines=true, compound=true];
+node [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, margin="0.2,0.12", penwidth=1.5, fillcolor="#EEF1F5", color="#5B6B7F", fontcolor="#1F2933"];
+edge [fontname="Inter", fontsize=10, color="#5B6B7F", fontcolor="#3E4C59", penwidth=1.4, arrowsize=0.8];
+
+CONF [label="1 · Confirmation\nauthoritative report (confidence ≥ 0.9),\nor 2 independent reports within 30 days,\nor an observed line stop"];
+STATE[label="2 · State and diagnosis\nlatest observed inventory, orders, line status;\ncapacity loss and residual duration\nof the confirmed events"];
+LP   [label="3 · Recovery optimiser\nnetwork-wide linear programme,\n12-week plan, all medicines\nand suppliers jointly", fillcolor="#FFE0BF", color="#D9822B"];
+COMP [label="4 · Compliance\ndeterministic rules R1–R4\nchecked on every week", fillcolor="#FFE0E0", color="#D64545"];
+SAFE [label="5 · Safety checks\nper-week validation +\nsigned single-use authorisation", fillcolor="#FFE0E0", color="#D64545"];
+GATE [label="6 · Execution gateway\norder split + stock level\nfor the authorised week"];
+SIM  [label="Supply network\n(simulator physics)", shape=cylinder, fillcolor="#FFF3C4", color="#C9A227"];
+NO   [label="Nothing confirmed:\nend of cycle", fillcolor="#FFFFFF", color="#9AA5B1"];
+{rank=same; CONF; STATE; LP}
+{rank=same; COMP; SAFE; GATE}
+CONF -> STATE [label=" confirmed"];
+STATE -> LP;
+LP -> COMP;
+COMP -> SAFE -> GATE;
+GATE -> SIM;
+CONF -> NO [style=dashed, label=" none"];
+SIM -> CONF [style=dashed, constraint=false, label=" next week:\n re-observe\n and re-plan"];
+}

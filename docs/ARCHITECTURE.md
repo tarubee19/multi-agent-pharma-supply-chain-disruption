@@ -35,33 +35,9 @@ The system has two workflows with a hard boundary between them.
   * The plan passes compliance, safety and an authorised gateway, and is executed week by week through the
     simulator's own physics.
 
-```mermaid
-flowchart TB
-  subgraph A["WORKFLOW A — proactive risk intelligence (every week)"]
-    direction TB
-    IN["Intake: as-of features, due human actions"] --> DSP{"Coordinator: dispatch"}
-    DSP -->|parallel| W1["Weather"] & W2["Logistics"] & W3["Supplier operations"] & W4["Regulatory"] & W5["Financial"] & W6["Network / dependencies"]
-    W1 & W2 & W3 & W4 & W5 & W6 --> AGG["Coordinator: aggregate<br/>contradictions · missing · late · failed"]
-    AGG -->|"contradictory / incomplete<br/>(one follow-up round)"| DSP
-    IN -->|"ML path: as-of features only"| FC["Forecast<br/>Phase 3 model (only source of probabilities)"]
-    FC -->|probabilities| REC["Preparedness recommendations"]
-    AGG -->|"evidence path: findings summary"| REC
-    AGG -->|"evidence context"| RA
-    REC --> RA["Risk Assessment agent<br/>supplier reports + network summary<br/>(template; optional guarded LLM;<br/>numbers copied, never generated)"]
-    RA --> HUM(["Human decision-maker<br/>accept / reject → complete / fail"])
-  end
-  HUM -->|"only COMPLETED executable actions"| PG["Preparedness gateway<br/>(simpler checks; no signed authorisation)"] --> NET[("Actual network<br/>(simulator)")]
-  subgraph B["WORKFLOW B — recovery after CONFIRMED disruption"]
-    direction TB
-    CF{"Confirmation agent<br/>observable, reliable evidence only"} -->|confirmed| RS["Latest observed state + diagnosis<br/>(confirmed events only)"]
-    RS --> LP["Recovery LP (network-wide, Phase 5 costs,<br/>physical corrections C1–C10)"]
-    LP --> CMP["Compliance (deterministic)"] --> SAF["Safety + single-use authorisation"] --> GW["Execution gateway"]
-  end
-  NET -->|"observations as of today"| IN
-  NET --> CF
-  GW -->|"week-by-week levers: order split + stock level"| NET
-  FC -.->|"NO path: a prediction never starts recovery"| CF
-```
+<p align="center">
+  <img src="images/01_overall.png" alt="Complete architecture" width="100%">
+</p>
 
 In Workflow A, the **ML forecasting path** (as-of features → Phase 3 model → probabilities) and the **specialist
 evidence path** (findings → Coordinator aggregation → evidence context) are separate. They meet only in the
@@ -72,22 +48,9 @@ disruption is confirmed. While a confirmed disruption is active, it re-plans eve
 
 ## 2. Workflow A: proactive risk intelligence
 
-```mermaid
-flowchart LR
-  I["intake<br/>build_features (as-of)<br/>complete / fail due actions"] --> D{"dispatch"}
-  D -->|Send| S1["weather"] & S2["logistics"] & S3["operations"] & S4["regulatory"] & S5["financial"] & S6["network"]
-  S1 & S2 & S3 & S4 & S5 & S6 --> G["aggregate<br/>specialists.aggregate"]
-  G -->|"follow-up needed and round = 1"| D
-  G -.->|"execution order only"| F
-  I ==>|"as-of features"| F["forecast<br/>RiskForecaster (Phase 3)<br/>+ reliability-bin interval"]
-  F ==>|probabilities| R["recommend<br/>PreparednessAgent"]
-  G ==>|"evidence summary"| R
-  R --> T["risk_assessment<br/>RiskAssessmentAgent"]
-  G ==>|"findings"| T
-  F ==>|"probabilities + intervals"| T
-  T --> H["human<br/>simulated policy: none / high_risk / all"]
-  H --> E(["end of Workflow A"])
-```
+<p align="center">
+  <img src="images/02_workflow_a.png" alt="Workflow A" width="100%">
+</p>
 
 Thick arrows show data; the dotted arrow shows that LangGraph runs `forecast` after `aggregate`, without passing it the
 findings.
@@ -107,21 +70,9 @@ findings.
 
 ## 3. Coordinator fan-out / fan-in
 
-```mermaid
-flowchart TB
-  D{"Coordinator: dispatch<br/>one SpecialistTask per registered specialist"}
-  D -->|"Send(task)"| T1["thread 1: Weather"]
-  D -->|"Send(task)"| T2["thread 2: Logistics"]
-  D -->|"Send(task)"| T3["thread 3: Operations"]
-  D -->|"Send(task)"| T4["thread 4: Regulatory"]
-  D -->|"Send(task)"| T5["thread 5: Financial"]
-  D -->|"Send(task)"| T6["thread 6: Network"]
-  T1 & T2 & T3 & T4 & T5 & T6 -->|"SpecialistFinding<br/>(ok / failed / timeout)"| L[["findings: list reducer<br/>(append-only; no overwrite)"]]
-  L --> A["Coordinator: aggregate → EvidenceSummary<br/>per node: flags, reliability, staleness,<br/>missing signals, contradictions, failures"]
-  A --> Q{"node flagged *elevated* AND<br/>contradictory / stale / failed evidence<br/>AND round = 1?"}
-  Q -->|yes| D2["follow-up round 2<br/>365-day look-back, flagged nodes only"] --> L
-  Q -->|no| OUT["to forecast"]
-```
+<p align="center">
+  <img src="images/03_coordinator.png" alt="Coordinator fan-out and fan-in" width="100%">
+</p>
 
 * Each specialist runs under a deadline. A failure or timeout is recorded as a finding and is never silently dropped.
 * Communication is hub-and-spoke: there is no peer-to-peer channel between specialists.
@@ -135,19 +86,9 @@ flowchart TB
 
 ## 4. Workflow B: confirmed-disruption recovery
 
-```mermaid
-flowchart LR
-  C{"confirm<br/>ConfirmationAgent"} -->|"no confirmed, active disruption"| X(["end"])
-  C -->|confirmed| P["recovery_plan<br/>build_state + diagnose (confirmed nodes)<br/>recovery_lp.plan (12 weeks)"]
-  P -->|solver failure| AU["audit"]
-  P --> CM{"compliance<br/>R1–R4 on every week"}
-  CM -->|reject| AU
-  CM --> SF{"safety<br/>validate_recovery (per week)<br/>+ HMAC single-use authorisation"}
-  SF -->|reject| AU
-  SF --> GW["execute<br/>RecoveryGateway.commit_recovery"]
-  GW --> AU
-  GW --> W[("simulator: RecoveryPolicy<br/>order shares + stock level")]
-```
+<p align="center">
+  <img src="images/04_workflow_b.png" alt="Workflow B" width="100%">
+</p>
 
 **Confirmation rules (observable evidence only).** A disruption is confirmed by any one of:
 
@@ -167,43 +108,9 @@ Rumours, forecasts and model probabilities never confirm.
 
 ## 5. Data and decision flow: where ML, LLM, optimisation and humans act
 
-```mermaid
-flowchart TB
-  subgraph DATA["Observable data (as-of filtered; hidden simulator fields never reachable)"]
-    SIG["numeric signals + alerts<br/>(regulatory, news, weather, credit, ports)"]
-    LED["buyer's own orders, receipts,<br/>inventory, line status"]
-    NETS["network structure"]
-  end
-  subgraph RULES["Deterministic rules"]
-    SPC["6 specialists + Coordinator"]
-    CNF["Confirmation agent"]
-    CMP["Compliance R1–R4"]
-    SAF["Safety + HMAC authorisation"]
-  end
-  subgraph ML["Machine learning (validated)"]
-    P3["Phase 3 RiskForecaster<br/>P(disruption) 7/14/30/60 d"]
-    DIAG["Phase 6 diagnosis<br/>PIML loss + survival duration"]
-  end
-  subgraph LLM["LLM (intended role: explanation; optional)"]
-    NAR["report rewrite<br/>rejected if it adds any number<br/>(not invoked in experiments)"]
-  end
-  subgraph OPT["Optimisation"]
-    RLP["Recovery LP (HiGHS)"]
-  end
-  subgraph HUMAN["Humans (simulated in experiments)"]
-    DEC["accept / reject preparedness"]
-  end
-  SIG & LED & NETS --> SPC
-  SIG & LED & NETS --> P3
-  SPC -->|"evidence reliability,<br/>contradictions (shown, not fused)"| REP["Risk reports"]
-  P3 -->|"probability + model uncertainty"| REP
-  REP --> NAR --> DEC
-  REP --> DEC
-  DEC -->|"completed actions"| WORLD[("Network")]
-  SIG & LED --> CNF
-  CNF -->|confirmed events| DIAG --> RLP --> CMP --> SAF --> WORLD
-  WORLD --> SIG & LED
-```
+<p align="center">
+  <img src="images/05_dataflow.png" alt="Data and decision flow" width="100%">
+</p>
 
 * **ML produces numbers:**
   * the disruption probabilities (Phase 3);

@@ -1,0 +1,13 @@
+digraph G {
+rankdir=LR;
+graph [fontname="Inter", fontsize=14, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=0.65, splines=true, compound=true];
+node [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, margin="0.2,0.12", penwidth=1.5, fillcolor="#EEF1F5", color="#5B6B7F", fontcolor="#1F2933"];
+edge [fontname="Inter", fontsize=10, color="#5B6B7F", fontcolor="#3E4C59", penwidth=1.4, arrowsize=0.8];
+A1 [label="API supplier 1\n(active ingredient)", fillcolor="#FFF3C4", color="#C9A227"];
+A2 [label="API supplier 2", fillcolor="#FFF3C4", color="#C9A227"];
+M1 [label="Manufacturer A"]; M2 [label="Manufacturer B"];
+P1 [label="Medicine 1", fillcolor="#DCEBFF", color="#2F6FD6"];
+P2 [label="Medicine 2\n(critical)", fillcolor="#FFE0E0", color="#D64545"];
+H  [label="Buyer\nhospitals / distributor", fillcolor="#DDF5E3", color="#2E9E57"];
+A1 -> M1; A1 -> M2; A2 -> M2; M1 -> P1; M2 -> P1; M2 -> P2; P1 -> H; P2 -> H;
+}

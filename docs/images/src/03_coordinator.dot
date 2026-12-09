@@ -1,0 +1,22 @@
+digraph G {
+rankdir=LR; ordering=out;
+graph [fontname="Inter", fontsize=14, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=0.65, splines=true, compound=true];
+node [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, margin="0.2,0.12", penwidth=1.5, fillcolor="#EEF1F5", color="#5B6B7F", fontcolor="#1F2933"];
+edge [fontname="Inter", fontsize=10, color="#5B6B7F", fontcolor="#3E4C59", penwidth=1.4, arrowsize=0.8];
+DISP [label="Coordinator: dispatch\none task per specialist", shape=hexagon, fillcolor="#E4E7EB"];
+subgraph cluster_t { label="Fan-out  ·  concurrent threads, each under a deadline"; style="rounded,filled"; fillcolor="#F5F7FA"; color="#9AA5B1"; fontsize=12;
+  T1 [label="Weather"]; T2 [label="Logistics"]; T3 [label="Supplier operations"]; T4 [label="Regulatory"]; T5 [label="Financial"]; T6 [label="Network"];
+}
+RED [label="Findings list\n(append-only reducer)\nstatus: ok / failed / timeout", shape=folder, fillcolor="#FFF3C4", color="#C9A227"];
+AGG [label="Coordinator: aggregate\nper-node flags, reliability,\nstaleness, missing signals,\ncontradictions, failures", shape=hexagon, fillcolor="#E4E7EB"];
+Q   [label="Flagged node with\ncontradictory, stale\nor failed evidence?\n(round 1 only)", shape=diamond, fillcolor="#FFFFFF", margin="0.05,0.05"];
+F2  [label="Follow-up round 2\n365-day look-back,\nflagged nodes only"];
+OUT [label="Evidence summary\n→ risk assessment\n& recommendations", fillcolor="#DDF5E3", color="#2E9E57"];
+DISP -> T1; DISP -> T2; DISP -> T3; DISP -> T4; DISP -> T5; DISP -> T6;
+T1 -> RED; T2 -> RED; T3 -> RED; T4 -> RED; T5 -> RED; T6 -> RED;
+RED -> AGG [label="fan-in"];
+AGG -> Q;
+Q -> F2 [label="yes"];
+F2 -> RED [style=dashed, constraint=false];
+Q -> OUT [label="no"];
+}

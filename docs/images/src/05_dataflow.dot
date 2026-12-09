@@ -1,0 +1,32 @@
+digraph G {
+rankdir=TB;
+
+graph [fontname="Inter", fontsize=14, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=0.65, splines=true, compound=true];
+node [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, margin="0.2,0.12", penwidth=1.5, fillcolor="#EEF1F5", color="#5B6B7F", fontcolor="#1F2933"];
+edge [fontname="Inter", fontsize=10, color="#5B6B7F", fontcolor="#3E4C59", penwidth=1.4, arrowsize=0.8];
+
+DATA [label="Observable data   (as-of filtered; hidden simulator fields are never reachable)\nsignals and alerts  ·  the buyer's own orders, receipts and inventory  ·  network structure", fillcolor="#FFF3C4", color="#C9A227"];
+NET  [label="Supply network (simulator)", shape=cylinder, fillcolor="#FFF3C4", color="#C9A227"];
+
+subgraph cluster_A { label="WORKFLOW A  ·  before a disruption"; labeljust=l; labelloc=b; style="rounded,filled"; fillcolor="#F3F8FF"; color="#2F6FD6"; penwidth=2; fontsize=14; fontcolor="#1D4FA3";
+  SPC [label="6 specialists + Coordinator\nevidence, reliability, contradictions\n(deterministic rules)"];
+  P3  [label="Phase 3 forecaster\nP(disruption) at 7 / 14 / 30 / 60 days\n+ model uncertainty (ML)", fillcolor="#DCEBFF", color="#2F6FD6"];
+  REP [label="Risk reports\nprobabilities + evidence context"];
+  NAR [label="Narrative rewrite\nintended role: explanation\nnumbers copied, never generated", fillcolor="#EFE3FF", color="#7A4FD6", style="rounded,filled,dashed"];
+  HUM [label="Human decision-maker\naccept / reject preparedness actions", fillcolor="#DDF5E3", color="#2E9E57"];
+}
+subgraph cluster_B { label="WORKFLOW B  ·  after a confirmed disruption"; labeljust=l; labelloc=b; style="rounded,filled"; fillcolor="#FFF8EF"; color="#D9822B"; penwidth=2; fontsize=14; fontcolor="#A5610F";
+  CNF [label="Confirmation agent\nobservable evidence only\n(deterministic rules)"];
+  DG  [label="Diagnosis\ncapacity loss + residual duration\nof confirmed events (ML)", fillcolor="#DCEBFF", color="#2F6FD6"];
+  RLP [label="Recovery LP\nnetwork-wide optimisation (HiGHS)", fillcolor="#FFE0BF", color="#D9822B"];
+  CMP [label="Compliance + safety + authorisation\n(deterministic rules)", fillcolor="#FFE0E0", color="#D64545"];
+}
+LEG [shape=plaintext, style="", label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="6" CELLPADDING="6">
+<TR><TD BGCOLOR="#EEF1F5" COLOR="#5B6B7F">Rules</TD><TD BGCOLOR="#DCEBFF" COLOR="#2F6FD6">Machine learning</TD><TD BGCOLOR="#EFE3FF" COLOR="#7A4FD6">LLM (optional)</TD><TD BGCOLOR="#FFE0BF" COLOR="#D9822B">Optimisation</TD><TD BGCOLOR="#DDF5E3" COLOR="#2E9E57">Human</TD><TD BGCOLOR="#FFE0E0" COLOR="#D64545">Safety gate</TD></TR></TABLE>>];
+DATA -> SPC; DATA -> P3; DATA -> CNF;
+SPC -> REP [label=" evidence"]; P3 -> REP [label=" probabilities", color="#2F6FD6", fontcolor="#2F6FD6"];
+REP -> NAR [style=dashed]; REP -> HUM; NAR -> HUM [style=dashed];
+CNF -> DG [label=" confirmed events"]; DG -> RLP; RLP -> CMP;
+HUM -> NET [label=" completed actions only"]; CMP -> NET [label=" authorised weekly levers"];
+NET -> LEG [style=invis];
+}

@@ -1,0 +1,33 @@
+digraph G {
+rankdir=LR; ordering=out;
+graph [fontname="Inter", fontsize=14, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=0.65, splines=true, compound=true];
+node [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, margin="0.2,0.12", penwidth=1.5, fillcolor="#EEF1F5", color="#5B6B7F", fontcolor="#1F2933"];
+edge [fontname="Inter", fontsize=10, color="#5B6B7F", fontcolor="#3E4C59", penwidth=1.4, arrowsize=0.8];
+INTAKE [label="Intake\nbuild as-of features\ncomplete due human actions"];
+DISP   [label="Coordinator\ndispatch", shape=hexagon, fillcolor="#E4E7EB"];
+SPEC [shape=plain, style="", label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="5" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#F5F7FA" COLOR="#9AA5B1">
+<TR><TD BORDER="0"><B>Six specialists (concurrent)</B></TD></TR>
+<TR><TD BGCOLOR="#EEF1F5" COLOR="#5B6B7F">Weather</TD></TR>
+<TR><TD BGCOLOR="#EEF1F5" COLOR="#5B6B7F">Logistics</TD></TR>
+<TR><TD BGCOLOR="#EEF1F5" COLOR="#5B6B7F">Supplier operations</TD></TR>
+<TR><TD BGCOLOR="#EEF1F5" COLOR="#5B6B7F">Regulatory</TD></TR>
+<TR><TD BGCOLOR="#EEF1F5" COLOR="#5B6B7F">Financial</TD></TR>
+<TR><TD BGCOLOR="#EEF1F5" COLOR="#5B6B7F">Network / dependencies</TD></TR></TABLE>>];
+AGG [label="Coordinator\naggregate\nevidence summary", shape=hexagon, fillcolor="#E4E7EB"];
+FC  [label="Forecast\nPhase 3 models\nP(disruption) + interval", fillcolor="#DCEBFF", color="#2F6FD6"];
+REC [label="Preparedness\nrecommendations"];
+RPT [label="Risk assessment\nper-supplier reports\n+ network summary", fillcolor="#EFE3FF", color="#7A4FD6"];
+HUM [label="Human decision\naccept / reject", fillcolor="#DDF5E3", color="#2E9E57"];
+INTAKE -> DISP;
+DISP -> SPEC [label=" one task per
+ specialist"];
+SPEC -> AGG [label=" findings"];
+AGG -> DISP [label="one follow-up round\n(flagged nodes with\ncontradictory / stale / failed evidence)", style=dashed, constraint=false];
+INTAKE -> FC [label="as-of features only", color="#2F6FD6", fontcolor="#2F6FD6", constraint=false];
+FC -> REC [label="probabilities", color="#2F6FD6", fontcolor="#2F6FD6"];
+AGG -> REC [label="evidence summary"];
+REC -> RPT;
+FC -> RPT [label="probabilities +\nintervals", color="#2F6FD6", fontcolor="#2F6FD6"];
+AGG -> RPT [label="findings,\ncontradictions"];
+RPT -> HUM;
+}
