@@ -1,0 +1,40 @@
+{
+ "target_arm": "mapsc_prep_high_risk",
+ "target_spend": 21696267.286724556,
+ "tolerance": 0.005,
+ "cases": "val 30-59 x t0 {180, 450}",
+ "controls": {
+  "buffer_uniform": {
+   "k": 1.147,
+   "spend": 21693496.08107642,
+   "matched": true,
+   "relative_gap": -0.0001277273003468249,
+   "probes": [
+    {
+     "k": 1.2,
+     "spend": 22070907.823365424
+    },
+    {
+     "k": 1.147,
+     "spend": 21693496.08107642
+    }
+   ]
+  },
+  "buffer_critical": {
+   "k": 1.17,
+   "spend": 21686293.21508054,
+   "matched": true,
+   "relative_gap": -0.00045971371536879246,
+   "probes": [
+    {
+     "k": 1.2,
+     "spend": 21882514.75429335
+    },
+    {
+     "k": 1.17,
+     "spend": 21686293.21508054
+    }
+   ]
+  }
+ }
+}

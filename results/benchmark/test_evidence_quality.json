@@ -1,0 +1,32 @@
+{
+ "traceability": {
+  "networks": 60,
+  "alert_items": 74977,
+  "alert_items_with_resolvable_id_and_correct_time": 74977,
+  "signal_items": 33108,
+  "signal_items_with_correct_observation_time": 1494,
+  "signal_items_with_record_level_id": 0,
+  "other_items_without_source_record": 1558
+ },
+ "injected_missing": {
+  "cases": 30,
+  "flagged_in_specialist_finding": 30,
+  "flagged_in_final_summary": 30,
+  "already_flagged_without_injection": 0
+ },
+ "injected_contradiction": {
+  "cases": 24,
+  "flagged_in_specialist_finding": 24,
+  "flagged_in_final_summary": 23,
+  "followed_up": 11
+ },
+ "explanation_grounding": {
+  "reports": 45,
+  "probabilities_equal_model": 45,
+  "template_narrative_passes_guard": 27,
+  "evidence_ids_resolve": 45,
+  "guard_failures_from_range_upper_bound": 12,
+  "interval_values": 180,
+  "interval_contains_probability": 87
+ }
+}

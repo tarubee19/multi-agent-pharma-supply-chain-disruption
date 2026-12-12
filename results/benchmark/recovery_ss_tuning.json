@@ -1,0 +1,75 @@
+{
+ "selected": {
+  "s": 1.1,
+  "S": 3.0,
+  "kappa": 3.0
+ },
+ "networks": "val 130-149",
+ "rule": "baseline tuning: fewest critical, then total unmet units, then cost",
+ "grid": [
+  {
+   "ss_s": 0.9,
+   "ss_S": 1.5,
+   "ss_kappa": 1.5,
+   "unmet_critical": 1998153.7644284018,
+   "unmet_total": 4945288.121512726,
+   "economic_cost": 556143600.9145263
+  },
+  {
+   "ss_s": 0.9,
+   "ss_S": 1.5,
+   "ss_kappa": 3.0,
+   "unmet_critical": 2001465.0930796084,
+   "unmet_total": 4792840.615003721,
+   "economic_cost": 558456375.1243151
+  },
+  {
+   "ss_s": 0.9,
+   "ss_S": 3.0,
+   "ss_kappa": 1.5,
+   "unmet_critical": 1998157.745241161,
+   "unmet_total": 4976520.023299582,
+   "economic_cost": 556938721.1926469
+  },
+  {
+   "ss_s": 0.9,
+   "ss_S": 3.0,
+   "ss_kappa": 3.0,
+   "unmet_critical": 2001472.2385280882,
+   "unmet_total": 4738929.954264586,
+   "economic_cost": 559236897.4725718
+  },
+  {
+   "ss_s": 1.1,
+   "ss_S": 1.5,
+   "ss_kappa": 1.5,
+   "unmet_critical": 1939326.2938467476,
+   "unmet_total": 4740140.69179128,
+   "economic_cost": 561200696.8760413
+  },
+  {
+   "ss_s": 1.1,
+   "ss_S": 1.5,
+   "ss_kappa": 3.0,
+   "unmet_critical": 1965553.2775617035,
+   "unmet_total": 4538049.815843768,
+   "economic_cost": 563581159.747123
+  },
+  {
+   "ss_s": 1.1,
+   "ss_S": 3.0,
+   "ss_kappa": 1.5,
+   "unmet_critical": 1902832.7055026842,
+   "unmet_total": 4673504.588599659,
+   "economic_cost": 566029576.9655445
+  },
+  {
+   "ss_s": 1.1,
+   "ss_S": 3.0,
+   "ss_kappa": 3.0,
+   "unmet_critical": 1892896.9820051037,
+   "unmet_total": 4404492.778306577,
+   "economic_cost": 569923682.1507664
+  }
+ ]
+}

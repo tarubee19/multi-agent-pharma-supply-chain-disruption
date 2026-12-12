@@ -1,0 +1,635 @@
+experiment,method,metric,value,n,comparator,paired_diff,ci_low,ci_high,p,note
+forecasting,phase3,H7_auroc,0.7230938169055406,231732.0,,,0.7096783501217059,0.7369156793010909,,network-cluster bootstrap
+forecasting,phase3,H7_auprc,0.11360365001183273,231732.0,,,0.09324199276068663,0.139344698926915,,network-cluster bootstrap
+forecasting,phase3,H7_log_loss,0.039046608740165134,231732.0,,,0.03677488890524226,0.041288279948933256,,network-cluster bootstrap
+forecasting,phase3,H7_brier,0.006947141594889818,231732.0,,,0.006476451577766167,0.007421963495750782,,network-cluster bootstrap
+forecasting,phase3,H7_ece_q15,0.0004529345161966657,231732.0,,,,,,
+forecasting,phase3,H7_ece_u10,0.00021367315419738148,231732.0,,,,,,
+forecasting,phase3,H7_cal_intercept,0.01161765222205581,231732.0,,,,,,
+forecasting,phase3,H7_cal_slope,1.024696588650929,231732.0,,,,,,
+forecasting,phase3,H7_mean_p,0.007389232086104199,231732.0,,,,,,
+forecasting,phase3,H7_warning_precision,0.04479157676706654,231732.0,,,,,,
+forecasting,phase3,H7_warning_recall,0.29982668977469673,231732.0,,,,,,
+forecasting,phase3,H7_lead_warned_any,0.4195583596214511,1585.0,,,,,,
+forecasting,phase3,H7_lead_warned_ge7d,0.3217665615141956,1585.0,,,,,,
+forecasting,phase3,H7_lead_warned_ge14d,0.2694006309148265,1585.0,,,,,,
+forecasting,phase3,H7_lead_warned_ge30d,0.20630914826498423,1585.0,,,,,,
+forecasting,phase3,H7_lead_warned_ge60d,0.02145110410094637,1585.0,,,,,,
+forecasting,phase3,H7_lead_median_lead_if_warned,29.0,1585.0,,,,,,
+forecasting,logistic_l2,H7_auroc,0.7230993929494156,231732.0,,,0.7097028566338618,0.73691493738221,,network-cluster bootstrap
+forecasting,logistic_l2,H7_auprc,0.11348424964634729,231732.0,,,0.09317194892506538,0.13915494868058362,,network-cluster bootstrap
+forecasting,logistic_l2,H7_log_loss,0.03904820050050388,231732.0,,,0.036776253191256686,0.041291202645461766,,network-cluster bootstrap
+forecasting,logistic_l2,H7_brier,0.006947810555332117,231732.0,,,0.006476686707395329,0.0074226210621674595,,network-cluster bootstrap
+forecasting,logistic_l2,H7_ece_q15,0.0004591968650653363,231732.0,,,,,,
+forecasting,logistic_l2,H7_ece_u10,0.00022079380169554456,231732.0,,,,,,
+forecasting,logistic_l2,H7_cal_intercept,0.011207342613177716,231732.0,,,,,,
+forecasting,logistic_l2,H7_cal_slope,1.0247220993041992,231732.0,,,,,,
+forecasting,logistic_l2,H7_mean_p,0.007392046973109245,231732.0,,,,,,
+forecasting,logistic_l2,H7_warning_precision,0.04479157676706654,231732.0,,,,,,
+forecasting,logistic_l2,H7_warning_recall,0.29982668977469673,231732.0,,,,,,
+forecasting,logistic_l2,H7_lead_warned_any,0.4195583596214511,1585.0,,,,,,
+forecasting,logistic_l2,H7_lead_warned_ge7d,0.3217665615141956,1585.0,,,,,,
+forecasting,logistic_l2,H7_lead_warned_ge14d,0.26876971608832806,1585.0,,,,,,
+forecasting,logistic_l2,H7_lead_warned_ge30d,0.20630914826498423,1585.0,,,,,,
+forecasting,logistic_l2,H7_lead_warned_ge60d,0.02082018927444795,1585.0,,,,,,
+forecasting,logistic_l2,H7_lead_median_lead_if_warned,29.0,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H7_auroc,0.7056957600297374,231732.0,,,0.6915227829984745,0.721657652724994,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H7_auprc,0.11295739096530376,231732.0,,,0.0914434738311925,0.13809885183247572,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H7_log_loss,0.03945462260356748,231732.0,,,0.03709081694392875,0.041826333336367816,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H7_brier,0.006949162408729114,231732.0,,,0.0064763254416477555,0.007415217461437831,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H7_ece_q15,0.0009813533754496526,231732.0,,,,,,
+forecasting,gbdt_lightgbm,H7_ece_u10,0.0010586696843326267,231732.0,,,,,,
+forecasting,gbdt_lightgbm,H7_cal_intercept,0.15052699277564519,231732.0,,,,,,
+forecasting,gbdt_lightgbm,H7_cal_slope,0.9758289653390968,231732.0,,,,,,
+forecasting,gbdt_lightgbm,H7_mean_p,0.006488482469405611,231732.0,,,,,,
+forecasting,gbdt_lightgbm,H7_warning_precision,0.04211616466729956,231732.0,,,,,,
+forecasting,gbdt_lightgbm,H7_warning_recall,0.28191796649335643,231732.0,,,,,,
+forecasting,gbdt_lightgbm,H7_lead_warned_any,0.4788643533123028,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H7_lead_warned_ge7d,0.38233438485804416,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H7_lead_warned_ge14d,0.3299684542586751,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H7_lead_warned_ge30d,0.25362776025236594,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H7_lead_warned_ge60d,0.017665615141955835,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H7_lead_median_lead_if_warned,32.0,1585.0,,,,,,
+forecasting,gru,H7_auroc,0.7395248659544797,231732.0,,,0.7257211141135665,0.7532157939354959,,network-cluster bootstrap
+forecasting,gru,H7_auprc,0.09322444241706151,231732.0,,,0.07587429901272169,0.1176667937122654,,network-cluster bootstrap
+forecasting,gru,H7_log_loss,0.03881853780927596,231732.0,,,0.03653864946253531,0.041066118845540456,,network-cluster bootstrap
+forecasting,gru,H7_brier,0.007061460859012796,231732.0,,,0.006579451436878842,0.0075486777007182804,,network-cluster bootstrap
+forecasting,gru,H7_ece_q15,0.0004973461817605791,231732.0,,,,,,
+forecasting,gru,H7_ece_u10,0.0005737023360621468,231732.0,,,,,,
+forecasting,gru,H7_cal_intercept,-0.004128568300284319,231732.0,,,,,,
+forecasting,gru,H7_cal_slope,1.04737357466756,231732.0,,,,,,
+forecasting,gru,H7_mean_p,0.007499398354355957,231732.0,,,,,,
+forecasting,gru,H7_warning_precision,0.04850263226029171,231732.0,,,,,,
+forecasting,gru,H7_warning_recall,0.3246678220681687,231732.0,,,,,,
+forecasting,gru,H7_lead_warned_any,0.4201892744479495,1585.0,,,,,,
+forecasting,gru,H7_lead_warned_ge7d,0.322397476340694,1585.0,,,,,,
+forecasting,gru,H7_lead_warned_ge14d,0.26750788643533124,1585.0,,,,,,
+forecasting,gru,H7_lead_warned_ge30d,0.20441640378548895,1585.0,,,,,,
+forecasting,gru,H7_lead_warned_ge60d,0.01829652996845426,1585.0,,,,,,
+forecasting,gru,H7_lead_median_lead_if_warned,28.0,1585.0,,,,,,
+forecasting,phase3,H7_auroc,,400.0,logistic_l2,-5.5760438747443075e-06,-5.4874021761633365e-05,4.381609761639481e-05,0.768,network-cluster bootstrap
+forecasting,phase3,H7_auprc,,400.0,logistic_l2,0.0001194003654854392,3.265606988555256e-05,0.0002245476198206756,0.002,network-cluster bootstrap
+forecasting,phase3,H7_log_loss,,400.0,logistic_l2,-1.5917603386692014e-06,-2.9725602010536452e-06,-2.7492477064905474e-07,0.022,network-cluster bootstrap
+forecasting,phase3,H7_brier,,400.0,logistic_l2,-6.689604423225706e-07,-1.0671744848943015e-06,-2.871534772966572e-07,0.001,network-cluster bootstrap
+forecasting,phase3,H7_auroc,,400.0,gbdt_lightgbm,0.017398056875803314,0.008496889578477024,0.0261369458561622,0.001,network-cluster bootstrap
+forecasting,phase3,H7_auprc,,400.0,gbdt_lightgbm,0.0006462590465289714,-0.007075371367007631,0.008506763895165356,0.852,network-cluster bootstrap
+forecasting,phase3,H7_log_loss,,400.0,gbdt_lightgbm,-0.0004080138634023067,-0.0006169658876644495,-0.00020719921521203735,0.001,network-cluster bootstrap
+forecasting,phase3,H7_brier,,400.0,gbdt_lightgbm,-2.020813839300785e-06,-3.3078823232058034e-05,2.7837519305605196e-05,0.896,network-cluster bootstrap
+forecasting,phase3,H7_auroc,,400.0,gru,-0.016431049048938995,-0.02314329010225156,-0.01030031538252301,0.001,network-cluster bootstrap
+forecasting,phase3,H7_auprc,,400.0,gru,0.020379207594771243,0.008321546050118736,0.031490434504992455,0.001,network-cluster bootstrap
+forecasting,phase3,H7_log_loss,,400.0,gru,0.00022807093088920982,-4.801490433766102e-06,0.0004288198421199785,0.06,network-cluster bootstrap
+forecasting,phase3,H7_brier,,400.0,gru,-0.00011431926412298465,-0.00017718026028950065,-5.9033635052300563e-05,0.001,network-cluster bootstrap
+forecasting,phase3,H14_auroc,0.7023945429083236,229644.0,,,0.6899330226289166,0.7152714746541476,,network-cluster bootstrap
+forecasting,phase3,H14_auprc,0.08579096388610102,229644.0,,,0.07605124700765703,0.09775853264629551,,network-cluster bootstrap
+forecasting,phase3,H14_log_loss,0.07068315671276326,229644.0,,,0.06654617316384454,0.07464689433706216,,network-cluster bootstrap
+forecasting,phase3,H14_brier,0.014072178796997141,229644.0,,,0.013099507180107876,0.015019521606915163,,network-cluster bootstrap
+forecasting,phase3,H14_ece_q15,0.0006556854096465213,229644.0,,,,,,
+forecasting,phase3,H14_ece_u10,0.00037664103297097273,229644.0,,,,,,
+forecasting,phase3,H14_cal_intercept,0.010337572798897476,229644.0,,,,,,
+forecasting,phase3,H14_cal_slope,1.0046363436452628,229644.0,,,,,,
+forecasting,phase3,H14_mean_p,0.014743473194355292,229644.0,,,,,,
+forecasting,phase3,H14_warning_precision,0.07524166158669338,229644.0,,,,,,
+forecasting,phase3,H14_warning_recall,0.2527054694355075,229644.0,,,,,,
+forecasting,phase3,H14_lead_warned_any,0.44100946372239747,1585.0,,,,,,
+forecasting,phase3,H14_lead_warned_ge7d,0.34069400630914826,1585.0,,,,,,
+forecasting,phase3,H14_lead_warned_ge14d,0.28769716088328073,1585.0,,,,,,
+forecasting,phase3,H14_lead_warned_ge30d,0.21766561514195584,1585.0,,,,,,
+forecasting,phase3,H14_lead_warned_ge60d,0.019558359621451103,1585.0,,,,,,
+forecasting,phase3,H14_lead_median_lead_if_warned,29.0,1585.0,,,,,,
+forecasting,logistic_l2,H14_auroc,0.7003219978349974,229644.0,,,0.6877643685833912,0.7131776452482516,,network-cluster bootstrap
+forecasting,logistic_l2,H14_auprc,0.11237501205608824,229644.0,,,0.09858317988266764,0.12888690672735664,,network-cluster bootstrap
+forecasting,logistic_l2,H14_log_loss,0.07036246055208291,229644.0,,,0.06621063447877755,0.07441689408809248,,network-cluster bootstrap
+forecasting,logistic_l2,H14_brier,0.013895104706731788,229644.0,,,0.012939950549379913,0.014860739202149541,,network-cluster bootstrap
+forecasting,logistic_l2,H14_ece_q15,0.000727528042775731,229644.0,,,,,,
+forecasting,logistic_l2,H14_ece_u10,0.0003150892867444646,229644.0,,,,,,
+forecasting,logistic_l2,H14_cal_intercept,0.01413941336737354,229644.0,,,,,,
+forecasting,logistic_l2,H14_cal_slope,0.9931342005729675,229644.0,,,,,,
+forecasting,logistic_l2,H14_mean_p,0.01469352561980486,229644.0,,,,,,
+forecasting,logistic_l2,H14_warning_precision,0.07698336671601498,229644.0,,,,,,
+forecasting,logistic_l2,H14_warning_recall,0.2585551330798479,229644.0,,,,,,
+forecasting,logistic_l2,H14_lead_warned_any,0.42965299684542585,1585.0,,,,,,
+forecasting,logistic_l2,H14_lead_warned_ge7d,0.32744479495268136,1585.0,,,,,,
+forecasting,logistic_l2,H14_lead_warned_ge14d,0.27381703470031543,1585.0,,,,,,
+forecasting,logistic_l2,H14_lead_warned_ge30d,0.2088328075709779,1585.0,,,,,,
+forecasting,logistic_l2,H14_lead_warned_ge60d,0.01829652996845426,1585.0,,,,,,
+forecasting,logistic_l2,H14_lead_median_lead_if_warned,27.0,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H14_auroc,0.6964513408862236,229644.0,,,0.6832851326882982,0.7089619362186456,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H14_auprc,0.11709906820358235,229644.0,,,0.1026344037952645,0.1340312254619722,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H14_log_loss,0.07040869937688711,229644.0,,,0.0662971108288085,0.07447086651784958,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H14_brier,0.013854225220540042,229644.0,,,0.012907553799840554,0.014789187812558016,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H14_ece_q15,0.001291897873977964,229644.0,,,,,,
+forecasting,gbdt_lightgbm,H14_ece_u10,0.0009874675907597008,229644.0,,,,,,
+forecasting,gbdt_lightgbm,H14_cal_intercept,0.05609527821890531,229644.0,,,,,,
+forecasting,gbdt_lightgbm,H14_cal_slope,0.9355725035663905,229644.0,,,,,,
+forecasting,gbdt_lightgbm,H14_mean_p,0.014132372410790423,229644.0,,,,,,
+forecasting,gbdt_lightgbm,H14_warning_precision,0.0742837237655665,229644.0,,,,,,
+forecasting,gbdt_lightgbm,H14_warning_recall,0.2494881544311202,229644.0,,,,,,
+forecasting,gbdt_lightgbm,H14_lead_warned_any,0.47003154574132494,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H14_lead_warned_ge7d,0.3760252365930599,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H14_lead_warned_ge14d,0.3211356466876972,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H14_lead_warned_ge30d,0.24100946372239748,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H14_lead_warned_ge60d,0.02018927444794953,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H14_lead_median_lead_if_warned,31.0,1585.0,,,,,,
+forecasting,gru,H14_auroc,0.7125759985178352,229644.0,,,0.6997338756221385,0.725705422546639,,network-cluster bootstrap
+forecasting,gru,H14_auprc,0.09913873702531598,229644.0,,,0.0874245693547074,0.11524377815045117,,network-cluster bootstrap
+forecasting,gru,H14_log_loss,0.07001748066289125,229644.0,,,0.06598236447651219,0.07396198082363376,,network-cluster bootstrap
+forecasting,gru,H14_brier,0.013998540520921903,229644.0,,,0.013037433170722508,0.014934183897352522,,network-cluster bootstrap
+forecasting,gru,H14_ece_q15,0.0006302092396901002,229644.0,,,,,,
+forecasting,gru,H14_ece_u10,0.0005829441434020245,229644.0,,,,,,
+forecasting,gru,H14_cal_intercept,-0.0024211319987583447,229644.0,,,,,,
+forecasting,gru,H14_cal_slope,1.006522837496215,229644.0,,,,,,
+forecasting,gru,H14_mean_p,0.014922260871802158,229644.0,,,,,,
+forecasting,gru,H14_warning_precision,0.08281807889924236,229644.0,,,,,,
+forecasting,gru,H14_warning_recall,0.2781515062883884,229644.0,,,,,,
+forecasting,gru,H14_lead_warned_any,0.4227129337539432,1585.0,,,,,,
+forecasting,gru,H14_lead_warned_ge7d,0.32429022082018927,1585.0,,,,,,
+forecasting,gru,H14_lead_warned_ge14d,0.26813880126182965,1585.0,,,,,,
+forecasting,gru,H14_lead_warned_ge30d,0.19873817034700317,1585.0,,,,,,
+forecasting,gru,H14_lead_warned_ge60d,0.01829652996845426,1585.0,,,,,,
+forecasting,gru,H14_lead_median_lead_if_warned,27.0,1585.0,,,,,,
+forecasting,phase3,H14_auroc,,400.0,logistic_l2,0.002072545073326215,-0.0025469543949392577,0.006871133693127548,0.42,network-cluster bootstrap
+forecasting,phase3,H14_auprc,,400.0,logistic_l2,-0.026584048169987204,-0.03532360447326993,-0.01820374165658637,0.001,network-cluster bootstrap
+forecasting,phase3,H14_log_loss,,400.0,logistic_l2,0.0003206961606802977,7.894085998879884e-05,0.0005934457320772579,0.016,network-cluster bootstrap
+forecasting,phase3,H14_brier,,400.0,logistic_l2,0.00017707409026528585,0.00010168737243802205,0.00026282851456817393,0.001,network-cluster bootstrap
+forecasting,phase3,H14_auroc,,400.0,gbdt_lightgbm,0.005943202022099858,0.0012966162679395822,0.010343222313978797,0.016,network-cluster bootstrap
+forecasting,phase3,H14_auprc,,400.0,gbdt_lightgbm,-0.03130810431748128,-0.040876386608311555,-0.022573915020897083,0.001,network-cluster bootstrap
+forecasting,phase3,H14_log_loss,,400.0,gbdt_lightgbm,0.00027445733587616594,2.5568140151277858e-05,0.0005332567270014541,0.026,network-cluster bootstrap
+forecasting,phase3,H14_brier,,400.0,gbdt_lightgbm,0.00021795357645706427,0.00014195098032887977,0.0003024333168805007,0.001,network-cluster bootstrap
+forecasting,phase3,H14_auroc,,400.0,gru,-0.01018145560951167,-0.01475599259981955,-0.0052583984756759935,0.001,network-cluster bootstrap
+forecasting,phase3,H14_auprc,,400.0,gru,-0.013347773139214938,-0.020119647834222074,-0.0074343047464289205,0.001,network-cluster bootstrap
+forecasting,phase3,H14_log_loss,,400.0,gru,0.0006656760498718467,0.00043982248492267507,0.0008962321688146951,0.001,network-cluster bootstrap
+forecasting,phase3,H14_brier,,400.0,gru,7.363827607519483e-05,3.748642191534817e-05,0.00011222515124908421,0.001,network-cluster bootstrap
+forecasting,phase3,H30_auroc,0.6785301342176476,225493.0,,,0.6660151610198993,0.6920412964462682,,network-cluster bootstrap
+forecasting,phase3,H30_auprc,0.13315499297804664,225493.0,,,0.12219207119148699,0.1456070911080636,,network-cluster bootstrap
+forecasting,phase3,H30_log_loss,0.1305484866993936,225493.0,,,0.12346910189204974,0.13756472232320954,,network-cluster bootstrap
+forecasting,phase3,H30_brier,0.02920931195853065,225493.0,,,0.02728769256056939,0.03111341726444184,,network-cluster bootstrap
+forecasting,phase3,H30_ece_q15,0.001978588404439441,225493.0,,,,,,
+forecasting,phase3,H30_ece_u10,0.0014906683553358553,225493.0,,,,,,
+forecasting,phase3,H30_cal_intercept,0.020880997154198954,225493.0,,,,,,
+forecasting,phase3,H30_cal_slope,0.9541335450840779,225493.0,,,,,,
+forecasting,phase3,H30_mean_p,0.031158291486401844,225493.0,,,,,,
+forecasting,phase3,H30_warning_precision,0.1347228381374723,225493.0,,,,,,
+forecasting,phase3,H30_warning_recall,0.21209159452666854,225493.0,,,,,,
+forecasting,phase3,H30_lead_warned_any,0.4504731861198738,1585.0,,,,,,
+forecasting,phase3,H30_lead_warned_ge7d,0.3602523659305994,1585.0,,,,,,
+forecasting,phase3,H30_lead_warned_ge14d,0.30977917981072556,1585.0,,,,,,
+forecasting,phase3,H30_lead_warned_ge30d,0.22712933753943218,1585.0,,,,,,
+forecasting,phase3,H30_lead_warned_ge60d,0.015772870662460567,1585.0,,,,,,
+forecasting,phase3,H30_lead_median_lead_if_warned,30.0,1585.0,,,,,,
+forecasting,logistic_l2,H30_auroc,0.6818190694350009,225493.0,,,0.6698022832093709,0.6946882559826334,,network-cluster bootstrap
+forecasting,logistic_l2,H30_auprc,0.12773835321355728,225493.0,,,0.11683847661687609,0.13965616650956153,,network-cluster bootstrap
+forecasting,logistic_l2,H30_log_loss,0.13046415989206564,225493.0,,,0.12338741261459198,0.13744018299252295,,network-cluster bootstrap
+forecasting,logistic_l2,H30_brier,0.029259747298933086,225493.0,,,0.027319199383804088,0.031221314717978777,,network-cluster bootstrap
+forecasting,logistic_l2,H30_ece_q15,0.0009284129409711424,225493.0,,,,,,
+forecasting,logistic_l2,H30_ece_u10,0.0006223107466533349,225493.0,,,,,,
+forecasting,logistic_l2,H30_cal_intercept,0.0009181201177782209,225493.0,,,,,,
+forecasting,logistic_l2,H30_cal_slope,1.0026147365570068,225493.0,,,,,,
+forecasting,logistic_l2,H30_mean_p,0.03173466771841049,225493.0,,,,,,
+forecasting,logistic_l2,H30_warning_precision,0.13046563192904656,225493.0,,,,,,
+forecasting,logistic_l2,H30_warning_recall,0.20538955598994693,225493.0,,,,,,
+forecasting,logistic_l2,H30_lead_warned_any,0.4220820189274448,1585.0,,,,,,
+forecasting,logistic_l2,H30_lead_warned_ge7d,0.32302839116719245,1585.0,,,,,,
+forecasting,logistic_l2,H30_lead_warned_ge14d,0.26876971608832806,1585.0,,,,,,
+forecasting,logistic_l2,H30_lead_warned_ge30d,0.2056782334384858,1585.0,,,,,,
+forecasting,logistic_l2,H30_lead_warned_ge60d,0.015141955835962145,1585.0,,,,,,
+forecasting,logistic_l2,H30_lead_median_lead_if_warned,28.0,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H30_auroc,0.6785301342176476,225493.0,,,0.6660151610198993,0.6920412964462682,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H30_auprc,0.13315499297804664,225493.0,,,0.12219207119148699,0.1456070911080636,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H30_log_loss,0.1305484866993936,225493.0,,,0.12346910189204974,0.13756472232320954,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H30_brier,0.02920931195853065,225493.0,,,0.02728769256056939,0.03111341726444184,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H30_ece_q15,0.001978588404439441,225493.0,,,,,,
+forecasting,gbdt_lightgbm,H30_ece_u10,0.0014906683553358553,225493.0,,,,,,
+forecasting,gbdt_lightgbm,H30_cal_intercept,0.020880997154198954,225493.0,,,,,,
+forecasting,gbdt_lightgbm,H30_cal_slope,0.9541335450840779,225493.0,,,,,,
+forecasting,gbdt_lightgbm,H30_mean_p,0.031158291486401844,225493.0,,,,,,
+forecasting,gbdt_lightgbm,H30_warning_precision,0.1347228381374723,225493.0,,,,,,
+forecasting,gbdt_lightgbm,H30_warning_recall,0.21209159452666854,225493.0,,,,,,
+forecasting,gbdt_lightgbm,H30_lead_warned_any,0.4504731861198738,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H30_lead_warned_ge7d,0.3602523659305994,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H30_lead_warned_ge14d,0.30977917981072556,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H30_lead_warned_ge30d,0.22712933753943218,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H30_lead_warned_ge60d,0.015772870662460567,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H30_lead_median_lead_if_warned,30.0,1585.0,,,,,,
+forecasting,gru,H30_auroc,0.690551821450577,225493.0,,,0.678232102529202,0.7032688533761885,,network-cluster bootstrap
+forecasting,gru,H30_auprc,0.12573771467384265,225493.0,,,0.11459627558370072,0.13755297876809924,,network-cluster bootstrap
+forecasting,gru,H30_log_loss,0.12997777561335258,225493.0,,,0.1230072307344849,0.1367902274659159,,network-cluster bootstrap
+forecasting,gru,H30_brier,0.029310678758637965,225493.0,,,0.02739363744352995,0.03122946460007767,,network-cluster bootstrap
+forecasting,gru,H30_ece_q15,0.0014564963949759051,225493.0,,,,,,
+forecasting,gru,H30_ece_u10,0.0009347223084627394,225493.0,,,,,,
+forecasting,gru,H30_cal_intercept,-0.0034948585498793213,225493.0,,,,,,
+forecasting,gru,H30_cal_slope,1.0441943180832316,225493.0,,,,,,
+forecasting,gru,H30_mean_p,0.031864695781306976,225493.0,,,,,,
+forecasting,gru,H30_warning_precision,0.1406651884700665,225493.0,,,,,,
+forecasting,gru,H30_warning_recall,0.22144652331750908,225493.0,,,,,,
+forecasting,gru,H30_lead_warned_any,0.41324921135646686,1585.0,,,,,,
+forecasting,gru,H30_lead_warned_ge7d,0.3167192429022082,1585.0,,,,,,
+forecasting,gru,H30_lead_warned_ge14d,0.261198738170347,1585.0,,,,,,
+forecasting,gru,H30_lead_warned_ge30d,0.19936908517350158,1585.0,,,,,,
+forecasting,gru,H30_lead_warned_ge60d,0.017665615141955835,1585.0,,,,,,
+forecasting,gru,H30_lead_median_lead_if_warned,27.0,1585.0,,,,,,
+forecasting,phase3,H30_auroc,,400.0,logistic_l2,-0.003288935217353295,-0.008778810948470887,0.002117917846638083,0.234,network-cluster bootstrap
+forecasting,phase3,H30_auprc,,400.0,logistic_l2,0.005416639764489362,0.00011165072775686237,0.01051509507969511,0.044,network-cluster bootstrap
+forecasting,phase3,H30_log_loss,,400.0,logistic_l2,8.432680732806119e-05,-0.00033185908993366153,0.0005409167903907018,0.71,network-cluster bootstrap
+forecasting,phase3,H30_brier,,400.0,logistic_l2,-5.043534040258951e-05,-0.00014064853635962867,3.449159312929968e-05,0.248,network-cluster bootstrap
+forecasting,phase3,H30_auroc,,400.0,gbdt_lightgbm,0.0,0.0,0.0,1.0,network-cluster bootstrap
+forecasting,phase3,H30_auprc,,400.0,gbdt_lightgbm,0.0,0.0,0.0,1.0,network-cluster bootstrap
+forecasting,phase3,H30_log_loss,,400.0,gbdt_lightgbm,0.0,0.0,0.0,1.0,network-cluster bootstrap
+forecasting,phase3,H30_brier,,400.0,gbdt_lightgbm,0.0,0.0,0.0,1.0,network-cluster bootstrap
+forecasting,phase3,H30_auroc,,400.0,gru,-0.012021687232929401,-0.01706026806334099,-0.006819507238848944,0.001,network-cluster bootstrap
+forecasting,phase3,H30_auprc,,400.0,gru,0.007417278304203939,-0.0005426041407278051,0.014809252263959629,0.06,network-cluster bootstrap
+forecasting,phase3,H30_log_loss,,400.0,gru,0.0005707110860411757,0.00010505641567301674,0.001016913072932593,0.016,network-cluster bootstrap
+forecasting,phase3,H30_brier,,400.0,gru,-0.0001013668001074268,-0.0002000230366679406,9.110914202886539e-07,0.052,network-cluster bootstrap
+forecasting,phase3,H60_auroc,0.6711126648717232,215385.0,,,0.6591917985229676,0.6837886691464341,,network-cluster bootstrap
+forecasting,phase3,H60_auprc,0.17992864517192775,215385.0,,,0.16726454032570762,0.1931800290015504,,network-cluster bootstrap
+forecasting,phase3,H60_log_loss,0.2218939949105129,215385.0,,,0.2106194248441292,0.23312758497049524,,network-cluster bootstrap
+forecasting,phase3,H60_brier,0.056555945495313,215385.0,,,0.05297779024132964,0.060010683834863375,,network-cluster bootstrap
+forecasting,phase3,H60_ece_q15,0.002384065973463234,215385.0,,,,,,
+forecasting,phase3,H60_ece_u10,0.0015995068739264563,215385.0,,,,,,
+forecasting,phase3,H60_cal_intercept,0.01886011674186404,215385.0,,,,,,
+forecasting,phase3,H60_cal_slope,1.0010417346667206,215385.0,,,,,,
+forecasting,phase3,H60_mean_p,0.06302671812606757,215385.0,,,,,,
+forecasting,phase3,H60_warning_precision,0.2179201485608171,215385.0,,,,,,
+forecasting,phase3,H60_warning_recall,0.1700354995290879,215385.0,,,,,,
+forecasting,phase3,H60_lead_warned_any,0.4201892744479495,1585.0,,,,,,
+forecasting,phase3,H60_lead_warned_ge7d,0.32365930599369086,1585.0,,,,,,
+forecasting,phase3,H60_lead_warned_ge14d,0.27066246056782334,1585.0,,,,,,
+forecasting,phase3,H60_lead_warned_ge30d,0.20757097791798107,1585.0,,,,,,
+forecasting,phase3,H60_lead_warned_ge60d,0.015141955835962145,1585.0,,,,,,
+forecasting,phase3,H60_lead_median_lead_if_warned,29.0,1585.0,,,,,,
+forecasting,logistic_l2,H60_auroc,0.6709052245466893,215385.0,,,0.6590388972189082,0.6836921309274417,,network-cluster bootstrap
+forecasting,logistic_l2,H60_auprc,0.1797693935220143,215385.0,,,0.16710153623736812,0.1930804262587994,,network-cluster bootstrap
+forecasting,logistic_l2,H60_log_loss,0.22192006385663382,215385.0,,,0.21064596544636294,0.23314574848585792,,network-cluster bootstrap
+forecasting,logistic_l2,H60_brier,0.05656069073232001,215385.0,,,0.052987061787833974,0.060020421390419555,,network-cluster bootstrap
+forecasting,logistic_l2,H60_ece_q15,0.0024638460509356745,215385.0,,,,,,
+forecasting,logistic_l2,H60_ece_u10,0.0015921777111720988,215385.0,,,,,,
+forecasting,logistic_l2,H60_cal_intercept,0.019266008400211802,215385.0,,,,,,
+forecasting,logistic_l2,H60_cal_slope,1.0004093647003174,215385.0,,,,,,
+forecasting,logistic_l2,H60_mean_p,0.06300397962331772,215385.0,,,,,,
+forecasting,logistic_l2,H60_warning_precision,0.21745589600742804,215385.0,,,,,,
+forecasting,logistic_l2,H60_warning_recall,0.16967325943635442,215385.0,,,,,,
+forecasting,logistic_l2,H60_lead_warned_any,0.4214511041009464,1585.0,,,,,,
+forecasting,logistic_l2,H60_lead_warned_ge7d,0.32302839116719245,1585.0,,,,,,
+forecasting,logistic_l2,H60_lead_warned_ge14d,0.27066246056782334,1585.0,,,,,,
+forecasting,logistic_l2,H60_lead_warned_ge30d,0.2056782334384858,1585.0,,,,,,
+forecasting,logistic_l2,H60_lead_warned_ge60d,0.015141955835962145,1585.0,,,,,,
+forecasting,logistic_l2,H60_lead_median_lead_if_warned,27.5,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H60_auroc,0.6655038769034252,215385.0,,,0.6532896982867762,0.6784222237161511,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H60_auprc,0.18283954563427388,215385.0,,,0.1701587134985674,0.1962892575985451,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H60_log_loss,0.22255253125671703,215385.0,,,0.21121841624644827,0.23376347626323243,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H60_brier,0.056613831152127904,215385.0,,,0.0530380421151219,0.06009248222887508,,network-cluster bootstrap
+forecasting,gbdt_lightgbm,H60_ece_q15,0.004191393282170789,215385.0,,,,,,
+forecasting,gbdt_lightgbm,H60_ece_u10,0.003846847206311315,215385.0,,,,,,
+forecasting,gbdt_lightgbm,H60_cal_intercept,0.024510665441969618,215385.0,,,,,,
+forecasting,gbdt_lightgbm,H60_cal_slope,0.9337987546654337,215385.0,,,,,,
+forecasting,gbdt_lightgbm,H60_mean_p,0.06271759214751686,215385.0,,,,,,
+forecasting,gbdt_lightgbm,H60_warning_precision,0.21782729805013928,215385.0,,,,,,
+forecasting,gbdt_lightgbm,H60_warning_recall,0.1699630515105412,215385.0,,,,,,
+forecasting,gbdt_lightgbm,H60_lead_warned_any,0.44100946372239747,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H60_lead_warned_ge7d,0.3488958990536278,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H60_lead_warned_ge14d,0.2946372239747634,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H60_lead_warned_ge30d,0.21261829652996844,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H60_lead_warned_ge60d,0.017665615141955835,1585.0,,,,,,
+forecasting,gbdt_lightgbm,H60_lead_median_lead_if_warned,27.0,1585.0,,,,,,
+forecasting,gru,H60_auroc,0.6772458608833886,215385.0,,,0.6651306286307789,0.689908780025089,,network-cluster bootstrap
+forecasting,gru,H60_auprc,0.1873105693797272,215385.0,,,0.17407049330070437,0.2013243547563611,,network-cluster bootstrap
+forecasting,gru,H60_log_loss,0.22135949931185503,215385.0,,,0.2102358157399548,0.23235265363747973,,network-cluster bootstrap
+forecasting,gru,H60_brier,0.05657118012201387,215385.0,,,0.053021519865384385,0.060042637936558056,,network-cluster bootstrap
+forecasting,gru,H60_ece_q15,0.0030837548163191917,215385.0,,,,,,
+forecasting,gru,H60_ece_u10,0.002663802569525023,215385.0,,,,,,
+forecasting,gru,H60_cal_intercept,-0.011897993544069941,215385.0,,,,,,
+forecasting,gru,H60_cal_slope,1.0836174331293742,215385.0,,,,,,
+forecasting,gru,H60_mean_p,0.06476819234242144,215385.0,,,,,,
+forecasting,gru,H60_warning_precision,0.2340761374187558,215385.0,,,,,,
+forecasting,gru,H60_warning_recall,0.1826414547562124,215385.0,,,,,,
+forecasting,gru,H60_lead_warned_any,0.41009463722397477,1585.0,,,,,,
+forecasting,gru,H60_lead_warned_ge7d,0.30977917981072556,1585.0,,,,,,
+forecasting,gru,H60_lead_warned_ge14d,0.25741324921135644,1585.0,,,,,,
+forecasting,gru,H60_lead_warned_ge30d,0.19621451104100945,1585.0,,,,,,
+forecasting,gru,H60_lead_warned_ge60d,0.01892744479495268,1585.0,,,,,,
+forecasting,gru,H60_lead_median_lead_if_warned,27.0,1585.0,,,,,,
+forecasting,phase3,H60_auroc,,400.0,logistic_l2,0.00020744032503372534,-3.768815290453028e-06,0.000422103016767128,0.058,network-cluster bootstrap
+forecasting,phase3,H60_auprc,,400.0,logistic_l2,0.00015925164991342777,3.648394299470006e-07,0.00030853322600200357,0.048,network-cluster bootstrap
+forecasting,phase3,H60_log_loss,,400.0,logistic_l2,-2.60689461208663e-05,-5.126882652529211e-05,-2.3801788459877695e-06,0.04,network-cluster bootstrap
+forecasting,phase3,H60_brier,,400.0,logistic_l2,-4.7452370073933214e-06,-8.819471328079011e-06,-3.738412480920615e-07,0.036,network-cluster bootstrap
+forecasting,phase3,H60_auroc,,400.0,gbdt_lightgbm,0.005608787968298001,0.0006134846621781043,0.010255090579403044,0.026,network-cluster bootstrap
+forecasting,phase3,H60_auprc,,400.0,gbdt_lightgbm,-0.0029109004623461276,-0.008611959808396246,0.0022222648584403057,0.266,network-cluster bootstrap
+forecasting,phase3,H60_log_loss,,400.0,gbdt_lightgbm,-0.000658536346203803,-0.001383185495948369,8.177341732210137e-05,0.076,network-cluster bootstrap
+forecasting,phase3,H60_brier,,400.0,gbdt_lightgbm,-5.788565681485308e-05,-0.00020818941819496836,9.290839857370014e-05,0.442,network-cluster bootstrap
+forecasting,phase3,H60_auroc,,400.0,gru,-0.006133196011665398,-0.009607890652563145,-0.002499068635233413,0.004,network-cluster bootstrap
+forecasting,phase3,H60_auprc,,400.0,gru,-0.0073819242077994285,-0.011863804830737883,-0.0029879172769930657,0.001,network-cluster bootstrap
+forecasting,phase3,H60_log_loss,,400.0,gru,0.0005344955986580913,-4.581388013609397e-05,0.0011006296873358355,0.06,network-cluster bootstrap
+forecasting,phase3,H60_brier,,400.0,gru,-1.5234626701027265e-05,-0.00014050462160437193,0.00011183979100909747,0.786,network-cluster bootstrap
+detection,local_threshold,detection_rate,0.5443037974683544,158.0,,,,,,
+detection,local_threshold,pre_onset_warning_rate,0.44936708860759494,158.0,,,,,,
+detection,local_threshold,post_onset_detection_rate,0.0949367088607595,158.0,,,,,,
+detection,local_threshold,delay_median,-54.0,158.0,,,,,,
+detection,local_threshold,false_episodes_per_node_year,1.5715009695046713,158.0,,,,,,
+detection,local_threshold,alert_precision,0.300685729072325,158.0,,,,,,
+detection,local_threshold,supplier_hit1,0.18354430379746836,158.0,,,,,,
+detection,local_threshold,supplier_hit3,0.47468354430379744,158.0,,,,,,
+detection,local_threshold,edge_precision,0.4036821705426358,158.0,,,,,,
+detection,local_threshold,edge_recall,0.5579470198675497,158.0,,,,,,
+detection,local_threshold,edge_f1,0.3098391674550615,158.0,,,,,,
+detection,local_threshold,edge_exact,0.5496688741721855,158.0,,,,,,
+detection,local_threshold,edge_partial,0.5695364238410596,158.0,,,,,,
+detection,local_threshold,localisation_coverage,0.5443037974683544,158.0,,,,,,
+detection,beat_adapted,detection_rate,0.08860759493670886,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,pre_onset_warning_rate,0.056962025316455694,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,post_onset_detection_rate,0.03164556962025317,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,delay_median,-36.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,false_episodes_per_node_year,0.42786003878018686,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,alert_precision,0.1162280701754386,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,supplier_hit1,0.06329113924050633,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,supplier_hit3,0.08860759493670886,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,edge_precision,0.6493197278911564,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,edge_recall,0.06534216335540838,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,edge_f1,0.0576474298328603,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,edge_exact,0.026490066225165563,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,edge_partial,0.09271523178807947,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted,localisation_coverage,0.08860759493670886,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,detection_rate,0.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,pre_onset_warning_rate,0.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,post_onset_detection_rate,0.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,delay_median,,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,false_episodes_per_node_year,0.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,alert_precision,,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,supplier_hit1,0.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,supplier_hit3,0.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,edge_precision,,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,edge_recall,0.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,edge_f1,0.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,edge_exact,0.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,edge_partial,0.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted|literal_overlap,localisation_coverage,0.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,detection_rate,0.12025316455696203,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,pre_onset_warning_rate,0.06962025316455696,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,post_onset_detection_rate,0.05063291139240506,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,delay_median,-8.0,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,false_episodes_per_node_year,0.5115018508725543,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,alert_precision,0.12461059190031153,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,supplier_hit1,0.06329113924050633,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,supplier_hit3,0.10759493670886076,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,edge_precision,0.494298245614035,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,edge_recall,0.08675496688741721,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,edge_f1,0.06012442303833032,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,edge_exact,0.046357615894039736,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,edge_partial,0.12582781456953643,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_adapted_receipts,localisation_coverage,0.12025316455696203,158.0,,,,,,secondary reference: unreproduced adaptation
+detection,beat_oracle_inv,detection_rate,0.15822784810126583,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,pre_onset_warning_rate,0.0949367088607595,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,post_onset_detection_rate,0.06329113924050633,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,delay_median,-13.0,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,false_episodes_per_node_year,0.7913802221047066,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,alert_precision,0.14327485380116958,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,supplier_hit1,0.10126582278481013,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,supplier_hit3,0.1518987341772152,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,edge_precision,0.49833333333333335,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,edge_recall,0.1161147902869757,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,edge_f1,0.08201360817254856,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,edge_exact,0.06622516556291391,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,edge_partial,0.16556291390728478,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv,localisation_coverage,0.15822784810126583,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,detection_rate,0.0,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,pre_onset_warning_rate,0.0,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,post_onset_detection_rate,0.0,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,delay_median,,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,false_episodes_per_node_year,0.0,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,alert_precision,,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,supplier_hit1,0.0,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,supplier_hit3,0.0,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,edge_precision,,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,edge_recall,0.0,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,edge_f1,0.0,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,edge_exact,0.0,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,edge_partial,0.0,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,beat_oracle_inv|literal_overlap,localisation_coverage,0.0,158.0,,,,,,secondary reference: unreproduced adaptation; privileged information
+detection,M1,detection_rate,0.5316455696202531,158.0,,,,,,
+detection,M1,pre_onset_warning_rate,0.3987341772151899,158.0,,,,,,
+detection,M1,post_onset_detection_rate,0.13291139240506328,158.0,,,,,,
+detection,M1,delay_median,-22.5,158.0,,,,,,
+detection,M1,false_episodes_per_node_year,0.8171161642869734,158.0,,,,,,
+detection,M1,alert_precision,0.5101867572156197,158.0,,,,,,
+detection,M1,supplier_hit1,0.41139240506329117,158.0,,,,,,
+detection,M1,supplier_hit3,0.5316455696202531,158.0,,,,,,
+detection,M1,edge_precision,0.80113962342878,158.0,,,,,,
+detection,M1,edge_recall,0.5413907284768212,158.0,,,,,,
+detection,M1,edge_f1,0.468968779564806,158.0,,,,,,
+detection,M1,edge_exact,0.5364238410596026,158.0,,,,,,
+detection,M1,edge_partial,0.5496688741721855,158.0,,,,,,
+detection,M1,localisation_coverage,0.5253164556962026,158.0,,,,,,
+detection,M2,detection_rate,0.5949367088607594,158.0,,,,,,
+detection,M2,pre_onset_warning_rate,0.3924050632911392,158.0,,,,,,
+detection,M2,post_onset_detection_rate,0.20253164556962025,158.0,,,,,,
+detection,M2,delay_median,-8.0,158.0,,,,,,
+detection,M2,false_episodes_per_node_year,0.7238233738762561,158.0,,,,,,
+detection,M2,alert_precision,0.5527128363475959,158.0,,,,,,
+detection,M2,supplier_hit1,0.4620253164556962,158.0,,,,,,
+detection,M2,supplier_hit3,0.5886075949367089,158.0,,,,,,
+detection,M2,edge_precision,0.8189382302285528,158.0,,,,,,
+detection,M2,edge_recall,0.6125827814569537,158.0,,,,,,
+detection,M2,edge_f1,0.536644591611479,158.0,,,,,,
+detection,M2,edge_exact,0.609271523178808,158.0,,,,,,
+detection,M2,edge_partial,0.6158940397350994,158.0,,,,,,
+detection,M2,localisation_coverage,0.5886075949367089,158.0,,,,,,
+detection,M3,detection_rate,0.7341772151898734,158.0,,,,,,
+detection,M3,pre_onset_warning_rate,0.5126582278481012,158.0,,,,,,
+detection,M3,post_onset_detection_rate,0.22151898734177214,158.0,,,,,,
+detection,M3,delay_median,-20.5,158.0,,,,,,
+detection,M3,false_episodes_per_node_year,0.9779658029261414,158.0,,,,,,
+detection,M3,alert_precision,0.4936915541042007,158.0,,,,,,
+detection,M3,supplier_hit1,0.35443037974683544,158.0,,,,,,
+detection,M3,supplier_hit3,0.6708860759493671,158.0,,,,,,
+detection,M3,edge_precision,0.5861055369751023,158.0,,,,,,
+detection,M3,edge_recall,0.7582781456953642,158.0,,,,,,
+detection,M3,edge_f1,0.5234667682661449,158.0,,,,,,
+detection,M3,edge_exact,0.7549668874172185,158.0,,,,,,
+detection,M3,edge_partial,0.7615894039735099,158.0,,,,,,
+detection,M3,localisation_coverage,0.7341772151898734,158.0,,,,,,
+detection,M1,detected,,52.0,beat_adapted,0.4595695970695971,0.36341575091575085,0.5538518772893772,5.697349294608558e-08,per-network paired; Wilcoxon
+detection,M1,edge_f1,,52.0,beat_adapted,0.43009004884004887,0.3304101800976801,0.52443853021978,5.442072534474192e-08,per-network paired; Wilcoxon
+detection,M3,detected,,52.0,beat_adapted,0.6504578754578755,0.5559020146520146,0.7400709706959706,3.5051604915901065e-09,per-network paired; Wilcoxon
+detection,M3,edge_f1,,52.0,beat_adapted,0.5071279094313597,0.41180945545336806,0.5997480543170588,3.121419572311964e-09,per-network paired; Wilcoxon
+detection,beat_adapted,detected,,52.0,local_threshold,-0.5320970695970696,-0.6368612637362637,-0.4162305402930403,3.607433426357053e-08,per-network paired; Wilcoxon
+detection,beat_adapted,edge_f1,,52.0,local_threshold,-0.3062446581196582,-0.38474042277167275,-0.2265704555860806,1.1383983011204799e-07,per-network paired; Wilcoxon
+detection,M1,detected,,52.0,local_threshold,-0.07252747252747252,-0.19183493589743594,0.04168040293040284,0.19615601848052266,per-network paired; Wilcoxon
+detection,M1,edge_f1,,52.0,local_threshold,0.12384539072039072,0.030705776862026846,0.21899202533577536,0.01278301687833157,per-network paired; Wilcoxon
+detection,M3,detected,,52.0,M1,0.1908882783882784,0.127882326007326,0.2610805860805861,,not used: 29 of 52 pairs are tied
+detection,M3,edge_f1,,52.0,M1,0.0770378605913108,0.02024984881362144,0.13704819554999845,0.03196424455867293,per-network paired; Wilcoxon
+detection,M2,detected,,52.0,M1,0.06332417582417582,0.02566334706959707,0.1043274954212454,,not used: 38 of 52 pairs are tied
+detection,M2,edge_f1,,52.0,M1,0.07310744810744811,0.031798687423687425,0.11881066849816846,,not used: 31 of 52 pairs are tied
+detection,beat_oracle_inv,detected,,52.0,beat_adapted,0.05448717948717948,-0.011398237179487175,0.12259615384615384,,not used: 37 of 52 pairs are tied
+detection,beat_oracle_inv,edge_f1,,52.0,beat_adapted,0.015898869648869652,-0.021191616254116245,0.05771437705812705,,not used: 30 of 52 pairs are tied
+detection,M1,detection_rate_at_matched_false_alarms,0.6645569620253164,,local_threshold,,,,,at most 1.57 false episodes per node-year (report-set curve)
+detection,M2,detection_rate_at_matched_false_alarms,0.7468354430379747,,local_threshold,,,,,at most 1.57 false episodes per node-year (report-set curve)
+detection,M3,detection_rate_at_matched_false_alarms,0.7784810126582279,,local_threshold,,,,,at most 1.57 false episodes per node-year (report-set curve)
+detection,M1,detection_rate_at_matched_false_alarms,0.4430379746835443,,beat_adapted,,,,,at most 0.43 false episodes per node-year (report-set curve)
+detection,M2,detection_rate_at_matched_false_alarms,0.47468354430379744,,beat_adapted,,,,,at most 0.43 false episodes per node-year (report-set curve)
+detection,M3,detection_rate_at_matched_false_alarms,0.6329113924050633,,beat_adapted,,,,,at most 0.43 false episodes per node-year (report-set curve)
+detection,M1,detection_rate_at_matched_false_alarms,0.4620253164556962,,beat_adapted_receipts,,,,,at most 0.51 false episodes per node-year (report-set curve)
+detection,M2,detection_rate_at_matched_false_alarms,0.5189873417721519,,beat_adapted_receipts,,,,,at most 0.51 false episodes per node-year (report-set curve)
+detection,M3,detection_rate_at_matched_false_alarms,0.6708860759493671,,beat_adapted_receipts,,,,,at most 0.51 false episodes per node-year (report-set curve)
+detection,M1,detection_rate_at_matched_false_alarms,0.4873417721518987,,beat_oracle_inv,,,,,at most 0.79 false episodes per node-year (report-set curve)
+detection,M2,detection_rate_at_matched_false_alarms,0.5949367088607594,,beat_oracle_inv,,,,,at most 0.79 false episodes per node-year (report-set curve)
+detection,M3,detection_rate_at_matched_false_alarms,0.7025316455696202,,beat_oracle_inv,,,,,at most 0.79 false episodes per node-year (report-set curve)
+hao_fidelity,proposed,detection_rate,0.53,100.0,,,,,,paper-style 4-tier simulator
+hao_fidelity,proposed,delay_mean,8.88679245283019,100.0,,,,,,paper-style 4-tier simulator
+hao_fidelity,proposed,precision,0.014169539606266086,100.0,,,,,,paper-style 4-tier simulator
+hao_fidelity,proposed,n_candidates,37.93,100.0,,,,,,paper-style 4-tier simulator
+hao_fidelity,proposed_literal_overlap,detection_rate,0.31,100.0,,,,,,paper-style 4-tier simulator
+hao_fidelity,proposed_literal_overlap,delay_mean,17.0,100.0,,,,,,paper-style 4-tier simulator
+hao_fidelity,proposed_literal_overlap,precision,0.011565705124317824,100.0,,,,,,paper-style 4-tier simulator
+hao_fidelity,proposed_literal_overlap,n_candidates,26.06,100.0,,,,,,paper-style 4-tier simulator
+hao_fidelity,baseline,detection_rate,0.01,100.0,,,,,,paper-style 4-tier simulator
+hao_fidelity,baseline,delay_mean,0.0,100.0,,,,,,paper-style 4-tier simulator
+gating,high_risk 0.10 (frozen),H30_alarm_rate,0.01824890351363457,225493.0,,,,,,
+gating,high_risk 0.10 (frozen),H30_precision,0.2362089914945322,225493.0,,,,,,
+gating,high_risk 0.10 (frozen),H30_recall,0.1357162803686121,225493.0,,,,,,
+gating,report_min_p30 0.066 (frozen),H30_alarm_rate,0.050178941253165285,225493.0,,,,,,
+gating,report_min_p30 0.066 (frozen),H30_precision,0.13442333186036234,225493.0,,,,,,
+gating,report_min_p30 0.066 (frozen),H30_recall,0.21237084613236526,225493.0,,,,,,
+gating,Phase 3 H30 alert threshold (frozen),H30_alarm_rate,0.05000155215461234,225493.0,,,,,,
+gating,Phase 3 H30 alert threshold (frozen),H30_precision,0.1347228381374723,225493.0,,,,,,
+gating,Phase 3 H30 alert threshold (frozen),H30_recall,0.21209159452666854,225493.0,,,,,,
+gating,top 5 % of node-days,H30_alarm_rate,0.05000155215461234,225493.0,,,,,,
+gating,top 5 % of node-days,H30_precision,0.1347228381374723,225493.0,,,,,,
+gating,top 5 % of node-days,H30_recall,0.21209159452666854,225493.0,,,,,,
+evidence_quality,M3,Alert evidence with resolvable id and correct observation time,1.0,89839.0,,,,,,
+evidence_quality,M3,Signal evidence with correct observation time (defect D2),0.050163974249969635,41165.0,,,,,,
+evidence_quality,M3,Signal evidence with a record-level id,0.0,41165.0,,,,,,
+evidence_quality,M3,Injected missing signals flagged by the specialist,1.0,30.0,,,,,,
+evidence_quality,M3,still present in the Coordinator summary,0.8333333333333334,30.0,,,,,,
+evidence_quality,M3,Injected contradiction flagged by a specialist,1.0,26.0,,,,,,
+evidence_quality,M3,still present in the Coordinator summary (defect D1),0.7692307692307693,26.0,,,,,,
+evidence_quality,M3,Report probabilities equal to model output,1.0,28.0,,,,,,
+evidence_quality,M3,Template narratives passing the number guard,0.7142857142857143,28.0,,,,,,
+evidence_quality,M3,Report evidence ids resolving to messages,1.0,28.0,,,,,,
+evidence_quality,M3,Guard rejections explained by the range-parsing fault (D5),1.0,8.0,,,,,,
+evidence_quality,M3,Report probabilities lying inside the report's own interval,0.4375,112.0,,,,,,
+evidence_quality,M2,evidence_coverage,1.0,,,,,,,
+evidence_quality,M3,evidence_coverage,0.9827586206896551,,,,,,,
+recovery_closed,default_buyer,mean_unmet_critical,57110.75123215594,60.0,,,,,,
+recovery_closed,default_buyer,mean_unmet_total,108154.4146097131,60.0,,,,,,
+recovery_closed,default_buyer,mean_economic_cost,20713682.296733566,60.0,,,,,,
+recovery_closed,default_buyer,mean_shortage_penalty,22250175.312805526,60.0,,,,,,
+recovery_closed,default_buyer,mean_executed,0.0,60.0,,,,,,
+recovery_closed,default_buyer,mean_safety_rejected,0.0,60.0,,,,,,
+recovery_closed,default_buyer,mean_compliance_rejected,0.0,60.0,,,,,,
+recovery_closed,recovery_lp,mean_unmet_critical,58111.31074736364,60.0,,,,,,
+recovery_closed,recovery_lp,mean_unmet_total,110364.91203031671,60.0,,,,,,
+recovery_closed,recovery_lp,mean_economic_cost,20649935.153253965,60.0,,,,,,
+recovery_closed,recovery_lp,mean_shortage_penalty,22891063.39359779,60.0,,,,,,
+recovery_closed,recovery_lp,mean_executed,5.933333333333334,60.0,,,,,,
+recovery_closed,recovery_lp,mean_safety_rejected,1.8333333333333333,60.0,,,,,,
+recovery_closed,recovery_lp,mean_compliance_rejected,1.6166666666666667,60.0,,,,,,
+recovery_closed,mapsc_prep_high_risk,mean_unmet_critical,54280.99070723091,60.0,,,,,,
+recovery_closed,mapsc_prep_high_risk,mean_unmet_total,104052.51564461608,60.0,,,,,,
+recovery_closed,mapsc_prep_high_risk,mean_economic_cost,21696267.286724556,60.0,,,,,,
+recovery_closed,mapsc_prep_high_risk,mean_shortage_penalty,20504016.05305635,60.0,,,,,,
+recovery_closed,mapsc_prep_high_risk,mean_executed,6.1,60.0,,,,,,
+recovery_closed,mapsc_prep_high_risk,mean_safety_rejected,1.7,60.0,,,,,,
+recovery_closed,mapsc_prep_high_risk,mean_compliance_rejected,1.6166666666666667,60.0,,,,,,
+recovery_closed,mapsc_prep_all,mean_unmet_critical,54280.99070723091,60.0,,,,,,
+recovery_closed,mapsc_prep_all,mean_unmet_total,104695.48885970305,60.0,,,,,,
+recovery_closed,mapsc_prep_all,mean_economic_cost,21690068.3913333,60.0,,,,,,
+recovery_closed,mapsc_prep_all,mean_shortage_penalty,20526421.24554436,60.0,,,,,,
+recovery_closed,mapsc_prep_all,mean_executed,6.1,60.0,,,,,,
+recovery_closed,mapsc_prep_all,mean_safety_rejected,1.7,60.0,,,,,,
+recovery_closed,mapsc_prep_all,mean_compliance_rejected,1.6166666666666667,60.0,,,,,,
+recovery_closed,sS_dual,mean_unmet_critical,58602.75241093098,60.0,,,,,,
+recovery_closed,sS_dual,mean_unmet_total,109954.75074706152,60.0,,,,,,
+recovery_closed,sS_dual,mean_economic_cost,21024955.444380403,60.0,,,,,,
+recovery_closed,sS_dual,mean_shortage_penalty,24031672.793476727,60.0,,,,,,
+recovery_closed,sS_dual,mean_executed,12.516666666666667,60.0,,,,,,
+recovery_closed,sS_dual,mean_safety_rejected,0.0,60.0,,,,,,
+recovery_closed,sS_dual,mean_compliance_rejected,0.0,60.0,,,,,,
+recovery_closed,sS_dual,mean_violations,0.0,60.0,,,,,,
+recovery_closed,myopic_lp,mean_unmet_critical,58332.3722964841,60.0,,,,,,
+recovery_closed,myopic_lp,mean_unmet_total,110422.17297203267,60.0,,,,,,
+recovery_closed,myopic_lp,mean_economic_cost,20643995.458985623,60.0,,,,,,
+recovery_closed,myopic_lp,mean_shortage_penalty,22957124.321644206,60.0,,,,,,
+recovery_closed,myopic_lp,mean_executed,6.3,60.0,,,,,,
+recovery_closed,myopic_lp,mean_safety_rejected,1.5,60.0,,,,,,
+recovery_closed,myopic_lp,mean_compliance_rejected,1.6166666666666667,60.0,,,,,,
+recovery_closed,perfect_info_reference,mean_unmet_critical,57800.336016025525,60.0,,,,,,
+recovery_closed,perfect_info_reference,mean_unmet_total,109392.69104710994,60.0,,,,,,
+recovery_closed,perfect_info_reference,mean_economic_cost,20639995.70857716,60.0,,,,,,
+recovery_closed,perfect_info_reference,mean_shortage_penalty,22799407.922246013,60.0,,,,,,
+recovery_closed,perfect_info_reference,mean_executed,6.25,60.0,,,,,,
+recovery_closed,perfect_info_reference,mean_safety_rejected,1.5333333333333334,60.0,,,,,,
+recovery_closed,perfect_info_reference,mean_compliance_rejected,1.6166666666666667,60.0,,,,,,
+recovery_closed,recovery_lp,unmet_critical,,30.0,default_buyer,2001.1190304154125,-220.21419544968913,5279.510945476648,,not used: 18 of 30 pairs are tied
+recovery_closed,recovery_lp,unmet_total,,30.0,default_buyer,4420.994841207247,1299.1791787175346,8433.605479193699,0.0301513671875,per-network paired; Wilcoxon
+recovery_closed,recovery_lp,economic_cost,,30.0,default_buyer,-127494.28695920644,-318924.08390554285,24181.481972458267,0.04827880859375,per-network paired; Wilcoxon
+recovery_closed,mapsc_prep_high_risk,unmet_critical,,30.0,default_buyer,-5659.5210498500655,-11808.009508419877,-931.2640838294896,0.009185791015625,per-network paired; Wilcoxon
+recovery_closed,mapsc_prep_high_risk,unmet_total,,30.0,default_buyer,-8203.797930194014,-16153.165837334362,-1909.0612731307926,0.01578044891357422,per-network paired; Wilcoxon
+recovery_closed,mapsc_prep_high_risk,economic_cost,,30.0,default_buyer,1965169.9799819782,747316.5044423996,3802660.90779635,3.1795352697372437e-05,per-network paired; Wilcoxon
+recovery_closed,mapsc_prep_all,unmet_critical,,30.0,default_buyer,-5659.5210498500655,-11808.009508419877,-931.2640838294896,0.009185791015625,per-network paired; Wilcoxon
+recovery_closed,mapsc_prep_all,unmet_total,,30.0,default_buyer,-6917.851500020102,-14938.057041185852,300.4702986657143,0.04152512550354004,per-network paired; Wilcoxon
+recovery_closed,mapsc_prep_all,economic_cost,,30.0,default_buyer,1952772.18919947,732021.0230261496,3787383.2068781457,9.90256667137146e-05,per-network paired; Wilcoxon
+recovery_closed,sS_dual,unmet_critical,,30.0,default_buyer,2984.0023575500873,-2732.4407680410077,10612.61052635752,0.375457763671875,per-network paired; Wilcoxon
+recovery_closed,sS_dual,unmet_total,,30.0,default_buyer,3600.6722746968376,-5209.735447734377,14276.535838678401,0.6094589233398438,per-network paired; Wilcoxon
+recovery_closed,sS_dual,economic_cost,,30.0,default_buyer,622546.2952936701,-142311.30397584313,1692258.8022439368,0.04906117916107178,per-network paired; Wilcoxon
+recovery_closed,myopic_lp,unmet_critical,,30.0,default_buyer,2443.2421286563267,239.9441366786827,5663.227804344233,,not used: 18 of 30 pairs are tied
+recovery_closed,myopic_lp,unmet_total,,30.0,default_buyer,4535.516724639168,1513.8812807207685,8557.625006018583,0.01025390625,per-network paired; Wilcoxon
+recovery_closed,myopic_lp,economic_cost,,30.0,default_buyer,-139373.67549588892,-329136.3728582966,5766.870246921785,0.01593017578125,per-network paired; Wilcoxon
+recovery_closed,perfect_info_reference,unmet_critical,,30.0,default_buyer,1379.1695677391663,-924.2444124840279,4550.692780703986,,not used: 18 of 30 pairs are tied
+recovery_closed,perfect_info_reference,unmet_total,,30.0,default_buyer,2476.5528747936814,329.49755076273715,5494.682697991997,,not used: 16 of 30 pairs are tied
+recovery_closed,perfect_info_reference,economic_cost,,30.0,default_buyer,-147373.17631281272,-310040.7808445594,-26481.545928126445,0.01203155517578125,per-network paired; Wilcoxon
+recovery_gap,realistic,executed_over_planned_unmet_8w,1.5157954763593402,112.0,,,1.254986261050706,1.8874111055261835,,"sum executed unmet / sum planned unmet, 8 weeks"
+recovery_gap,realistic,wape_8w,0.5633473449801449,112.0,,,,,,
+recovery_gap,true_demand,executed_over_planned_unmet_8w,1.5325223008715563,112.0,,,1.2824006304582842,1.8856567240977453,,"sum executed unmet / sum planned unmet, 8 weeks"
+recovery_gap,true_demand,wape_8w,0.46309766413739445,112.0,,,,,,
+recovery_gap,true_loss,executed_over_planned_unmet_8w,1.479100613326049,112.0,,,1.2321044680645228,1.8174481391750572,,"sum executed unmet / sum planned unmet, 8 weeks"
+recovery_gap,true_loss,wape_8w,0.5640402083621024,112.0,,,,,,
+recovery_gap,true_duration,executed_over_planned_unmet_8w,1.5339631060662735,112.0,,,1.2642541503222229,1.9085016450108727,,"sum executed unmet / sum planned unmet, 8 weeks"
+recovery_gap,true_duration,wape_8w,0.5638242927484958,112.0,,,,,,
+recovery_gap,true_events,executed_over_planned_unmet_8w,0.9753133090798907,112.0,,,0.8933451577175434,1.0912277443896026,,"sum executed unmet / sum planned unmet, 8 weeks"
+recovery_gap,true_events,wape_8w,0.2868040788283365,112.0,,,,,,
+recovery_gap,true_all,executed_over_planned_unmet_8w,0.9690442017358594,112.0,,,0.9219675636313842,1.021785706188962,,"sum executed unmet / sum planned unmet, 8 weeks"
+recovery_gap,true_all,wape_8w,0.15612441458624698,112.0,,,,,,
+reactive_vs_mapsc,mapsc_prep_high_risk,unmet_critical,,30.0,recovery_lp (reactive only),-7660.640080265479,-14296.805135939921,-2673.0688094850934,6.103515625e-05,
+reactive_vs_mapsc,mapsc_prep_high_risk,unmet_total,,30.0,recovery_lp (reactive only),-12624.792771401264,-21565.58394788139,-5028.006819654913,0.0006074905395507812,
+reactive_vs_mapsc,mapsc_prep_high_risk,economic_cost,,30.0,recovery_lp (reactive only),2092664.2669411846,866780.8454475121,3925225.6487756716,7.577240467071533e-06,
+reactive_vs_mapsc,mapsc_prep_all,unmet_critical,,30.0,recovery_lp (reactive only),-7660.640080265479,-14296.805135939921,-2673.0688094850934,6.103515625e-05,
+reactive_vs_mapsc,mapsc_prep_all,unmet_total,,30.0,recovery_lp (reactive only),-11338.84634122735,-20910.226809784745,-3003.0652017668585,0.003070831298828125,
+reactive_vs_mapsc,mapsc_prep_all,economic_cost,,30.0,recovery_lp (reactive only),2080266.476158677,846368.9819993526,3917826.340515962,3.049522638320923e-05,
+safety,recovery_lp,weekly_plans_rejected_by_safety,110.0,563.0,,,,,,
+safety,recovery_lp,weekly_plans_rejected_by_compliance,97.0,563.0,,,,,,
+spend_matched_control,recovery_lp,mean_unmet_critical,58111.31074736364,60.0,,,,,,
+spend_matched_control,recovery_lp,mean_unmet_total,110364.91203031671,60.0,,,,,,
+spend_matched_control,recovery_lp,mean_economic_cost,20649935.153253965,60.0,,,,,,
+spend_matched_control,recovery_lp,mean_shortage_penalty,22891063.39359779,60.0,,,,,,
+spend_matched_control,buffer_critical,mean_unmet_critical,54798.35427664493,60.0,,,,,,buffer multiplier 1.17
+spend_matched_control,buffer_critical,mean_unmet_total,106939.26937223888,60.0,,,,,,buffer multiplier 1.17
+spend_matched_control,buffer_critical,mean_economic_cost,21686293.21508054,60.0,,,,,,buffer multiplier 1.17
+spend_matched_control,buffer_critical,mean_shortage_penalty,20946249.365456037,60.0,,,,,,buffer multiplier 1.17
+spend_matched_control,buffer_uniform,mean_unmet_critical,55286.28496608047,60.0,,,,,,buffer multiplier 1.147
+spend_matched_control,buffer_uniform,mean_unmet_total,104032.44482675694,60.0,,,,,,buffer multiplier 1.147
+spend_matched_control,buffer_uniform,mean_economic_cost,21693496.08107642,60.0,,,,,,buffer multiplier 1.147
+spend_matched_control,buffer_uniform,mean_shortage_penalty,20915034.056931276,60.0,,,,,,buffer multiplier 1.147
+spend_matched_control,mapsc_prep_high_risk,mean_unmet_critical,54280.99070723091,60.0,,,,,,
+spend_matched_control,mapsc_prep_high_risk,mean_unmet_total,104052.51564461608,60.0,,,,,,
+spend_matched_control,mapsc_prep_high_risk,mean_economic_cost,21696267.286724556,60.0,,,,,,
+spend_matched_control,mapsc_prep_high_risk,mean_shortage_penalty,20504016.05305635,60.0,,,,,,
+spend_matched_control,mapsc_prep_all,mean_unmet_critical,54280.99070723091,60.0,,,,,,
+spend_matched_control,mapsc_prep_all,mean_unmet_total,104695.48885970305,60.0,,,,,,
+spend_matched_control,mapsc_prep_all,mean_economic_cost,21690068.3913333,60.0,,,,,,
+spend_matched_control,mapsc_prep_all,mean_shortage_penalty,20526421.24554436,60.0,,,,,,
+spend_matched_control,mapsc_prep_high_risk,unmet_critical,,30.0,buffer_uniform,-2010.5885176991276,-5495.658158786427,815.7525561918609,0.83172607421875,primary; per-network paired; Wilcoxon
+spend_matched_control,mapsc_prep_high_risk,unmet_total,,30.0,buffer_uniform,40.14163571830213,-5249.861745552969,4918.016714706822,0.481952428817749,per-network paired; Wilcoxon
+spend_matched_control,mapsc_prep_high_risk,economic_cost,,30.0,buffer_uniform,5542.411296273426,-610073.9149667638,641587.8892795467,0.8078304156661034,per-network paired; Wilcoxon
+spend_matched_control,mapsc_prep_all,unmet_critical,,30.0,buffer_uniform,-2010.5885176991276,-5495.658158786427,815.7525561918609,0.83172607421875,primary; per-network paired; Wilcoxon
+spend_matched_control,mapsc_prep_all,unmet_total,,30.0,buffer_uniform,1326.088065892215,-4529.204652564689,7118.355796353469,0.4434065818786621,per-network paired; Wilcoxon
+spend_matched_control,mapsc_prep_all,economic_cost,,30.0,buffer_uniform,-6855.3794862343,-618860.3992649635,632388.6378094573,0.7765688337385654,per-network paired; Wilcoxon
+spend_matched_control,mapsc_prep_high_risk,unmet_critical,,30.0,buffer_critical,-1034.7271388280542,-4238.593654256045,1642.6888186427875,0.926513671875,per-network paired; Wilcoxon
+spend_matched_control,mapsc_prep_high_risk,unmet_total,,30.0,buffer_critical,-5773.507455245588,-11554.935297672044,-679.2105560494417,0.0542454719543457,per-network paired; Wilcoxon
+spend_matched_control,mapsc_prep_high_risk,economic_cost,,30.0,buffer_critical,19948.14328802979,-809266.910843602,754685.3614251359,0.9032264724373817,per-network paired; Wilcoxon
+spend_matched_control,mapsc_prep_all,unmet_critical,,30.0,buffer_critical,-1034.7271388280542,-4238.593654256045,1642.6888186427875,0.926513671875,per-network paired; Wilcoxon
+spend_matched_control,mapsc_prep_all,unmet_total,,30.0,buffer_critical,-4487.561025071675,-10881.234238295207,1654.8962932476927,0.1355280876159668,per-network paired; Wilcoxon
+spend_matched_control,mapsc_prep_all,economic_cost,,30.0,buffer_critical,7550.352505522004,-820849.162700622,736518.1973061301,0.935398668050766,per-network paired; Wilcoxon
+spend_matched_control,buffer_uniform,unmet_critical,,30.0,recovery_lp,-5650.051562566351,-9695.161845433197,-2436.9789113153815,7.62939453125e-06,per-network paired; Wilcoxon
+spend_matched_control,buffer_uniform,unmet_total,,30.0,recovery_lp,-12664.934407119565,-18318.37693302078,-7670.760310260502,1.1920928955078125e-07,per-network paired; Wilcoxon
+spend_matched_control,buffer_uniform,economic_cost,,30.0,recovery_lp,2087121.855644911,841063.9841898931,4167961.6492545274,1.862645149230957e-09,per-network paired; Wilcoxon
+spend_matched_control,buffer_critical,unmet_critical,,30.0,recovery_lp,-6625.912941437424,-11270.103393321606,-3016.635845386076,7.62939453125e-06,per-network paired; Wilcoxon
+spend_matched_control,buffer_critical,unmet_total,,30.0,recovery_lp,-6851.285316155674,-11509.773305606697,-3189.9534213490915,1.9073486328125e-05,per-network paired; Wilcoxon
+spend_matched_control,buffer_critical,economic_cost,,30.0,recovery_lp,2072716.1236531548,711052.8331461493,4442908.260800441,3.725290298461914e-09,per-network paired; Wilcoxon

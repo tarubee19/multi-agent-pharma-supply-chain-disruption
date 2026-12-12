@@ -1,0 +1,27 @@
+{
+ "target_arm": "mapsc_prep_all",
+ "target_spend": 30971691.205844138,
+ "tolerance": 0.005,
+ "post_hoc": true,
+ "frozen_from_val": {
+  "buffer_uniform": 1.147,
+  "buffer_critical": 1.17,
+  "sS": {
+   "s": 1.1,
+   "S": 3.0,
+   "kappa": 3.0
+  }
+ },
+ "matched": {
+  "k": 1.2,
+  "spend": 30958336.90087573,
+  "relative_gap": -0.00043117777714019034,
+  "matched": true,
+  "probes": [
+   {
+    "k": 1.2,
+    "spend": 30958336.90087573
+   }
+  ]
+ }
+}

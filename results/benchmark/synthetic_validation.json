@@ -1,0 +1,588 @@
+{
+ "train": {
+  "networks": 2000,
+  "nodes": 12951,
+  "products": 14035,
+  "disruption_events": 9729,
+  "events_per_network_year": 2.43225,
+  "cause_mix": {
+   "quality_failure": 0.357,
+   "api_shortage": 0.1858,
+   "logistics_disruption": 0.1565,
+   "regulatory_action": 0.1062,
+   "discontinuation": 0.104,
+   "natural_disaster": 0.0905
+  },
+  "confounder_events": {
+   "planned_maintenance": 6992,
+   "demand_surge": 1932
+  },
+  "duration_days_uncensored": {
+   "api_shortage": {
+    "n": 1422,
+    "mean": 128.71308016877637,
+    "p25": 47.0,
+    "median": 92.0,
+    "p75": 179.0,
+    "p90": 310.0
+   },
+   "discontinuation": null,
+   "logistics_disruption": {
+    "n": 1469,
+    "mean": 28.051055139550716,
+    "p25": 10.0,
+    "median": 20.0,
+    "p75": 41.0,
+    "p90": 63.0
+   },
+   "natural_disaster": {
+    "n": 812,
+    "mean": 44.498768472906406,
+    "p25": 10.0,
+    "median": 25.0,
+    "p75": 68.0,
+    "p90": 114.0
+   },
+   "quality_failure": {
+    "n": 2787,
+    "mean": 136.90348044492285,
+    "p25": 51.5,
+    "median": 94.0,
+    "p75": 197.0,
+    "p90": 346.4000000000001
+   },
+   "regulatory_action": {
+    "n": 561,
+    "mean": 210.89304812834226,
+    "p25": 114.0,
+    "median": 163.0,
+    "p75": 281.0,
+    "p90": 408.0
+   }
+  },
+  "persistence": {
+   "share_not_resolved_by_day_730": 0.2752595333538904,
+   "share_lasting_over_90_days": 0.46685168054270737
+  },
+  "severity": {
+   "api_shortage": {
+    "n": 1808,
+    "mean": 0.8224958462249002,
+    "p25": 0.7044662883633948,
+    "median": 0.8396192139999639,
+    "p75": 0.9586649677971497,
+    "p90": 1.0
+   },
+   "discontinuation": {
+    "n": 1012,
+    "mean": 1.0,
+    "p25": 1.0,
+    "median": 1.0,
+    "p75": 1.0,
+    "p90": 1.0
+   },
+   "logistics_disruption": {
+    "n": 1523,
+    "mean": 0.1484074084247215,
+    "p25": 0.07287545900580825,
+    "median": 0.14485498339599182,
+    "p75": 0.22720926954315296,
+    "p90": 0.27054979560569015
+   },
+   "natural_disaster": {
+    "n": 880,
+    "mean": 0.7986887067866449,
+    "p25": 0.6894792186745539,
+    "median": 0.8003922416961149,
+    "p75": 0.9030627697727784,
+    "p90": 0.9637866838158434
+   },
+   "quality_failure": {
+    "n": 3473,
+    "mean": 0.7805364464082953,
+    "p25": 0.6425760001856382,
+    "median": 0.7930603697964168,
+    "p75": 0.9445270660097205,
+    "p90": 1.0
+   },
+   "regulatory_action": {
+    "n": 1033,
+    "mean": 0.9077867958213731,
+    "p25": 0.8347524106502533,
+    "median": 0.9284469932317734,
+    "p75": 1.0,
+    "p90": 1.0
+   }
+  },
+  "recovery_tail_days": {
+   "n": 5983,
+   "mean": 63.41751629617249,
+   "p25": 7.0,
+   "median": 50.0,
+   "p75": 86.0,
+   "p90": 151.0
+  },
+  "product_share_critical": 0.6817955112219451,
+  "products_by_category": {
+   "dosage_form": {
+    "sterile_injectable": 0.7694,
+    "oral_solid": 0.1719,
+    "biologic": 0.0587
+   },
+   "therapeutic_class": {
+    "anti_infective": 0.2266,
+    "critical_care": 0.2011,
+    "oncology": 0.1756,
+    "cns": 0.1404,
+    "cardiovascular": 0.1387,
+    "endocrine": 0.1176
+   },
+   "cold_chain": {
+    "false": 0.9413,
+    "true": 0.0587
+   }
+  },
+  "products_single_manufacturer_share": 0.4504453152832205,
+  "shortage_episodes": 23926,
+  "shortage_duration_days": {
+   "n": 23926,
+   "mean": 57.75194349243501,
+   "p25": 5.0,
+   "median": 15.0,
+   "p75": 60.0,
+   "p90": 178.0
+  },
+  "shortage_duration_by_category": {
+   "dosage_form": {
+    "biologic": {
+     "n": 2002,
+     "mean": 49.264235764235764,
+     "p25": 5.0,
+     "median": 12.0,
+     "p75": 43.0,
+     "p90": 151.50000000000045
+    },
+    "oral_solid": {
+     "n": 3929,
+     "mean": 58.205395775006366,
+     "p25": 5.0,
+     "median": 15.0,
+     "p75": 62.0,
+     "p90": 176.20000000000027
+    },
+    "sterile_injectable": {
+     "n": 17995,
+     "mean": 58.59722145040289,
+     "p25": 5.0,
+     "median": 15.0,
+     "p75": 62.0,
+     "p90": 182.0
+    }
+   },
+   "therapeutic_class": {
+    "anti_infective": {
+     "n": 6451,
+     "mean": 51.498682374825606,
+     "p25": 5.0,
+     "median": 15.0,
+     "p75": 51.0,
+     "p90": 152.0
+    },
+    "cardiovascular": {
+     "n": 3514,
+     "mean": 56.926010244735345,
+     "p25": 5.0,
+     "median": 15.0,
+     "p75": 56.75,
+     "p90": 170.70000000000027
+    },
+    "cns": {
+     "n": 3410,
+     "mean": 61.12492668621701,
+     "p25": 6.0,
+     "median": 15.0,
+     "p75": 66.0,
+     "p90": 193.0
+    },
+    "critical_care": {
+     "n": 4062,
+     "mean": 63.20334810438208,
+     "p25": 5.0,
+     "median": 16.0,
+     "p75": 73.0,
+     "p90": 197.0
+    },
+    "endocrine": {
+     "n": 3178,
+     "mean": 53.029263687854,
+     "p25": 5.0,
+     "median": 13.0,
+     "p75": 50.75,
+     "p90": 167.60000000000036
+    },
+    "oncology": {
+     "n": 3311,
+     "mean": 65.18332829960737,
+     "p25": 6.0,
+     "median": 18.0,
+     "p75": 75.0,
+     "p90": 216.0
+    }
+   },
+   "cold_chain": {
+    "False": {
+     "n": 21924,
+     "mean": 58.52700237182996,
+     "p25": 5.0,
+     "median": 15.0,
+     "p75": 62.0,
+     "p90": 181.0
+    },
+    "True": {
+     "n": 2002,
+     "mean": 49.264235764235764,
+     "p25": 5.0,
+     "median": 12.0,
+     "p75": 43.0,
+     "p90": 151.50000000000045
+    }
+   }
+  },
+  "shortage_episodes_per_product": 1.7047381546134663,
+  "correlated_outages_within_14d": {
+   "observed_any_node": 0.31309569195577586,
+   "uniform_time_null_any": 0.20729603507434233,
+   "observed_same_region": 0.19881814715974075,
+   "uniform_time_null_same_region": 0.06517823103316814
+  },
+  "events_hitting_multiple_nodes_share": 0.04491725768321513,
+  "recurrence_share_of_affected_nodes_with_2plus_events": 0.4027906976744186,
+  "network_size": {
+   "manufacturers_per_network": {
+    "n": 2000,
+    "mean": 3.4925,
+    "p25": 2.75,
+    "median": 3.0,
+    "p75": 5.0,
+    "p90": 5.0
+   },
+   "api_suppliers_per_network": {
+    "n": 2000,
+    "mean": 2.983,
+    "p25": 2.0,
+    "median": 3.0,
+    "p75": 4.0,
+    "p90": 4.0
+   },
+   "links_per_network": {
+    "n": 2000,
+    "mean": 11.912,
+    "p25": 9.0,
+    "median": 12.0,
+    "p75": 15.0,
+    "p90": 17.0
+   }
+  },
+  "shelf_life_and_expiry": "not modelled by the simulator (no lot ages, expiry or disposal)"
+ },
+ "val": {
+  "networks": 400,
+  "nodes": 2595,
+  "products": 2807,
+  "disruption_events": 1965,
+  "events_per_network_year": 2.45625,
+  "cause_mix": {
+   "quality_failure": 0.3389,
+   "api_shortage": 0.1924,
+   "logistics_disruption": 0.1425,
+   "regulatory_action": 0.1247,
+   "discontinuation": 0.1069,
+   "natural_disaster": 0.0947
+  },
+  "confounder_events": {
+   "planned_maintenance": 1384,
+   "demand_surge": 326
+  },
+  "duration_days_uncensored": {
+   "api_shortage": {
+    "n": 278,
+    "mean": 130.4748201438849,
+    "p25": 50.0,
+    "median": 94.0,
+    "p75": 177.0,
+    "p90": 301.90000000000003
+   },
+   "discontinuation": null,
+   "logistics_disruption": {
+    "n": 265,
+    "mean": 26.630188679245283,
+    "p25": 9.0,
+    "median": 19.0,
+    "p75": 35.0,
+    "p90": 62.599999999999994
+   },
+   "natural_disaster": {
+    "n": 181,
+    "mean": 46.13259668508287,
+    "p25": 11.0,
+    "median": 27.0,
+    "p75": 68.0,
+    "p90": 138.0
+   },
+   "quality_failure": {
+    "n": 532,
+    "mean": 141.57894736842104,
+    "p25": 52.75,
+    "median": 98.0,
+    "p75": 214.0,
+    "p90": 341.90000000000003
+   },
+   "regulatory_action": {
+    "n": 140,
+    "mean": 211.34285714285716,
+    "p25": 114.0,
+    "median": 182.0,
+    "p75": 258.0,
+    "p90": 389.7000000000002
+   }
+  },
+  "persistence": {
+   "share_not_resolved_by_day_730": 0.28956743002544527,
+   "share_lasting_over_90_days": 0.489058524173028
+  },
+  "severity": {
+   "api_shortage": {
+    "n": 378,
+    "mean": 0.8191977637940308,
+    "p25": 0.7012193994162667,
+    "median": 0.8280715942774565,
+    "p75": 0.9556626571926408,
+    "p90": 1.0
+   },
+   "discontinuation": {
+    "n": 210,
+    "mean": 1.0,
+    "p25": 1.0,
+    "median": 1.0,
+    "p75": 1.0,
+    "p90": 1.0
+   },
+   "logistics_disruption": {
+    "n": 280,
+    "mean": 0.14696024082070674,
+    "p25": 0.06990155767412676,
+    "median": 0.14299025671081528,
+    "p75": 0.23142510777676736,
+    "p90": 0.27125203211714755
+   },
+   "natural_disaster": {
+    "n": 186,
+    "mean": 0.8071002394986996,
+    "p25": 0.6940313290950756,
+    "median": 0.8080203297219224,
+    "p75": 0.9221418624043161,
+    "p90": 0.9583314581753036
+   },
+   "quality_failure": {
+    "n": 666,
+    "mean": 0.7818236277240381,
+    "p25": 0.6469994604719912,
+    "median": 0.7893080207842742,
+    "p75": 0.9449982415789075,
+    "p90": 1.0
+   },
+   "regulatory_action": {
+    "n": 245,
+    "mean": 0.9044883153389157,
+    "p25": 0.827217250034864,
+    "median": 0.9230799078941345,
+    "p75": 0.9991875886917114,
+    "p90": 1.0
+   }
+  },
+  "recovery_tail_days": {
+   "n": 1193,
+   "mean": 65.04358759430008,
+   "p25": 8.0,
+   "median": 50.0,
+   "p75": 87.0,
+   "p90": 153.79999999999995
+  },
+  "product_share_critical": 0.6615603847524048,
+  "products_by_category": {
+   "dosage_form": {
+    "sterile_injectable": 0.7656,
+    "oral_solid": 0.1796,
+    "biologic": 0.0549
+   },
+   "therapeutic_class": {
+    "anti_infective": 0.2398,
+    "critical_care": 0.1888,
+    "oncology": 0.1667,
+    "cns": 0.15,
+    "cardiovascular": 0.1461,
+    "endocrine": 0.1087
+   },
+   "cold_chain": {
+    "false": 0.9451,
+    "true": 0.0549
+   }
+  },
+  "products_single_manufacturer_share": 0.4410402565016031,
+  "shortage_episodes": 4658,
+  "shortage_duration_days": {
+   "n": 4658,
+   "mean": 64.15264061829112,
+   "p25": 5.0,
+   "median": 15.0,
+   "p75": 67.0,
+   "p90": 205.0
+  },
+  "shortage_duration_by_category": {
+   "dosage_form": {
+    "biologic": {
+     "n": 339,
+     "mean": 49.817109144542776,
+     "p25": 5.0,
+     "median": 7.0,
+     "p75": 50.5,
+     "p90": 142.0
+    },
+    "oral_solid": {
+     "n": 803,
+     "mean": 68.92029887920299,
+     "p25": 6.0,
+     "median": 19.0,
+     "p75": 75.0,
+     "p90": 217.60000000000014
+    },
+    "sterile_injectable": {
+     "n": 3516,
+     "mean": 64.44596131968146,
+     "p25": 5.0,
+     "median": 15.0,
+     "p75": 68.25,
+     "p90": 211.0
+    }
+   },
+   "therapeutic_class": {
+    "anti_infective": {
+     "n": 1327,
+     "mean": 55.97362471740769,
+     "p25": 5.0,
+     "median": 12.0,
+     "p75": 57.0,
+     "p90": 172.80000000000018
+    },
+    "cardiovascular": {
+     "n": 722,
+     "mean": 59.28808864265928,
+     "p25": 6.0,
+     "median": 14.0,
+     "p75": 59.5,
+     "p90": 185.89999999999998
+    },
+    "cns": {
+     "n": 736,
+     "mean": 65.58016304347827,
+     "p25": 5.0,
+     "median": 13.0,
+     "p75": 66.0,
+     "p90": 214.5
+    },
+    "critical_care": {
+     "n": 714,
+     "mean": 77.70308123249299,
+     "p25": 6.0,
+     "median": 25.0,
+     "p75": 92.0,
+     "p90": 261.4000000000001
+    },
+    "endocrine": {
+     "n": 537,
+     "mean": 61.97392923649907,
+     "p25": 5.0,
+     "median": 11.0,
+     "p75": 68.0,
+     "p90": 199.80000000000007
+    },
+    "oncology": {
+     "n": 622,
+     "mean": 71.88585209003216,
+     "p25": 6.0,
+     "median": 19.0,
+     "p75": 77.75,
+     "p90": 242.79999999999995
+    }
+   },
+   "cold_chain": {
+    "False": {
+     "n": 4319,
+     "mean": 65.2778420930771,
+     "p25": 5.0,
+     "median": 15.0,
+     "p75": 71.0,
+     "p90": 213.0
+    },
+    "True": {
+     "n": 339,
+     "mean": 49.817109144542776,
+     "p25": 5.0,
+     "median": 7.0,
+     "p75": 50.5,
+     "p90": 142.0
+    }
+   }
+  },
+  "shortage_episodes_per_product": 1.6594228713929462,
+  "correlated_outages_within_14d": {
+   "observed_any_node": 0.3038153556288271,
+   "uniform_time_null_any": 0.21116344795101272,
+   "observed_same_region": 0.19736222326895903,
+   "uniform_time_null_same_region": 0.06116344795101273
+  },
+  "events_hitting_multiple_nodes_share": 0.04783715012722646,
+  "recurrence_share_of_affected_nodes_with_2plus_events": 0.3930197268588771,
+  "network_size": {
+   "manufacturers_per_network": {
+    "n": 400,
+    "mean": 3.465,
+    "p25": 2.0,
+    "median": 3.0,
+    "p75": 4.0,
+    "p90": 5.0
+   },
+   "api_suppliers_per_network": {
+    "n": 400,
+    "mean": 3.0225,
+    "p25": 2.0,
+    "median": 3.0,
+    "p75": 4.0,
+    "p90": 4.0
+   },
+   "links_per_network": {
+    "n": 400,
+    "mean": 11.99,
+    "p25": 9.0,
+    "median": 12.0,
+    "p75": 15.0,
+    "p90": 17.0
+   }
+  },
+  "shelf_life_and_expiry": "not modelled by the simulator (no lot ages, expiry or disposal)"
+ },
+ "external_reference": {
+  "fda_2019_task_force": {
+   "shortages": 163,
+   "quality_or_manufacturing": 0.63,
+   "demand": 0.12,
+   "natural_disaster": 0.05,
+   "discontinuation": 0.03,
+   "unknown": 0.18
+  },
+  "ashp_ama_2026": {
+   "new_shortages_sterile_injectable": 0.58,
+   "single_manufacturer": 0.48
+  }
+ }
+}

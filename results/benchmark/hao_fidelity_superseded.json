@@ -1,0 +1,54 @@
+{
+ "selection_seeds": "1000-1029",
+ "report_seeds": "0-99",
+ "paper": {
+  "proposed": {
+   "detection_rate": 0.8,
+   "delay_mean": 11.0,
+   "accuracy": 0.73
+  },
+  "baseline": {
+   "detection_rate": 0.21,
+   "delay_mean": 1.0,
+   "accuracy": 0.47
+  }
+ },
+ "selected": {
+  "L": 10,
+  "m": 3,
+  "rho": 0.05,
+  "eta": 0.9,
+  "theta": 0.1,
+  "persist": 3
+ },
+ "selection_score": 0.2149358455713547,
+ "proposed": {
+  "trials": 100,
+  "detection_rate": 0.37,
+  "delay_mean": 21.27027027027027,
+  "delay_sd": 12.277530891503341,
+  "precision": 0.01814393296864345,
+  "n_candidates": 21.61,
+  "n_pre": 15.21,
+  "n_edges": 68.9,
+  "chance_detection": 0.31094286796063025
+ },
+ "proposed_literal_overlap": {
+  "trials": 100,
+  "detection_rate": 0.12,
+  "delay_mean": 23.333333333333332,
+  "delay_sd": 11.271892279273946,
+  "precision": 0.022714925814925815,
+  "n_candidates": 3.59,
+  "n_pre": 10.99,
+  "n_edges": 68.9,
+  "chance_detection": 0.05044583480930017
+ },
+ "baseline": {
+  "trials": 100,
+  "detection_rate": 0.69,
+  "delay_mean": 1.289855072463768,
+  "delay_sd": 1.2751976178237066
+ },
+ "runtime_s": 4943.822682857513
+}
