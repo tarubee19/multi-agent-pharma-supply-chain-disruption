@@ -9,3 +9,9 @@
 8. Learner randomness: only seed 0 for learners (availability seeds 0–2 only for E7); no multi-seed variance for model training.
 9. Holdout paired statistics are not multiplicity-corrected; test-split family is Holm-corrected within horizon only for log loss.
 10. A_aug was added post hoc (before holdout evaluation) — see D10.
+
+## Phase 3 status
+- Literature original-source verification remains INCOMPLETE (hosts blocked). Needed: allow `arxiv.org`, `doi.org`, `api.crossref.org` (+ publisher hosts), then re-run the verification pass in docs/literature_review.md.
+- Original test-suite failure: RESOLVED (166 passed, 5 skipped; caches regenerated).
+- P1 reference map (event type→specialist) is an author assumption.
+- 5 seeds only; 400 test networks dominate uncertainty.

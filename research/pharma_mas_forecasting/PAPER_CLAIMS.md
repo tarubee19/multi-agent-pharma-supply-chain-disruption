@@ -19,3 +19,10 @@
 - NEGATIVE: D is not better than A/A_aug under complete information (D−A +0.00003…+0.00037; tiny); A_aug beats D when weather+logistics are down (≤0.00035).
 - CORRECTED: "API shortage AUROC below chance" → pooled artefact; tier-matched AUROC 0.60–0.62 (val). Real limit: no operational/leading signals for API nodes.
 - NOT CLAIMED: multi-agent superiority; real-world validity; novelty (literature check incomplete); LLM coordinator benefit (E6 not run, deferred, see D17).
+
+## Phase 3 claims (verified, test, 5 seeds)
+- SUPPORTED: failure-trained single agent (E_aug) ≈ failure-trained centralised model (|Δ|≤0.00014 log loss); the single agent's robustness gain (−0.0013…−0.0062 vs clean-trained) is from failure-aware training.
+- SMALL/UNCERTAIN: D beats E_aug by ≤0.00033 log loss at ≥50% failures (mostly CIs touching 0); D worse by ≤0.0002 at complete info or external-feed loss.
+- NOT SUPPORTED: advantages of decomposition in provenance accuracy (73.6% vs 74.4%), corroboration-conditioned precision (higher corroboration → lower precision), failure isolation (flagged or silent).
+- SUPPORTED (qualitative): native per-specialist auditable findings; no re-training per failure pattern.
+- Do not claim: multi-agent superiority; literature novelty; E6 benefit.
