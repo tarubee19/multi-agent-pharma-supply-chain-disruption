@@ -1,0 +1,6 @@
+# the repo-level `data/` ignore would hide manifests/splits/reports; re-include them, keep bulky caches out
+!data/
+data/cache/
+results/**/*.parquet
+results/**/raw_*.npz
+__pycache__/

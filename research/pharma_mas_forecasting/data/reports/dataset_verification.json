@@ -1,0 +1,86 @@
+{
+ "counts": {
+  "train": {
+   "actual": 2000,
+   "documented": 2000,
+   "ok": true
+  },
+  "val": {
+   "actual": 400,
+   "documented": 400,
+   "ok": true
+  },
+  "test": {
+   "actual": 400,
+   "documented": 400,
+   "ok": true
+  },
+  "test_ood_severe": {
+   "actual": 200,
+   "documented": 200,
+   "ok": true
+  },
+  "test_ood_network": {
+   "actual": 200,
+   "documented": 200,
+   "ok": true
+  },
+  "test_ood_noise": {
+   "actual": 200,
+   "documented": 200,
+   "ok": true
+  },
+  "test_ood_signal": {
+   "actual": 200,
+   "documented": 200,
+   "ok": true
+  },
+  "holdout_iid": {
+   "actual": 400,
+   "documented": 400,
+   "ok": true
+  }
+ },
+ "network_seed_overlap_pairs_nonzero": {},
+ "note_overlap": "v2 networks reuse v1 seeds; non-zero pairs (if any) listed above are re-used networks across splits",
+ "timestamps": {
+  "alerts_obs_ge_ingestion": true,
+  "alerts_ing_ge_pub": true,
+  "signals_obs_ge_ingestion": true,
+  "forecast_event_after_observation_share": 0.11497096692754355
+ },
+ "hidden_columns_in_features": [],
+ "forbidden_features": [],
+ "partition": {
+  "n_features": 150,
+  "per_specialist": {
+   "weather": 6,
+   "logistics": 17,
+   "operations": 80,
+   "regulatory": 13,
+   "financial": 22,
+   "network": 12
+  },
+  "orphans": [],
+  "disjoint_and_complete": true
+ },
+ "asof_invariance": {
+  "rows": 2022,
+  "max_abs_feature_diff_after_deleting_future_records": 0.0,
+  "passed": true
+ },
+ "base_rates": {
+  "val": {
+   "7": 0.007469835844855264,
+   "14": 0.01488826183135636,
+   "30": 0.03176151809590542,
+   "60": 0.06408524270492374
+  },
+  "test": {
+   "7": 0.007013504955240231,
+   "14": 0.014046860291387069,
+   "30": 0.0300298583596811,
+   "60": 0.060547873295666466
+  }
+ }
+}
