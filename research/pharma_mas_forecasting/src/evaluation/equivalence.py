@@ -24,7 +24,9 @@ def holm(p):
 
 
 def verdict(diff, p_zero_h, p_tost_h, p_noninf_h, delta, lo95, hi95):
-    if p_zero_h < .05: v = "D better (superior)" if diff < 0 else "D worse (inferior)"
+    if p_zero_h < .05:
+        v = "D better (superior)" if diff < 0 else "D worse (inferior)"
+        if abs(diff) < delta: v += " [practically negligible]"
     elif p_tost_h < .05: v = "equivalent"
     elif p_noninf_h < .05: v = "non-inferior only"
     else: v = "inconclusive"

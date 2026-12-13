@@ -5,7 +5,7 @@ from research.pharma_mas_forecasting.src.evaluation import equivalence as EQ
 PKG = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")); margin = json.load(open(os.path.join(PKG, "results", "final", "margin.json")))
 files = sorted(glob.glob(os.path.join(PKG, "results", "corruption", "seed[0-9].joblib"))); R = {int(os.path.basename(f)[4]): joblib.load(f) for f in files}; seeds = sorted(R)
 print("seeds", seeds); rng = np.random.default_rng(3); B = 2000
-conds = sorted({k[:4] for s in seeds for k in R[s] if k[0] != "meta"}, key=str); allnets = sorted({n for s in seeds for d in range(2) for n in R[s][("meta", d)]["nets"]}); nid = {n: i for i, n in enumerate(allnets)}
+conds = sorted({k[1:4] for s in seeds for k in R[s] if k[0] != "meta"}, key=str); allnets = sorted({n for s in seeds for d in range(2) for n in R[s][("meta", d)]["nets"]}); nid = {n: i for i, n in enumerate(allnets)}
 def collect(feed_mech_sev, H, a, b):
     """-> per-network mean diff over (seed, draw) [NaN if the network never appeared], per-seed means, per-draw means"""
     S = np.zeros(len(allnets)); C = np.zeros(len(allnets)); per_seed = []; per_draw = {0: [], 1: []}
@@ -24,9 +24,9 @@ for H in (30, 60):
     for a, b in (("D", "A_aug"), ("D", "E_aug")):
         for c in conds:
             x, ps, pdw = collect(c, H, a, b); bt, mu = boot(x); st = EQ.stats(bt, delta)
-            rows.append(dict(H=H, A=a, B=b, feed=c[1], mech=c[2], severity=c[3], diff=mu, seed_sd=ps.std(ddof=1) if len(ps) > 1 else np.nan, draw_gap=abs(pdw[0] - pdw[1]), seeds_neg=int((ps < 0).sum()), n_seeds=len(ps), delta=delta, **st))
+            rows.append(dict(H=H, A=a, B=b, feed=c[0], mech=c[1], severity=c[2], diff=mu, seed_sd=ps.std(ddof=1) if len(ps) > 1 else np.nan, draw_gap=abs(pdw[0] - pdw[1]), seeds_neg=int((ps < 0).sum()), n_seeds=len(ps), delta=delta, **st))
         # pooled over all conditions / per mechanism
-        for lab, sel in (("ALL", lambda c: True), ("shuffle", lambda c: c[2] == "shuffle"), ("noise", lambda c: c[2] == "noise"), ("stuck", lambda c: c[2] == "stuck")):
+        for lab, sel in (("ALL", lambda c: True), ("shuffle", lambda c: c[1] == "shuffle"), ("noise", lambda c: c[1] == "noise"), ("stuck", lambda c: c[1] == "stuck")):
             xs = [collect(c, H, a, b) for c in conds if sel(c)]; x = np.nanmean(np.stack([t[0] for t in xs]), 0); ps = np.mean([t[1] for t in xs], 0); bt, mu = boot(x); st = EQ.stats(bt, delta)
             rows.append(dict(H=H, A=a, B=b, feed=lab, mech="pooled", severity=np.nan, diff=mu, seed_sd=ps.std(ddof=1) if len(ps) > 1 else np.nan, draw_gap=np.nan, seeds_neg=int((ps < 0).sum()), n_seeds=len(ps), delta=delta, **st))
 D = pd.DataFrame(rows); cell = D.feed.isin(["ALL", "shuffle", "noise", "stuck"]) == False
