@@ -14,15 +14,19 @@ PAIRS = [("D", "A"), ("D", "C3_gbm"), ("D", "C2_lr"), ("D", "C1_mean"), ("D", "E
          ("C2_lr", "A"), ("D", "D_clean_trained"), ("D", "D_no_corroboration"), ("D", "D_no_contradiction"), ("D", "D_no_staleness"),
          ("D", "D_no_missing"), ("D", "D_no_followup"), ("D", "D_b0"), ("D", "D_b6"), ("A", "A_aug"), ("D", "A_aug")]
 
+HEADLINE = {("D", "A"), ("D", "C3_gbm"), ("D", "E_single_agent"), ("E_single_agent", "A"), ("D", "A_aug"), ("C3_gbm", "A")}
+
+
 def main():
     X = A.table(SPLIT); P = joblib.load(os.path.join(CACHE, "arch_preds.joblib"))["preds"]
     rows = []
     for H in A.HORIZONS:
-        y = X[f"y{H}"].to_numpy(); mk = y >= 0; pb = EM.PairedBoot(X.scenario_id.to_numpy()[mk], y[mk], B=1000, B_rank=200, seed=H)
+        y = X[f"y{H}"].to_numpy(); mk = y >= 0; pb = EM.PairedBoot(X.scenario_id.to_numpy()[mk], y[mk], B=1000, B_rank=100, seed=H)
         fam = {}
         for a, b in PAIRS:
             if (SPLIT, H, a) not in P or (SPLIT, H, b) not in P: continue
-            r = pb.compare(P[(SPLIT, H, a)][mk].astype(float), P[(SPLIT, H, b)][mk].astype(float))
+            kinds = ("log_loss", "brier", "auroc", "auprc") if (a, b) in HEADLINE else ("log_loss", "brier")
+            r = pb.compare(P[(SPLIT, H, a)][mk].astype(float), P[(SPLIT, H, b)][mk].astype(float), kinds=kinds)
             for m, v in r.items():
                 rows.append(dict(split=SPLIT, H=H, a=a, b=b, metric=m, **v)); 
                 if m == "log_loss": fam[f"{a}|{b}"] = v["p_boot"]
