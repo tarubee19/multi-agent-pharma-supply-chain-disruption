@@ -8,7 +8,12 @@ import numpy as np, pandas as pd, joblib
 PKG = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 R = {}
 for f in sorted(glob.glob(os.path.join(PKG, "results", "multiseed", "seed*.joblib"))):
+    if os.path.basename(f).startswith("eaug_"): continue
     d = joblib.load(f); R[d["seed"]] = d["res"]
+for f in sorted(glob.glob(os.path.join(PKG, "results", "multiseed", "eaug_seed*.joblib"))):   # failure-trained single agent, same scenarios
+    d = joblib.load(f)
+    if d["seed"] in R: R[d["seed"]].update(d["res"])
+R = {s_: r for s_, r in R.items() if all(k in r for k in [(sc, 30, "E_aug") for sc in ("rand_q0.50",)]) } if os.environ.get("REQUIRE_EAUG") else R
 seeds = sorted(R); S = len(seeds); print("seeds", seeds)
 keys = list(R[seeds[0]]); scen = sorted({k[0] for k in keys}); Hs = sorted({k[1] for k in keys}); var = sorted({k[2] for k in keys})
 def per_net(sc, H, v):   # seeds x networks mean loss
@@ -16,7 +21,7 @@ def per_net(sc, H, v):   # seeds x networks mean loss
 def wts(sc, H, v): return R[seeds[0]][(sc, H, v)]["n"].astype(float)
 rng = np.random.default_rng(0); B = 2000
 def pooled(m, w): return (m * w).sum(-1) / w.sum()
-PAIRS = [("D", "A"), ("D", "A_aug"), ("D", "C3_gbm"), ("D", "E_single_agent"), ("A_aug", "A"), ("D", "C1_mean"), ("C3_gbm", "A_aug"), ("E_single_agent", "A")]
+PAIRS = [("D", "A"), ("D", "A_aug"), ("D", "C3_gbm"), ("D", "E_single_agent"), ("A_aug", "A"), ("D", "C1_mean"), ("C3_gbm", "A_aug"), ("E_single_agent", "A"), ("D", "E_aug"), ("A_aug", "E_aug"), ("E_aug", "E_single_agent"), ("C3_gbm", "E_aug"), ("E_aug", "A")]
 rows = []
 for sc in scen:
     for H in Hs:
@@ -44,4 +49,4 @@ for sc in scen:
             r = {m: np.array([R[s][(sc, H, v)][m] for s in seeds]) for m in ("log_loss", "brier", "auroc", "auprc")}
             ab.append(dict(scenario=sc, H=H, variant=v, **{f"{m}_mean": x.mean() for m, x in r.items()}, **{f"{m}_sd": (x.std(ddof=1) if S > 1 else np.nan) for m, x in r.items()}))
 pd.DataFrame(ab).to_csv(os.path.join(PKG, "results", "multiseed", "abs_multiseed.csv"), index=False)
-print(pd.DataFrame(rows).query("scenario in ['rand_q0.00','rand_q0.50','rand_q0.75','struct_external'] and A=='D' and B in ['A','A_aug','C3_gbm']").round(5).to_string())
+print(pd.DataFrame(rows).query("scenario in ['rand_q0.50'] and A=='D'").round(5).to_string())
