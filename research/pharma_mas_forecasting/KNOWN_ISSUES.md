@@ -5,3 +5,7 @@
 4. Earlier-phase `test`/OOD splits are not untouched; the holdout is.
 5. Specialist and centralised models share one learner class; conclusions may differ for other learners.
 6. No LLM experiment (no API access); no operational simulation (E13).
+7. Original MAPSC test suite needs the gitignored `cache/v2p3/` tables; absent in a fresh checkout. We supplied copies of our identical val/test tables there to run it.
+8. Learner randomness: only seed 0 for learners (availability seeds 0–2 only for E7); no multi-seed variance for model training.
+9. Holdout paired statistics are not multiplicity-corrected; test-split family is Holm-corrected within horizon only for log loss.
+10. A_aug was added post hoc (before holdout evaluation) — see D10.

@@ -38,3 +38,26 @@ Paired network-bootstrap (seed-0 pattern; `results/statistical_analysis/e7_paire
 ## E8 noisy / delayed / dropped signals — `results/robustness/e8_perturbation.csv`
 Dropping records, delaying observations and their combination degrade all architectures almost equally (A ≈ D ≈ E to 4 decimals). The decoy injection (10%/30% of leading
 alerts copied to wrong nodes) had **no measurable effect** (contradiction-flag rate 6.8% → 7.4%): that perturbation was too weak to test contradiction handling; a stronger one is needed before any claim.
+
+## E8b strong decoys (100% / 300% extra misattributed leading alerts) — `e8b_strong_decoys.py`
+Contradiction-flag rate rises 6.8% → 8.6% → 11.8%, but forecast quality barely changes for any model (H=30 log loss A .1237→.1245, D .1239→.1250, E .1237→.1244): D is not
+more robust than A or E to this contradictory-evidence stress; the Coordinator's contradiction detection has no measurable forecasting benefit in this benchmark.
+
+## E12 early warning, test, 5% alert budget frozen on validation — `e12_early_warning.py`, `results/early_warning/e12_test.csv`
+60-day window (1,499 onsets): event recall A .452, D .454, E .460, C3 .440, C1 .366; median lead 29–34 d; warning precision ≈ .22; ≈0.17 false alerts per supplier-month.
+30-day window (1,576 onsets): recall A .400, D .386, E .398; median lead 18 d. No architecture warns materially more events than the centralised model.
+About 55% of onsets are missed at this budget (unwarnable by design; Phase 2 reported 63% unwarnable at H=30).
+
+## FINAL HOLDOUT (`holdout_iid`, 400 fresh networks; evaluated once, design frozen) — `final_holdout.py`
+Log loss H=7/14/30/60 (full availability): A .0393/.0696/.1288/.2183; D .0392/.0696/.1289/.2182; E .0394/.0698/.1290/.2185; C3 .0394/.0699/.1290/.2185; C1 .0410/.0725/.1326/.2233.
+Paired D−A (full): +0.00003…−0.00012, all CIs include 0. D−C3: −0.0001…−0.0003 (significant at H=7,14,60 without correction). D−E: CIs include 0 at H=14,30,60.
+Availability q=0.5 (one seed): D − A = −0.0020/−0.0033/−0.0036/−0.0073 (all CIs exclude 0); D − A_aug = −0.0001/−0.0002/−0.0004/−0.0008 (CIs exclude 0, tiny); A_aug − A = −0.0019…−0.0065.
+Early warning (5% budget from validation): recall at 60 d: A .445, D .439, E .460, C3 .451; median lead 31–32 d.
+The holdout reproduces the test-split conclusions: no advantage with complete information; large benefit of failure-aware training; negligible residual benefit of the agent decomposition.
+
+## Test-split paired statistics (Holm within horizon, `results/statistical_analysis/paired_test.csv`)
+D − A log loss: +0.00007/+0.00016/+0.00032/+0.00036 (H=7..60; CIs include 0 except H=30 [0.00006, 0.00056], Holm p=0.108). D − C3: −0.00007/−0.00026/−0.00037/−0.00047 (Holm p=.97/.018/.018/.024). D − E: CIs include 0.
+OOD (H=30 log loss, A/D/E): ood_network .1320/.1325/.1323; ood_noise .1386/.1387/.1385; ood_severe .1993/.2000/.1997; ood_signal .1210/.1209/.1209. Calibration is identical across architectures
+(severe: intercept +0.48 for all — probabilities too low, as in Phase 3; noise slope .89–.92). Coordination does not repair OOD miscalibration.
+Per disruption type (H=30 AUROC, pooled over tiers): discontinuation .94–.95, regulatory .83, logistics .81–.82, quality .81, natural disaster .58–.59, API shortage .33–.36 (below 0.5
+because API-maker nodes have lower base rates and API-shortage positives are all API nodes: a pooled-tier artefact, not within-tier skill; no architecture differs materially).

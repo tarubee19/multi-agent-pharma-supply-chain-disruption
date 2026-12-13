@@ -10,3 +10,8 @@
 | D7 | 2026-12-13 | LLM coordinator (E6) not executed: no API access in sandbox | honest scope |
 | D8 | 2026-12-13 | E13 operational simulation not executed; existing Phase 5/7R pipelines unchanged | scope/compute; documented |
 | D9 | 2026-12-13 | arxiv.org unreachable → literature verification limited to search snippets; flagged | network allowlist |
+| D10 | 2026-12-13 | Added A_aug (failure-augmented centralised model) as a fair rival after seeing that D beat clean-trained A under unavailability | otherwise the robustness comparison would be confounded by training distribution; added BEFORE the holdout was evaluated; reported as a post-hoc control |
+| D11 | 2026-12-13 | Follow-up budget selected on validation (b*=6 everywhere) | pre-specified rule; the result shows budgets <6 never pay off |
+| D12 | 2026-12-13 | First decoy-injection test judged too weak (no effect); added E8b (100/300%) | documented; both reported |
+| D13 | 2026-12-13 | Holdout design frozen before evaluation; no changes after | protocol |
+| D14 | 2026-12-13 | stats_compare.py restructured (full metrics only for headline pairs) after a 30+ min run | compute only; no result-dependent change |
