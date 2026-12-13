@@ -1,0 +1,12 @@
+,api_supplier,manufacturer
+otif_rate__never,1.0,0.0
+lead_time_dev_days__never,1.0,0.0
+fulfil_cv__never,1.0,0.0
+responsiveness_days__never,1.0,0.0
+utilisation__never,1.0,0.0
+batch_reject_rate__never,0.0067843874,0.00036139603
+deviations__never,0.0067843874,0.00035279137
+open_investigations__never,0.0067843874,0.00035279137
+release_delay_days__never,1.0,0.0003700007
+credit_risk_score__never,1.7003476e-05,4.3023338e-05
+payment_terms_stress_days__never,1.0,8.6046675e-06

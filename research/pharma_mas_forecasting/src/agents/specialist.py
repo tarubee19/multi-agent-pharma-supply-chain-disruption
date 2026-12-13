@@ -48,6 +48,17 @@ class SpecialistAgent:
         self.views = {"basic": basic_cols(self.cols), "deep": list(self.cols)}
         self.models = {}                                       # (view,H) -> [fold models]
 
+    @staticmethod
+    def folds(groups, seed):
+        """seed 0 keeps the original deterministic GroupKFold; other seeds draw a random network->fold assignment."""
+        n = len(groups)
+        if seed == 0:
+            return list(GroupKFold(FOLDS).split(np.zeros(n), groups=groups))
+        u, inv = np.unique(groups, return_inverse=True)
+        fid = np.random.default_rng(10_000 + seed).permutation(len(u)) % FOLDS
+        f = fid[inv]
+        return [(np.where(f != k)[0], np.where(f == k)[0]) for k in range(FOLDS)]
+
     def fit_oof(self, X, groups, Y, seed=0):
         """Fit fold models; return out-of-fold probabilities {(view,H): p over ALL rows} (rows with y<0 are scored too)."""
         oof = {}
@@ -55,7 +66,7 @@ class SpecialistAgent:
             M = A.to_matrix(X, vc)
             for H in self.horizons:
                 y = Y[H]; p = np.full(len(X), np.nan); ms = []
-                for k, (tr, te) in enumerate(GroupKFold(FOLDS).split(M, groups=groups)):
+                for k, (tr, te) in enumerate(self.folds(groups, seed)):
                     tr = tr[y[tr] >= 0]
                     m = learners.make(self.learner, seed=seed + k).fit(M[tr], y[tr]); ms.append(m); p[te] = m.predict(M[te])
                 self.models[(view, H)] = ms; oof[(view, H)] = p

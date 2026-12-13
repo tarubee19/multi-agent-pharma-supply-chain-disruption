@@ -1,0 +1,57 @@
+{
+ "onsets_by_tier_type": {
+  "api_shortage": {
+   "api_supplier": 371,
+   "manufacturer": 0
+  },
+  "discontinuation": {
+   "api_supplier": 0,
+   "manufacturer": 138
+  },
+  "logistics_disruption": {
+   "api_supplier": 0,
+   "manufacturer": 198
+  },
+  "natural_disaster": {
+   "api_supplier": 143,
+   "manufacturer": 146
+  },
+  "quality_failure": {
+   "api_supplier": 0,
+   "manufacturer": 561
+  },
+  "regulatory_action": {
+   "api_supplier": 0,
+   "manufacturer": 197
+  }
+ },
+ "rows_by_tier": {
+  "api_supplier": 117623,
+  "manufacturer": 116216
+ },
+ "base_rate_H7": {
+  "manufacturer": 0.010606626103410264,
+  "api_supplier": 0.004368311291526849
+ },
+ "base_rate_H14": {
+  "manufacturer": 0.02105604146420473,
+  "api_supplier": 0.008784925276153346
+ },
+ "base_rate_H30": {
+  "manufacturer": 0.04485683231473727,
+  "api_supplier": 0.018781954488860633
+ },
+ "base_rate_H60": {
+  "manufacturer": 0.08996874534901027,
+  "api_supplier": 0.03829219232302259
+ },
+ "best_single_feature_strength_api_shortage_on_api_nodes": 0.07891149219873439,
+ "best_single_feature_strength_quality_failure_on_mfr_nodes": 0.07675569760396617,
+ "api_event_duration_median_days": 132.5,
+ "quality_event_duration_median_days": 121.5,
+ "api_events": 378,
+ "api_pathways": {
+  "health_hazard": 378
+ },
+ "api_onset_share_in_label_set": 0.21151653363740022
+}

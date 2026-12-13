@@ -31,6 +31,19 @@ def avail_matrix(X, q, seed):
     return (~down[inv]).astype(np.float32)
 
 
+def avail_matrix_row(X, q, seed):
+    """Independent per-(row, specialist) failures (transient outages)."""
+    return (np.random.default_rng(seed).random((len(X), len(SPECS))) >= q).astype(np.float32)
+
+
+def avail_down(X, down):
+    """Structured failure: the listed specialists are unavailable for every row."""
+    a = np.ones((len(X), len(SPECS)), np.float32)
+    for s in down:
+        a[:, SPECS.index(s)] = 0
+    return a
+
+
 def mask_columns(X, avail, groups):
     """Copy of X in which the columns of unavailable specialists are NaN (what a centralised model would see);
     tier/region (network specialist) become 'UNK' so no one-hot/flag survives."""
