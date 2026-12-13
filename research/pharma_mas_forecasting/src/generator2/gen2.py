@@ -70,7 +70,7 @@ def generate(n_net, seed, step=14):
     reg_shock = np.zeros(NG, np.float32); demand = np.zeros(N, np.float32); epi_until = np.full((N, 4), -1); epi_amp = np.zeros((N, 4), np.float32)
     pend_day = {k: np.full(N if k != "natural_disaster" else NG, -1) for k in TYPES}; pend_lead = {k: np.ones_like(v, float) for k, v in pend_day.items()}
     pend_sil = {k: np.zeros_like(v, bool) for k, v in pend_day.items()}; last_ev = {k: np.zeros(N) - rng.uniform(0, 400, N) for k in TYPES}
-    disr_until = np.full(N, -1); in_disr = np.zeros((T, N), bool); onset = np.zeros((T, N), bool)
+    disr_until = np.full(N, -1); in_disr = np.zeros((T, N), bool); onset = np.zeros((T, N), bool); otype = np.full((T, N), -1, np.int8)
     S = {s: np.full((T, N), np.nan, np.float32) for s in SIG}; A = {a: np.zeros((T, N), np.float32) for a in ALERTS}
     conf = np.full((T, N), np.nan, np.float32); srcs = np.zeros((T, N), np.float32); dups = np.zeros((T, N), np.float32); vague = np.zeros((T, NG), np.float32); evrep_g = np.zeros((T, NG), np.float32)
     storm_prob = np.full((T, NG), np.nan, np.float32); storm_open = np.zeros((T, NG), np.float32); storm_rev = np.zeros((T, NG), np.float32); storm_cx = np.zeros((T, NG), np.float32)
@@ -118,7 +118,7 @@ def generate(n_net, seed, step=14):
             else: hit = (d0 == t) & ~dis
             if hit.any():
                 dd = CFG[k][3]; dl = np.full(N, 10 ** 6) if dd is None else np.maximum(1, rng.lognormal(np.log(dd[0]), dd[1], N)).astype(int)
-                onset[t] |= hit; disr_until = np.where(hit, t + dl, disr_until); last_ev[k] = np.where(hit, t, last_ev[k]); dis = disr_until > t; dsf = dis.astype(np.float32)
+                onset[t] |= hit; otype[t][hit] = TYPES.index(k); disr_until = np.where(hit, t + dl, disr_until); last_ev[k] = np.where(hit, t, last_ev[k]); dis = disr_until > t; dsf = dis.astype(np.float32)
                 A["eventrep"][min(t + int(rng.integers(0, 6)), T - 1)] += hit
             if k != "natural_disaster": pend_day[k] = np.where(d0 <= t, -1, d0)
             else: pend_day[k] = np.where(d0 <= t, -1, d0)
@@ -201,13 +201,17 @@ def generate(n_net, seed, step=14):
         if c in ("tier", "region"): continue
         df[c] = np.asarray(out[c], np.float32).reshape(-1)
     for H in HORIZONS: df[f"y{H}"] = y[H].reshape(-1)
-    df["_onset_type_dummy"] = 0; df = df.drop(columns="_onset_type_dummy")
-    return df[["scenario_id", "node_id", "t"] + cols + [f"y{H}" for H in HORIZONS]]
+    # analysis-only metadata (NOT features): type and lead of the next onset within 60 days, aligned with the table rows
+    nxt = np.full((T + 1, N), -1, np.int64)
+    for t in range(T - 1, -1, -1): nxt[t] = np.where(onset[t], t, nxt[t + 1])
+    ni = nxt[tdays + 1]; ok = (ni >= 0) & (ni <= tdays[:, None] + 60); typ = np.where(ok, np.take_along_axis(otype.astype(np.int64), np.maximum(ni, 0), 0), -1)
+    meta = pd.DataFrame({"next_type": np.array(TYPES + ["none"])[np.where(typ >= 0, typ, len(TYPES))].reshape(-1), "days_to_next": np.where(ok, ni - tdays[:, None], -1).reshape(-1)})
+    return meta, df[["scenario_id", "node_id", "t"] + cols + [f"y{H}" for H in HORIZONS]]
 
 
 if __name__ == "__main__":
     import sys, time
     PKG = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-    split, n_net, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); t0 = time.time(); df = generate(n_net, seed)
-    os.makedirs(os.path.join(PKG, "data", "g2"), exist_ok=True); df.to_parquet(os.path.join(PKG, "data", "g2", f"{split}.parquet"))
+    split, n_net, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); t0 = time.time(); meta, df = generate(n_net, seed)
+    os.makedirs(os.path.join(PKG, "data", "g2"), exist_ok=True); df.to_parquet(os.path.join(PKG, "data", "g2", f"{split}.parquet")); meta.to_parquet(os.path.join(PKG, "data", "g2", f"{split}_meta.parquet"))
     print(split, df.shape, {f"y{H}": round(float((df[f'y{H}'] == 1).sum() / max((df[f'y{H}'] >= 0).sum(), 1)), 4) for H in HORIZONS}, round(time.time() - t0), "s")
