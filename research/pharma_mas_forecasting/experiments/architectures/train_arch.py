@@ -15,7 +15,7 @@ from research.pharma_mas_forecasting.src.forecasting import learners, calibrate
 from research.pharma_mas_forecasting.src.evaluation import metrics as EM
 
 CACHE = os.path.join(A.PKG, "data", "cache"); log = lambda *a: print(time.strftime("%H:%M:%S"), *a, flush=True)
-SEED = int(os.environ.get("SEED", "0"))
+SEED = int(os.environ.get("SEED", "0")); FAMILY = os.environ.get("FAMILY", "gbm"); PRE = ("g2_" if os.environ.get("GEN") == "g2" else "") + ("gru_" if FAMILY == "gru" else "")
 BUDGETS = (0, 1, 2, 3, 6)
 AUG_Q = (0.0, 0.2, 0.4)
 
@@ -30,11 +30,18 @@ def main():
     if os.environ.get("SMOKE"):
         tr = tr[tr.scenario_id.isin(sorted(tr.scenario_id.unique())[:60])].reset_index(drop=True)
         va = va[va.scenario_id.isin(sorted(va.scenario_id.unique())[:30])].reset_index(drop=True)
-    t0 = time.time(); sysm = SY.AgentSystem().fit_agents(tr, seed=SEED); log("agents fitted", round(time.time() - t0), "s")
+    t0 = time.time(); sysm = SY.AgentSystem(learner="gru" if FAMILY == "gru" else "lgbm", family=FAMILY).fit_agents(tr, seed=SEED); log("agents fitted", round(time.time() - t0), "s")
     Ytr, Yva = SY.labels(tr), SY.labels(va)
     pred_va = sysm.predict_all(va)
     sysm.thr = {}                                        # H -> spec -> threshold ; plus 'all'
     bundle = dict(sysm=sysm, meta={}, choice={}, aug_model={}, calib={})
+    bundle["family"] = FAMILY
+    if FAMILY == "gru":                       # centralised GRUs: clean-trained and failure-trained (same augmentation as D / A_aug / E_aug)
+        from research.pharma_mas_forecasting.src.agents.seq_specialist import SeqCentral
+        t1 = time.time(); Yd = {H: Ytr[H] for H in A.HORIZONS}; plain = SeqCentral("all", sysm.cols).fit(tr, Yd, SEED)
+        stack = pd.concat([SY.mask_columns(tr, SY.avail_matrix(tr, q, 100 + k + 1000 * SEED), sysm.groups) for k, q in enumerate(AUG_Q)], ignore_index=True)
+        aug = SeqCentral("all", sysm.cols); aug.stats = plain.stats; aug = aug.fit(stack, {H: np.concatenate([Ytr[H]] * len(AUG_Q)) for H in A.HORIZONS}, SEED); del stack
+        bundle["gru_central"] = dict(plain=plain, aug=aug); log("centralised GRUs trained", round(time.time() - t1), "s")
     for H in A.HORIZONS:
         t1 = time.time()
         ftr = sysm.findings(tr, H=H, oof=sysm.oof)
@@ -81,15 +88,16 @@ def main():
         ef = SY.single_agent_features(sf_tr, tr, H, thr_all); ef["_thr"] = thr_all
         names = [k for k in ef if not k.startswith("_")]
         bundle["meta"][(H, "E")] = (M.GBMStacker(names=names, seed=SEED).fit({k: v[m1] for k, v in ef.items() if k in names}, Ytr[H][m1]), thr_all)
-        # A_aug: centralised model trained with group-dropout augmentation
-        Mtr = A.to_matrix(tr, sysm.cols); mats, ys = [], []
-        for k, q in enumerate(AUG_Q):
-            av = SY.avail_matrix(tr, q, 100 + k + 1000 * SEED); Xm = SY.mask_columns(tr, av, sysm.groups); mats.append(A.to_matrix(Xm, sysm.cols)); ys.append(Ytr[H])
-        Ma, ya = np.vstack(mats), np.concatenate(ys); ma = ya >= 0
-        bundle["aug_model"][H] = learners.LGBM(seed=SEED).fit(Ma[ma], ya[ma]); del Ma, mats
-        bundle["aug_model"][(H, "plain")] = learners.LGBM(seed=SEED).fit(Mtr[m1], Ytr[H][m1])
+        if FAMILY != "gru":
+            # A_aug: centralised model trained with group-dropout augmentation
+            Mtr = A.to_matrix(tr, sysm.cols); mats, ys = [], []
+            for k, q in enumerate(AUG_Q):
+                av = SY.avail_matrix(tr, q, 100 + k + 1000 * SEED); Xm = SY.mask_columns(tr, av, sysm.groups); mats.append(A.to_matrix(Xm, sysm.cols)); ys.append(Ytr[H])
+            Ma, ya = np.vstack(mats), np.concatenate(ys); ma = ya >= 0
+            bundle["aug_model"][H] = learners.LGBM(seed=SEED).fit(Ma[ma], ya[ma]); del Ma, mats
+            bundle["aug_model"][(H, "plain")] = learners.LGBM(seed=SEED).fit(Mtr[m1], Ytr[H][m1])
         log("H", H, "all metas trained", round(time.time() - t1), "s")
-    joblib.dump(bundle, os.path.join(CACHE, "arch_bundle_smoke.joblib" if os.environ.get("SMOKE") else ("arch_bundle.joblib" if SEED == 0 else f"arch_bundle_seed{SEED}.joblib")))
+    joblib.dump(bundle, os.path.join(CACHE, PRE + ("arch_bundle_smoke.joblib" if os.environ.get("SMOKE") else ("arch_bundle.joblib" if SEED == 0 else f"arch_bundle_seed{SEED}.joblib"))))
     log("saved bundle")
 
 if __name__ == "__main__":

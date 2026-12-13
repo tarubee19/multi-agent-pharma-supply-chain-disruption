@@ -33,9 +33,12 @@ def variants(bundle, X, H, avail=None, cache=None, key="clean", which=("A", "A_a
     out = {}
     cols = sysm.cols
     if "A" in which or "A_aug" in which:
-        Mx = A.to_matrix(Xm, cols)
-        out["A"] = bundle["aug_model"][(H, "plain")].predict(Mx)
-        out["A_aug"] = bundle["aug_model"][H].predict(Mx)
+        if bundle.get("family") == "gru":                      # second model family: centralised GRUs (clean-trained / failure-trained)
+            out["A"] = bundle["gru_central"]["plain"].predict_H(Xm)[H]; out["A_aug"] = bundle["gru_central"]["aug"].predict_H(Xm)[H]
+        else:
+            Mx = A.to_matrix(Xm, cols)
+            out["A"] = bundle["aug_model"][(H, "plain")].predict(Mx)
+            out["A_aug"] = bundle["aug_model"][H].predict(Mx)
     f = sysm.findings(X, H=H, pred=cache.spec)
     if "B" in which:
         for j, s in enumerate(SPECS):

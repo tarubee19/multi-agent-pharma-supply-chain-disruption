@@ -1,0 +1,23 @@
+{
+ "7": {
+  "mean_dLL_A_minus_Aaug": 0.001523177290136475,
+  "mean_dSens_pp": 2.383978432505295,
+  "delta_logloss_per_1pp": 0.0006389224287301064
+ },
+ "14": {
+  "mean_dLL_A_minus_Aaug": 0.0021767251319710257,
+  "mean_dSens_pp": 1.6067076143121775,
+  "delta_logloss_per_1pp": 0.001354773645547743
+ },
+ "30": {
+  "mean_dLL_A_minus_Aaug": 0.0027254439638335014,
+  "mean_dSens_pp": 1.5265754444754724,
+  "delta_logloss_per_1pp": 0.0017853319819184942
+ },
+ "60": {
+  "mean_dLL_A_minus_Aaug": 0.0040992152383150975,
+  "mean_dSens_pp": 1.297785505566423,
+  "delta_logloss_per_1pp": 0.0031586230704017462
+ },
+ "rule": "delta_H = log-loss change equivalent to 1 percentage point of sensitivity at 5% alert rate (validation, A vs A_aug, q in {.25,.5,.75}, 5 seeds)"
+}

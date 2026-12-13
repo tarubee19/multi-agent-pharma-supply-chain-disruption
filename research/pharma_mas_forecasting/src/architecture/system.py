@@ -13,6 +13,7 @@ import numpy as np
 
 from ..adapters import mapsc_adapter as A
 from ..agents.specialist import SpecialistAgent, evidence_arrays
+from ..agents.seq_specialist import SeqSpecialistAgent
 from ..coordination.coordinator import SPECS, Coordinator, contradictions, logit
 from ..fusion import meta as M
 
@@ -62,8 +63,8 @@ def mask_columns(X, avail, groups):
 
 
 class AgentSystem:
-    def __init__(self, learner="lgbm"):
-        self.learner = learner
+    def __init__(self, learner="lgbm", family="gbm"):
+        self.learner, self.family = learner, family
 
     def fit_agents(self, Xtr, seed=0):
         cols = A.feature_cols(Xtr)
@@ -72,8 +73,9 @@ class AgentSystem:
         assert sorted(sum(self.groups.values(), [])) == sorted(cols), "specialists must partition the feature set"
         self.cols = cols
         Y = labels(Xtr); g = Xtr.scenario_id.to_numpy()
-        self.agents = {s: SpecialistAgent(s, self.groups[s], self.learner) for s in SPECS}
-        self.single = SpecialistAgent("all", cols, self.learner)
+        Ag = SeqSpecialistAgent if self.family == "gru" else SpecialistAgent
+        self.agents = {s: Ag(s, self.groups[s], self.learner) for s in SPECS}
+        self.single = Ag("all", cols, self.learner)
         self.oof = {}
         for s, ag in self.agents.items():
             self.oof[s] = ag.fit_oof(Xtr, g, Y, seed)

@@ -4,3 +4,4 @@ data/cache/
 results/**/*.parquet
 results/**/raw_*.npz
 __pycache__/
+data/g2/*.parquet

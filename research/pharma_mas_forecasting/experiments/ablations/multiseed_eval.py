@@ -14,11 +14,11 @@ from research.pharma_mas_forecasting.src.architecture import inference as INF, s
 from research.pharma_mas_forecasting.src.forecasting import calibrate
 from research.pharma_mas_forecasting.src.evaluation import metrics as EM
 from sklearn.metrics import average_precision_score, roc_auc_score
-SEED = int(os.environ.get("SEED", "0")); CACHE = A.CACHE.replace("tables", "")
+SEED = int(os.environ.get("SEED", "0")); PRE = os.environ.get("PRE", ""); OUTSUB = os.environ.get("OUTSUB", "multiseed"); ONLY = os.environ.get("SCEN"); CALGEN = os.environ.get("CALGEN"); EVALGEN = os.environ.get("EVALGEN"); CACHE = A.CACHE.replace("tables", "")
 log = lambda *a: print(time.strftime("%H:%M:%S"), "seed", SEED, *a, flush=True)
 WHICH = ("A", "C", "D", "E"); WHICH_LIGHT = ("A", "C", "D")
-bundle = joblib.load(os.path.join(CACHE, "arch_bundle.joblib" if SEED == 0 else f"arch_bundle_seed{SEED}.joblib"))
-va, X = A.table("val"), A.table("test"); cva, cx = INF.Cache(bundle, va), INF.Cache(bundle, X)
+bundle = joblib.load(os.path.join(CACHE, PRE + ("arch_bundle.joblib" if SEED == 0 else f"arch_bundle_seed{SEED}.joblib")))
+va, X = A.table("val", gen=CALGEN), A.table("test", gen=EVALGEN); cva, cx = INF.Cache(bundle, va), INF.Cache(bundle, X)
 cal = {}
 for H in A.HORIZONS:
     v = INF.variants(bundle, va, H, cache=cva, which=WHICH); y = va[f"y{H}"].to_numpy(); mk = y >= 0
@@ -29,6 +29,7 @@ sc_ids = X.scenario_id.to_numpy(); ug, gi = np.unique(sc_ids, return_inverse=Tru
 S = {"rand_q0.00": ("rand", 0.0), "rand_q0.25": ("rand", 0.25), "rand_q0.50": ("rand", 0.5), "rand_q0.75": ("rand", 0.75), "rowiid_q0.50": ("row", 0.5),
      "struct_external": ("down", ("weather", "logistics")), "struct_compliance": ("down", ("regulatory", "financial")), "struct_internal": ("down", ("operations", "network"))}
 S.update({f"single_{s}": ("down", (s,)) for s in SY.SPECS})
+if ONLY: S = {k: v for k, v in S.items() if k in ONLY.split(",")}
 out = {}; t0 = time.time()
 for name, (kind, arg) in S.items():
     av = SY.avail_matrix(X, arg, 5000 + SEED) if kind == "rand" else SY.avail_matrix_row(X, arg, 6000 + SEED) if kind == "row" else SY.avail_down(X, arg)
@@ -41,5 +42,5 @@ for name, (kind, arg) in S.items():
             out[(name, H, k)] = dict(ssum=ssum.astype(np.float64), n=n, auprc=float(average_precision_score(y[mk], q[mk])), auroc=float(roc_auc_score(y[mk], q[mk])),
                                      brier=float(np.mean((q[mk] - y[mk]) ** 2)), log_loss=float(ll.mean()))
     log("scenario", name, round(time.time() - t0), "s")
-joblib.dump(dict(seed=SEED, nets=ug, res=out), os.path.join(A.PKG, "results", "multiseed", f"seed{SEED}.joblib"))
+joblib.dump(dict(seed=SEED, nets=ug, res=out), os.path.join(A.PKG, "results", OUTSUB, f"seed{SEED}.joblib"))
 log("saved")

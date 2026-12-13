@@ -28,7 +28,13 @@ KEYS = ["scenario_id", "node_id", "tier", "region", "t"]
 SPECIALISTS = ("weather", "logistics", "operations", "regulatory", "financial", "network")
 
 
-def table(split, root=None, tag=None, **kw):
+G2DIR = os.path.join(PKG, "data", "g2")
+
+
+def table(split, root=None, tag=None, gen=None, **kw):
+    if (gen if gen is not None else os.environ.get("GEN")) == "g2":                      # second generator lineage (Phase 4): tables are written directly by src/generator2
+        X = pd.read_parquet(os.path.join(G2DIR, f"{split}.parquet")); d = kw.get("days")
+        return (X[X.t.isin(d)] if d is not None else X).reset_index(drop=True)
     root = root or (HOLDOUT_ROOT if split.startswith("holdout") else DATA_ROOT)
     X, rep = build_table(root, split, cache_dir=CACHE, tag=tag, **kw)
     return X
