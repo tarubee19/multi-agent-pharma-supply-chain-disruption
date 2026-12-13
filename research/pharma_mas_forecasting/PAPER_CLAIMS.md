@@ -12,3 +12,10 @@
 | C9 | Architectures do not differ OOD; severe-shift under-prediction persists for all | OOD table | supported |
 | C10 | Early-warning recall at a 5% budget (~45% of onsets at 60 d, median lead ~30 d) is the same for A, D, E | E12 test + holdout | supported |
 | NOT CLAIMED | LLM coordination (not run); operational value (E13 not run); any real-world or hospital-readiness effect; superiority of the proposed architecture | — | — |
+
+## Added in Phase 2 (verified on test, 5 seeds)
+- SUPPORTED: Under 50–75% persistent failures, D and failure-trained centralised models beat clean-trained centralised/single-agent models by 0.0014–0.0051 log loss (5/5 seeds, CI excludes 0).
+- STATISTICALLY INDISTINGUISHABLE: D vs failure-trained centralised A_aug at q=.25–.75 and under compliance/internal structured failures; D vs F at q=.75.
+- NEGATIVE: D is not better than A/A_aug under complete information (D−A +0.00003…+0.00037; tiny); A_aug beats D when weather+logistics are down (≤0.00035).
+- CORRECTED: "API shortage AUROC below chance" → pooled artefact; tier-matched AUROC 0.60–0.62 (val). Real limit: no operational/leading signals for API nodes.
+- NOT CLAIMED: multi-agent superiority; real-world validity; novelty (literature check incomplete); LLM coordinator benefit (E6 not run, deferred, see D17).
