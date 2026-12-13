@@ -26,3 +26,20 @@
 - NOT SUPPORTED: advantages of decomposition in provenance accuracy (73.6% vs 74.4%), corroboration-conditioned precision (higher corroboration → lower precision), failure isolation (flagged or silent).
 - SUPPORTED (qualitative): native per-specialist auditable findings; no re-training per failure pattern.
 - Do not claim: multi-agent superiority; literature novelty; E6 benefit.
+
+## FINAL claim register (supersedes earlier wording where they conflict)
+| Claim | Status | Evidence |
+|---|---|---|
+| D ≥ matched failure-trained comparators in accuracy | NOT SUPPORTED | 0/32 Holm-significant; 31/32 equivalent (±0.5%); max diff .00035 |
+| D ≡ A_aug ≡ E_aug within 0.5% log loss, 100–25% availability, H 7–60 | SUPPORTED (exploratory margin) | results/final/paired_contrasts.csv |
+| Failure-aware training explains robustness | SUPPORTED | A_aug−A, E_aug−E −0.002…−0.006, 5/5 seeds |
+| D beats clean-trained A/E under failures | TRUE BUT NOT A MULTI-AGENT CLAIM | same size as A_aug−A / E_aug−E |
+| D worse than A with complete info | WEAK (+0.0003, uncorrected, CI excludes 0 at H=30) | reference contrast |
+| Coordinator features beat late fusion F | SUPPORTED (small) | D−F −0.0003…−0.0004, 5/5 seeds |
+| Provenance accuracy / deletion faithfulness advantage | NOT SUPPORTED (equal) | P1/P2 equivalent definitions, common rows |
+| Corroboration indicates reliability | NOT SUPPORTED (inverse) | P3 |
+| Silent-corruption isolation advantage | HYPOTHESIS (mixed, unreplicated) | P4b |
+| Native auditable per-feed findings / no retraining per failure pattern | QUALITATIVE | architecture |
+| API-shortage <0.5 AUROC is inverse skill | FALSE (pooling artefact; tier-matched .60–.62) | Task 4 |
+| Novelty of the research question | NOT ESTABLISHED | literature verification blocked |
+| E6/extra agents help | NOT TESTED, deferred | D17/D21 |

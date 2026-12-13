@@ -28,3 +28,12 @@ Matched to D/A_aug: same availability matrices, folds, meta family; only the age
 ## D19 — Seeds: stay at 5 (see seed_budget analysis); revisit only if a headline contrast sits within 1 seed-SD of its CI boundary.
 ## D20 — Architecture-property claims limited to "native auditability / interface", not accuracy or isolation, because P1–P4 found no measurable advantage.
 ## D21 — Literature verification still blocked (arxiv.org / doi.org / api.crossref.org return proxy 403); one connectivity check was made in Phase 3 (blocked); no workaround attempted. No E6 justification emerged: E_aug removes the last asymmetry between decomposed and monolithic training, leaving ≤0.25% gap — E6 stays deferred (D17).
+
+## D22 — Primary family and equivalence margin (declared at final analysis)
+Primary family = D−A_aug and D−E_aug over 4 availabilities × 4 horizons (32), Holm-corrected, two-way bootstrap. Equivalence margin δ = 0.5% of the cell's A_aug log loss (our choice, exploratory). No claim of superiority is made from clean-trained comparators alone.
+## D23 — P1 definitional equivalence
+Attribution comparisons must use one definition and a common row set; native (specialist lift vs TreeSHAP) kept only as secondary and labelled non-equivalent.
+## D24 — Silent-corruption results are hypothesis-generating
+Single corruption draw/fixed test set; to be replicated over several corruption draws and network bootstrap before any isolation claim.
+## D25 — Contribution framing
+Strongest defensible contribution: a controlled, matched-training negative/conditional result — "the apparent benefit of multi-agent decomposition under partial observability is explained by failure-aware training" — plus the reproducible benchmark/leakage-audited protocol. Not: superiority, novelty, deployment readiness.

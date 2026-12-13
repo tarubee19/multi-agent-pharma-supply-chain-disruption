@@ -15,3 +15,10 @@
 | Manuscript draft | written from results (paper/manuscript.md); literature section incomplete |
 | Tests | 10 research tests pass; full suite (original + research): 166 passed, 5 skipped, 0 failed after regenerating the gitignored Phase 4 cache (EXPERIMENT_LOG, Phase 3) |
 | Open | broader literature review; stronger/other learners; real LLM comparison; multi-seed learner variability; operational simulation |
+
+
+## Status after Phase 3 (final consolidation)
+- Done: 5-seed validation; E_aug (failure-trained single agent) implemented with the D/A_aug protocol; consolidated table (7 variants × 4 H × 4 availabilities); Holm-corrected primary contrasts (D vs A_aug/E_aug: 0/32 significant, 31/32 equivalent within 0.5%); architecture-property analyses P1–P4b over 5 seeds with identical attribution definitions; seed-budget decision (5 seeds adequate); original test suite green (166 passed, 5 skipped); architecture diagram (figures/architecture.png); manuscript updated with the matched-training section, limitations and appendix table.
+- Central answer: decomposition gives no demonstrated predictive advantage beyond failure-aware training.
+- Open before submission: (1) original-source literature verification (needs arxiv.org, doi.org, api.crossref.org access) and a novelty statement; (2) replicate silent-corruption analysis over multiple corruption draws/network bootstrap; (3) larger test set or second generator seed lineage; (4) optional: second learner family, failure models matching deployment; (5) copy-edit manuscript, regenerate figures with the final table, decide venue framing.
+- Not started by design: E6, extra agents, E13.
