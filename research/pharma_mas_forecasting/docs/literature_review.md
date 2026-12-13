@@ -64,3 +64,26 @@ Dienes, Qorri & Felföldi (2024), *Pharma supply chain resilience: a systematic 
 * **What we did not find in the (limited, snippet-level) search:** a controlled equal-information comparison of *specialist-agent decomposition with coordination features* against *centralised ML and against a failure-aware centralised control* for calibrated *future* pharmaceutical supplier-disruption forecasting. We therefore describe the question as "not found in a limited search", **not as established novel**. A proper novelty claim requires the full-text review above.
 * **Is the negative finding a defensible contribution?** Yes, but modest and conditional: (i) it is a *controlled null* — equal information, paired network-level statistics, fresh holdout — against a literature in which agentic frameworks are mostly demonstrated without centralised baselines or reported with headline accuracy (cf. the ROC-AUC 0.576 example); (ii) the *failure-aware-training control* is a methodological point that the missing-modality literature already supports (T3), so we should present it as confirming known behaviour in a new domain, not as a discovery; (iii) it holds only for one synthetic generator and one learner family. The strongest publishable framing is the **conditions under which agent decomposition does or does not help forecasting** (see manuscript §Reframing), with the organisational benefits (data ownership, privacy, graceful degradation) as hypotheses for real deployments.
 * Risk to novelty: Zheng et al.'s federated-vs-pooled line may already contain equivalent "distributed vs centralised" findings for supply-chain risk prediction; this must be checked against the full text.
+
+---
+## Phase 4 update — verification attempt and conceptual framework
+
+### 4.1 Verification status (Task 5)
+A second attempt to read the anchor papers from original sources was made in Phase 4 through the session's web tools (first anchor: arXiv 2509.01813, ShortageSim). It failed again: `getaddrinfo ENOTFOUND arxiv.org` — the host is outside the session's allowed network domains. As in Phases 1–2, no mirror or proxy workaround was attempted (the environment instructs not to probe hosts). **Original-source verification therefore remains NOT completed**, and the following are explicitly unmet: DOI resolution, publication status, methodology/dataset/baseline/metric extraction, and expansion beyond what had been read as primary text earlier (the two GitHub READMEs, T1) or recorded bibliographically (T2/T3).
+
+| Anchor | What is known (tier) | Not verified |
+|---|---|---|
+| Zheng, Kong, Brintrup (2023) IJPR 61(23):8115–8132, DOI 10.1080/00207543.2022.2164628 — federated collective risk prediction | bibliographic record (T2) | method details, datasets, metrics, baselines, whether partial feed failure was studied |
+| ShortageSim (AAAI 2026, DOI 10.1609/aaai.v40i45.41172; arXiv 2509.01813) — LLM-agent simulation of drug-shortage policy | bibliographic record (T2) | whether it forecasts onsets or simulates policy responses; evaluation protocol |
+| SCDisrupt-Synth / ISOMORPH (GitHub READMEs, T1) | README claims: small synthetic records / generator descriptions | peer-review status, benchmark comparability |
+Minimum access needed to finish the task: `arxiv.org`, `doi.org`, `api.crossref.org` (and publisher hosts for Zheng et al. and the AAAI proceedings). Until then, **no novelty claim is made** and the related-work text must be read as a research-design framing, not a survey.
+
+### 4.2 Conceptual distinctions used in the paper (definitions, not literature claims)
+* **Monitoring** — continuously collecting and displaying signals about suppliers (dashboards, alerts); no prediction target.
+* **Detection** — deciding from current/past data that a disruption *has already begun* (target at time t is the current state; lead time ≤ 0). Detection systems are evaluated by detection delay and false alarms.
+* **Risk assessment** — static or slowly varying scoring of suppliers/networks (e.g., vulnerability or criticality indices); typically no horizon-specific probability and no as-of evaluation.
+* **Future disruption forecasting** (this study) — estimating, from information observable at t, the probability that a *new* disruption onset occurs in (t, t+H] for H = 7–60 days, evaluated by proper scoring rules (log loss, Brier), discrimination and calibrated alert budgets with explicit exclusion of already-disrupted nodes and right-censoring.
+Practical consequence: studies that label *current* disruptions or use post-onset signals evaluate detection and cannot be compared with onset forecasts without re-labelling; our leakage audit (as-of invariance, no post-onset features, held-out generator lineage) is what keeps the forecasting target distinct.
+
+### 4.3 What would settle novelty
+(1) A search over multi-agent / federated / distributed supply-chain risk prediction restricted to *future onset forecasting under partial feed availability*; (2) a check whether any work compares decomposed systems with *failure-aware centralised* models (the matched control we emphasise); (3) the missing-modality robustness literature (T3 in this file) for the training-time-augmentation mechanism. Items (1)–(3) require the blocked hosts.
