@@ -13,5 +13,5 @@
 | E13 operational simulation | NOT RUN |
 | Statistics | paired network bootstrap, Holm on test family; holdout reported uncorrected |
 | Manuscript draft | written from results (paper/manuscript.md); literature section incomplete |
-| Tests | 10 research tests pass; original MAPSC suite: 154 passed, 6 skipped, 1 failed (missing gitignored Phase 4 cache; see EXPERIMENT_LOG) |
+| Tests | 10 research tests pass; full suite (original + research): 166 passed, 5 skipped, 0 failed after regenerating the gitignored Phase 4 cache (EXPERIMENT_LOG, Phase 3) |
 | Open | broader literature review; stronger/other learners; real LLM comparison; multi-seed learner variability; operational simulation |
