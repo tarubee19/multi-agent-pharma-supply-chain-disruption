@@ -130,3 +130,8 @@ Same splits/budget/metrics as G1; frozen G1 margin; Holm over 32 primary contras
 - H=30 log loss (100/75/50/25%): A .1763/.1840/.1932/.2044; A_aug .1765/.1802/.1844/.1894; D .1770/.1804/.1843/.1892; E_aug .1763/.1801/.1844/.1894; F .1774/.1806/.1844/.1891.
 - D-A_aug +.00052 at 100% (CI excludes 0, < delta), -.00019 at 25% (equivalent). Failure-aware gain is large (A_aug-A -.0088 at 50%); D-F ~ -.0004 at 100% only.
 - Reading: G1 conclusion reproduces (failure-aware training is what matters; D is equivalent to A_aug/E_aug, slightly worse when all feeds are up, never superior). Frozen G1->G2 transfer is a separate distribution-shift result and is not used for architectural comparison.
+
+### G2 per-type analysis (3 seeds, H=30, sensitivity at 5% alert rate, D minus A_aug/E_aug; exploratory, uncorrected, network bootstrap)
+- D higher: natural_disaster +1.8 to +3.2 pp (CI excl. 0 at both 100% and 50%); api_shortage +1.0 pp at 50% (not at 100%); discontinuation +1.9 pp vs E_aug at 50%.
+- D lower: quality_failure -1.5 to -1.7 pp at 100% (-1.2 vs A_aug at 50%); regulatory_action -1.1 pp at 100%.
+- Logistics: no difference. Heterogeneity is mixed in sign, exploratory, and only partly matches G1 (G1: D lower for regulatory/quality at 100%, higher for discontinuation at 50%). Not a basis for a type-specific superiority claim; natural_disaster is the smallest-n (355) of the positive differences.
