@@ -18,7 +18,7 @@ SEED = int(os.environ.get("SEED", "0")); PRE = os.environ.get("PRE", ""); OUTSUB
 log = lambda *a: print(time.strftime("%H:%M:%S"), "seed", SEED, *a, flush=True)
 WHICH = ("A", "C", "D", "E"); WHICH_LIGHT = ("A", "C", "D")
 bundle = joblib.load(os.path.join(CACHE, PRE + ("arch_bundle.joblib" if SEED == 0 else f"arch_bundle_seed{SEED}.joblib")))
-va, X = A.table("val", gen=CALGEN), A.table("test", gen=EVALGEN); cva, cx = INF.Cache(bundle, va), INF.Cache(bundle, X)
+va, X = A.table("val", gen=CALGEN), A.table(os.environ.get("EVALSPLIT", "test"), gen=EVALGEN); cva, cx = INF.Cache(bundle, va), INF.Cache(bundle, X)
 cal = {}
 for H in A.HORIZONS:
     v = INF.variants(bundle, va, H, cache=cva, which=WHICH); y = va[f"y{H}"].to_numpy(); mk = y >= 0

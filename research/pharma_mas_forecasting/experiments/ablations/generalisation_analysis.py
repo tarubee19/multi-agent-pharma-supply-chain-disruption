@@ -29,7 +29,7 @@ for fam, prs in (("primary", PRIM), ("reference", REF)):
             for a, b in prs:
                 diff = pn(sc, H, a) - pn(sc, H, b); N = diff.shape[1]; ps = (diff * w).sum(1) / w.sum(); est = ps.mean(); bt = np.empty(B); si = rng.integers(0, S, (B, S)); ni = rng.integers(0, N, (B, N))
                 for i in range(B): d = diff[si[i]].mean(0)[ni[i]]; ww = w[ni[i]]; bt[i] = (d * ww).sum() / ww.sum()
-                st = EQ.stats(bt, delta); out.append(dict(family=fam, availability_pct=av, H=H, A=NAME[a], B=NAME[b], diff=est, seed_sd=ps.std(ddof=1) if S > 1 else np.nan, lo=st["lo95"], hi=st["hi95"], p_zero=st["p_zero"], p_tost=st["p_tost"], p_noninf=st["p_noninf"], seeds_neg=int((ps < 0).sum()), delta=delta))
+                st = EQ.stats(bt, delta); out.append(dict(family=fam, availability_pct=av, H=H, A=NAME[a], B=NAME[b], diff=est, seed_sd=ps.std(ddof=1) if S > 1 else np.nan, lo=st["lo95"], hi=st["hi95"], lo90=st["lo90"], hi90=st["hi90"], p_zero=st["p_zero"], p_tost=st["p_tost"], p_noninf=st["p_noninf"], seeds_neg=int((ps < 0).sum()), delta=delta))
 C = pd.DataFrame(out); pm = C.family == "primary"
 for col, oc in (("p_zero", "p_zero_holm"), ("p_tost", "p_tost_holm"), ("p_noninf", "p_noninf_holm")): C.loc[pm, oc] = EQ.holm(C.loc[pm, col].to_numpy())
 C["verdict"] = [EQ.verdict(r["diff"], r.p_zero_holm, r.p_tost_holm, r.p_noninf_holm, r.delta, r.lo, r.hi) if r.family == "primary" else "" for _, r in C.iterrows()]

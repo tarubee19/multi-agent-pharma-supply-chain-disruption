@@ -13,7 +13,7 @@ from research.pharma_mas_forecasting.src.adapters import mapsc_adapter as A
 from research.pharma_mas_forecasting.src.architecture import system as SY
 from research.pharma_mas_forecasting.src.agents.specialist import SpecialistAgent, evidence_arrays
 from research.pharma_mas_forecasting.src.fusion import meta as M
-SEED = int(os.environ.get("SEED", "0")); FAMILY = os.environ.get("FAMILY", "gbm"); PRE = ("g2_" if os.environ.get("GEN") == "g2" else "") + ("gru_" if FAMILY == "gru" else ""); CACHE = os.path.join(A.PKG, "data", "cache"); AUG_Q = (0.0, 0.2, 0.4)
+SEED = int(os.environ.get("SEED", "0")); FAMILY = os.environ.get("FAMILY", "gbm"); PRE = ("g2_" if os.environ.get("GEN") == "g2" else "") + (("grufair_" if os.environ.get("GRU_FAIR") == "1" else "gru_") if FAMILY == "gru" else ""); CACHE = os.path.join(A.PKG, "data", "cache"); AUG_Q = (0.0, 0.2, 0.4)
 log = lambda *a: print(time.strftime("%H:%M:%S"), "E_aug seed", SEED, *a, flush=True)
 bundle = joblib.load(os.path.join(CACHE, PRE + ("arch_bundle.joblib" if SEED == 0 else f"arch_bundle_seed{SEED}.joblib")))
 sysm = bundle["sysm"]; cols = sysm.cols
@@ -39,3 +39,9 @@ for H in A.HORIZONS:
     out["meta"][H] = (M.GBMStacker(names=names, seed=SEED).fit({k: v[m] for k, v in ef.items() if k in names}, Ys[H][m]), thr_all)
     log("H", H, "meta trained")
 joblib.dump(out, os.path.join(CACHE, f"{PRE}e_aug_seed{SEED}.joblib")); log("saved")
+
+if FAMILY == "gru" and os.environ.get("GRU_FAIR") == "1":      # convergence / complexity / time record for the fair-budget protocol
+    import json
+    from research.pharma_mas_forecasting.src.agents import seq_specialist as _SS
+    os.makedirs(os.path.join(A.PKG, "results", "grufair"), exist_ok=True)
+    json.dump(_SS.FITLOG, open(os.path.join(A.PKG, "results", "grufair", "fitlog_eaug_seed" + str(SEED) + ".json"), "w"))

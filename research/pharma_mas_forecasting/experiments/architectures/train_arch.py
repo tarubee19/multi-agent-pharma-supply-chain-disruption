@@ -15,7 +15,7 @@ from research.pharma_mas_forecasting.src.forecasting import learners, calibrate
 from research.pharma_mas_forecasting.src.evaluation import metrics as EM
 
 CACHE = os.path.join(A.PKG, "data", "cache"); log = lambda *a: print(time.strftime("%H:%M:%S"), *a, flush=True)
-SEED = int(os.environ.get("SEED", "0")); FAMILY = os.environ.get("FAMILY", "gbm"); PRE = ("g2_" if os.environ.get("GEN") == "g2" else "") + ("gru_" if FAMILY == "gru" else "")
+SEED = int(os.environ.get("SEED", "0")); FAMILY = os.environ.get("FAMILY", "gbm"); PRE = ("g2_" if os.environ.get("GEN") == "g2" else "") + (("grufair_" if os.environ.get("GRU_FAIR") == "1" else "gru_") if FAMILY == "gru" else "")
 BUDGETS = (0, 1, 2, 3, 6)
 AUG_Q = (0.0, 0.2, 0.4)
 
@@ -102,3 +102,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+if FAMILY == "gru" and os.environ.get("GRU_FAIR") == "1":      # convergence / complexity / time record for the fair-budget protocol
+    import json
+    from research.pharma_mas_forecasting.src.agents import seq_specialist as _SS
+    os.makedirs(os.path.join(A.PKG, "results", "grufair"), exist_ok=True)
+    json.dump(_SS.FITLOG, open(os.path.join(A.PKG, "results", "grufair", "fitlog_arch_seed" + str(SEED) + ".json"), "w"))

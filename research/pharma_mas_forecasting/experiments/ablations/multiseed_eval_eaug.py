@@ -20,7 +20,7 @@ def pred(X, avail):
         mdl, thr = ea["meta"][H]; sf = dict(basic=pr[("basic", H)], deep=pr[("deep", H)], **ev)
         out[H] = mdl.predict(SY.single_agent_features(sf, Xm, H, thr))
     return out
-va, X = A.table("val", gen=CALGEN), A.table("test", gen=EVALGEN); cal = {}; pv = pred(va, None)
+va, X = A.table("val", gen=CALGEN), A.table(os.environ.get("EVALSPLIT", "test"), gen=EVALGEN); cal = {}; pv = pred(va, None)
 for H in A.HORIZONS:
     y = va[f"y{H}"].to_numpy(); mk = y >= 0; cal[H] = calibrate.choose(pv[H][mk], y[mk], va.scenario_id.to_numpy()[mk])[1]
 log("calibrators; platt:", [H for H, c in cal.items() if c is not None])
