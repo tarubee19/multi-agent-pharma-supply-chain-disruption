@@ -22,3 +22,6 @@
 - Central answer: decomposition gives no demonstrated predictive advantage beyond failure-aware training.
 - Open before submission: (1) original-source literature verification (needs arxiv.org, doi.org, api.crossref.org access) and a novelty statement; (2) replicate silent-corruption analysis over multiple corruption draws/network bootstrap; (3) larger test set or second generator seed lineage; (4) optional: second learner family, failure models matching deployment; (5) copy-edit manuscript, regenerate figures with the final table, decide venue framing.
 - Not started by design: E6, extra agents, E13.
+
+## Phase 5 status
+- G2 retrain (3 seeds) done; G2 per-type done; GRU seed 0 done (confounded baseline; seed 1 not run); manuscript sections 5.4-5.9 added. Pending: literature (blocked), PAPER_CLAIMS update, optional GRU val-selected-budget rerun.
