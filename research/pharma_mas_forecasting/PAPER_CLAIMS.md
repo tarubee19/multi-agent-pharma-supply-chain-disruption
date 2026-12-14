@@ -43,3 +43,12 @@
 | API-shortage <0.5 AUROC is inverse skill | FALSE (pooling artefact; tier-matched .60–.62) | Task 4 |
 | Novelty of the research question | NOT ESTABLISHED | literature verification blocked |
 | E6/extra agents help | NOT TESTED, deferred | D17/D21 |
+
+## Phase 5 claims (evidence -> results/final/*)
+- C-G2: G1 conclusion reproduces on retrained G2 (3 seeds): D never superior to A_aug/E_aug; 28/32 equivalent, 4/32 D slightly worse (< margin). Evidence: g2_retrain_contrasts.csv. SUPPORTED.
+- C-G2T: Frozen G1->G2 transfer fails (AUROC ~0.52-0.56): distribution shift, not architecture. Evidence: g2_frozen_consolidated.csv. SUPPORTED, not an architectural claim.
+- C-GRU: GRU family INCONCLUSIVE (1 seed; failure-trained centralised GRU under-optimised, A_aug worse than A at 100%). No claim of multi-agent superiority. Evidence: gru_contrasts.csv.
+- C-CORR: D pooled corruption damage lower by ~0.0003 (< margin), feed-dependent (weather worse). Evidence: corruption_replication.csv. SUPPORTED, practically negligible.
+- C-TYPE: type heterogeneity mixed in sign, exploratory; no type-specific claim.
+- C-MARGIN: delta derived on G1 validation (margin.json); benchmark-specific, not universal; fixed after Phase 3 test contrasts were seen.
+- NOT CLAIMED: novelty; real-world/hospital readiness; GRU-family architectural conclusion.
