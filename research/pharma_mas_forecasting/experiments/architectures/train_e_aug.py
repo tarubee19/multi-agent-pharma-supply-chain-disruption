@@ -27,7 +27,8 @@ if FAMILY == "gru":
     from research.pharma_mas_forecasting.src.agents.seq_specialist import SeqSpecialistAgent
     agent = SeqSpecialistAgent("all_aug", cols, "gru"); agent.stats = sysm.single.stats
 else:
-    agent = SpecialistAgent("all_aug", cols, "lgbm"); t0 = time.time()
+    agent = SpecialistAgent("all_aug", cols, "lgbm")
+t0 = time.time()
 oof = agent.fit_oof(stack, g, Ys, SEED); log("single agent fitted on masked stack", round(time.time() - t0), "s")
 ev = evidence_arrays(stack, cols); out = dict(agent=agent, meta={})
 for H in A.HORIZONS:
