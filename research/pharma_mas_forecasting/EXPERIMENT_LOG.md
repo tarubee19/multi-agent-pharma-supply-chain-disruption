@@ -135,3 +135,12 @@ Same splits/budget/metrics as G1; frozen G1 margin; Holm over 32 primary contras
 - D higher: natural_disaster +1.8 to +3.2 pp (CI excl. 0 at both 100% and 50%); api_shortage +1.0 pp at 50% (not at 100%); discontinuation +1.9 pp vs E_aug at 50%.
 - D lower: quality_failure -1.5 to -1.7 pp at 100% (-1.2 vs A_aug at 50%); regulatory_action -1.1 pp at 100%.
 - Logistics: no difference. Heterogeneity is mixed in sign, exploratory, and only partly matches G1 (G1: D lower for regulatory/quality at 100%, higher for discontinuation at 50%). Not a basis for a type-specific superiority claim; natural_disaster is the smallest-n (355) of the positive differences.
+
+## Phase 5: GRU family, G1 splits, seed 0 only (generalisation_analysis.py gru)
+Fixed untuned GRU (hidden 48, lr 2e-3, 6 epochs on random 50% rows/epoch); same GBM meta family, protocol, calibration and margin as the GBM family. ONE seed: no seed-level uncertainty; CIs are network-level only.
+H=30 log loss (100/75/50/25%): A .1257/.1283/.1317/.1386; A_aug .1304/.1319/.1334/.1344; E .1242/.1266/.1289/.1321; E_aug .1267/.1284/.1300/.1330; D .1243/.1263/.1280/.1307; F .1244/.1264/.1282/.1312.
+- Primary family: D "superior" to A_aug in 16/16 and to E_aug in 16/16 (3 flagged practically negligible). BUT:
+- Failure-aware centralised GRUs are WORSE than their clean counterparts at 100% (A_aug-A +.0047, E_aug-E +.0025) and at 50% for A (+.0017); in the GBM family augmentation never costs this much. Under the fixed epoch budget, the 3x-stacked augmented training set gets no more optimisation per row; the failure-aware centralised GRU is therefore an under-optimised baseline. The superiority of D over A_aug/E_aug in this family is NOT evidence of decomposition value; it is confounded by baseline optimisation quality.
+- Against the clean, stronger-at-100% E: D-E +.00007 at 100% (equivalent-range), -.00095 at 50% (CI excl. 0, < delta(H30)=.00179, i.e. negligible). D-F -.0002 (small, CI excludes 0).
+- Conclusion for the GRU family: no evidence of practically meaningful multi-agent advantage; any D>A_aug difference is attributable to an under-trained failure-aware centralised baseline. A fair test would need a val-selected epoch budget for A_aug/E_aug (not done; tuning on test is not allowed). Inconclusive about architecture, informative about training-budget sensitivity.
+- Cost: GRU agent fit ~190 s, central GRUs ~30 s, meta/budget stages dominate (hours/seed under contention); GBM ~45-50 min/seed.
