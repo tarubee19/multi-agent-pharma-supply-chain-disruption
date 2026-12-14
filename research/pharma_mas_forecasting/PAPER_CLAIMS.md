@@ -52,3 +52,6 @@
 - C-TYPE: type heterogeneity mixed in sign, exploratory; no type-specific claim.
 - C-MARGIN: delta derived on G1 validation (margin.json); benchmark-specific, not universal; fixed after Phase 3 test contrasts were seen.
 - NOT CLAIMED: novelty; real-world/hospital readiness; GRU-family architectural conclusion.
+
+## Phase 6: fair-budget GRU (3 seeds) and evidence audit
+See docs/PHASE6_FINAL_SUMMARY.md, docs/EQUIVALENCE_AUDIT.md, results/final/grufair_*.csv, results/final/equivalence_audit*.csv, manuscript 5.7b. Fair GRU: D vs A_aug 15/16 superior-negligible, vs E_aug 14/16 equivalent; no practically meaningful difference; reused G1 test split.

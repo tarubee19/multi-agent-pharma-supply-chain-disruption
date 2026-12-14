@@ -25,3 +25,6 @@
 
 ## Phase 5 status
 - G2 retrain (3 seeds) done; G2 per-type done; GRU seed 0 done (confounded baseline; seed 1 not run); manuscript sections 5.4-5.9 added. Pending: literature (blocked), PAPER_CLAIMS update, optional GRU val-selected-budget rerun.
+
+## Phase 6: fair-budget GRU (3 seeds) and evidence audit
+See docs/PHASE6_FINAL_SUMMARY.md, docs/EQUIVALENCE_AUDIT.md, results/final/grufair_*.csv, results/final/equivalence_audit*.csv, manuscript 5.7b. Fair GRU: D vs A_aug 15/16 superior-negligible, vs E_aug 14/16 equivalent; no practically meaningful difference; reused G1 test split.

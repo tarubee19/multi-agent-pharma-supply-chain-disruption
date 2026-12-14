@@ -20,10 +20,10 @@
 | GRU original (1 seed, fixed budget) | 75% | 0.1283 | 0.1319 | 0.1284 | 0.1263 | 0.1264 | -0.00566 | -0.00208 | +0.0037 |
 | GRU original (1 seed, fixed budget) | 50% | 0.1317 | 0.1334 | 0.1300 | 0.1280 | 0.1282 | -0.00542 | -0.00204 | +0.0017 |
 | GRU original (1 seed, fixed budget) | 25% | 0.1386 | 0.1344 | 0.1330 | 0.1307 | 0.1312 | -0.00375 | -0.00230 | -0.0042 |
-| GRU fair budget (val-selected) | 100% | 0.1240 | 0.1248 | 0.1241 | 0.1242 | 0.1245 | -0.00060 | +0.00014 | +0.0008 |
-| GRU fair budget (val-selected) | 75% | 0.1261 | 0.1269 | 0.1260 | 0.1259 | 0.1261 | -0.00094 | -0.00004 | +0.0008 |
-| GRU fair budget (val-selected) | 50% | 0.1290 | 0.1293 | 0.1287 | 0.1281 | 0.1283 | -0.00118 | -0.00057 | +0.0004 |
-| GRU fair budget (val-selected) | 25% | 0.1313 | 0.1315 | 0.1313 | 0.1305 | 0.1306 | -0.00103 | -0.00078 | +0.0002 |
+| GRU fair budget (val-selected) | 100% | 0.1242 | 0.1247 | 0.1241 | 0.1241 | 0.1244 | -0.00058 | +0.00000 | +0.0005 |
+| GRU fair budget (val-selected) | 75% | 0.1264 | 0.1267 | 0.1260 | 0.1260 | 0.1262 | -0.00079 | -0.00009 | +0.0004 |
+| GRU fair budget (val-selected) | 50% | 0.1288 | 0.1289 | 0.1283 | 0.1278 | 0.1281 | -0.00107 | -0.00051 | +0.0001 |
+| GRU fair budget (val-selected) | 25% | 0.1315 | 0.1317 | 0.1312 | 0.1306 | 0.1309 | -0.00110 | -0.00053 | +0.0002 |
 
 ## Classification of the 32 primary contrasts per set (Holm over 32; margin = frozen G1 margin)
 
@@ -33,6 +33,7 @@
 | G2_confirm_FRESH_split | 0 | 2 | 30 | 0 |
 | G2_frozen_transfer | 2 | 2 | 5 | 23 |
 | G2_gbm_retrain | 0 | 4 | 28 | 0 |
+| GRU_fair | 17 | 0 | 15 | 0 |
 | GRU_original_1seed | 32 | 0 | 0 | 0 |
 
 ## Robustness to corrupted feeds (G1, H=30, 5 seeds, 2 draws; damage difference D - comparator; negative = D less damage; mean over feeds x conditions)
@@ -47,11 +48,15 @@ Frozen G1 models scored on G2 test (calibrators from G1 val): AUROC about 0.52-0
 
 ## Computational cost (wall-clock, measured on a shared 4-core container; heavily affected by concurrent jobs, so compare orders of magnitude only)
 
-Specialist-agent fitting time per seed (s), from `logs/q_*train_*.log`: {"G2 GBM": {"q_g2train_0.log": 6042, "q_g2train_1.log": 4278, "q_g2train_2.log": 411}, "GRU fixed": {"q_gru_train_0.log": 317}, "GRU fair": {"q_fair_train_0.log": null, "q_fair_train_1.log": 2595, "q_fair_train_2.log": null}}
+Specialist-agent fitting time per seed (s), from `logs/q_*train_*.log`: {"G2 GBM": {"q_g2train_0.log": 6042, "q_g2train_1.log": 4278, "q_g2train_2.log": 411}, "GRU fixed": {"q_gru_train_0.log": 317}, "GRU fair": {"q_fair_train_0.log": 996, "q_fair_train_1.log": 2595, "q_fair_train_2.log": 1064}}
 
 ## GRU fair-budget convergence and complexity (chosen fits)
 
 | file | fits | median best epoch | share reaching epoch cap (30) | hidden 48 / 96 chosen | median params | total train seconds (both hidden sizes) |
 |---|---|---|---|---|---|---|
+| fitlog_arch_seed0.json | 44 | 2 | 0.00 | 22 / 22 | 32956 | 1043 |
 | fitlog_arch_seed1.json | 44 | 2 | 0.00 | 25 / 19 | 33532 | 2570 |
+| fitlog_arch_seed2.json | 44 | 3 | 0.00 | 24 / 20 | 32956 | 1100 |
+| fitlog_eaug_seed0.json | 6 | 1 | 0.00 | 2 / 4 | 64348 | 376 |
 | fitlog_eaug_seed1.json | 6 | 1 | 0.00 | 1 / 5 | 75436 | 400 |
+| fitlog_eaug_seed2.json | 6 | 1 | 0.00 | 4 / 2 | 36412 | 317 |

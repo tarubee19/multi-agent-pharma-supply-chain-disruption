@@ -144,3 +144,6 @@ H=30 log loss (100/75/50/25%): A .1257/.1283/.1317/.1386; A_aug .1304/.1319/.133
 - Against the clean, stronger-at-100% E: D-E +.00007 at 100% (equivalent-range), -.00095 at 50% (CI excl. 0, < delta(H30)=.00179, i.e. negligible). D-F -.0002 (small, CI excludes 0).
 - Conclusion for the GRU family: no evidence of practically meaningful multi-agent advantage; any D>A_aug difference is attributable to an under-trained failure-aware centralised baseline. A fair test would need a val-selected epoch budget for A_aug/E_aug (not done; tuning on test is not allowed). Inconclusive about architecture, informative about training-budget sensitivity.
 - Cost: GRU agent fit ~190 s, central GRUs ~30 s, meta/budget stages dominate (hours/seed under contention); GBM ~45-50 min/seed.
+
+## Phase 6: fair-budget GRU (3 seeds) and evidence audit
+See docs/PHASE6_FINAL_SUMMARY.md, docs/EQUIVALENCE_AUDIT.md, results/final/grufair_*.csv, results/final/equivalence_audit*.csv, manuscript 5.7b. Fair GRU: D vs A_aug 15/16 superior-negligible, vs E_aug 14/16 equivalent; no practically meaningful difference; reused G1 test split.
