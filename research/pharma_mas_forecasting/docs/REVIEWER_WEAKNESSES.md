@@ -19,3 +19,5 @@
 **Presentation**
 13. Many tables and phases; a reader without the repository needs the consolidated evidence table (5.10) first. Abstract must report negative findings first.
 14. Reported effect sizes are tiny (<=0.002 log loss); statistical significance in the GRU results should not be read as value.
+
+15. Fault localisation follow-up: centralised native diagnostics (group TreeSHAP) were defined after the first result; E_aug attribution covers only its all-feature agent booster; other centralised diagnostics (e.g. per-feed leave-out retraining, learned feed-detectors) were not tried; a model-free cross-feed consistency detector for shuffles was not built; residual D advantage on shuffles may reflect specialist isolation, untested.

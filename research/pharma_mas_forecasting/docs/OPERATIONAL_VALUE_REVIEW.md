@@ -24,3 +24,6 @@ A human-subject auditability study would be a separate, larger project and is ou
 
 ## Update (Phase 7): fault localisation was pre-specified and run
 See `docs/PREREGISTRATION_FAULT_LOCALISATION.md`, manuscript 5.9b, `results/final/faultloc_accuracy.csv`, `faultloc_contrasts.csv`. Pooled top-1: D_native .612, E_aug_occl .514, D_occl .491, A_aug_occl .455, input_only .494. D_native beats both centralised occlusion diagnostics by >5 pp (Holm p=.001, bootstrap floor), driven by shuffle/stuck corruption; not for noise; the model-free check wins for noise/stuck but cannot see shuffles. Same-rule D_occl shows no advantage over E_aug. Human auditability remains unmeasured.
+
+## Update 2 (Phase 8): fair native diagnostics
+`docs/PREREGISTRATION_FAULT_LOCALISATION_2.md`; `results/final/faultloc2_*.csv|md`. Centralised group-TreeSHAP disagreement reaches .542 (A_aug) / .579 (E_aug) pooled top-1 vs D .612; the D advantage is +7.0 pp / +3.4 pp, concentrated in shuffles (+25-28 pp), reversed for noise (-10 to -12 pp), inconclusive for stuck values. D's own-drift ablation (.291) shows disagreement, not specialist outputs per se, is the active ingredient. Operational superiority is NOT supported; human auditability untested.

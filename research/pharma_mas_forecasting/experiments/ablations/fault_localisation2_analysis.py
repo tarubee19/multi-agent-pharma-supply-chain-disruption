@@ -2,7 +2,7 @@
 import os, glob
 import numpy as np, pandas as pd
 R = os.path.join(os.path.dirname(__file__), "..", "..", "results"); F = ["weather", "logistics", "operations", "regulatory", "financial", "network"]
-d = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(R, "faultloc", "v2_seed?.csv")))]); tim = d[d.method.str.startswith("_timing")]; d = d[~d.method.str.startswith("_timing")].copy()
+d = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(R, "faultloc", "v2_seed?.csv")))], ignore_index=True); tim = d[d.method.str.startswith("_timing")]; d = d[~d.method.str.startswith("_timing")].copy()
 seeds = sorted(d.seed.unique()); nets = np.sort(d.net.unique())
 # consistency with the first run: identical ground truth and (deterministic) identical top-1 for the shared methods
 old = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(R, "faultloc", "seed?.csv")))]); old = old[~old.method.str.startswith("_timing")]
@@ -53,5 +53,5 @@ for m in key:
 rec = pd.DataFrame(rec); rec.to_csv(os.path.join(R, "final", "faultloc2_per_feed_recall.csv"), index=False); print(rec[rec.mech == "pooled"].pivot(index="method", columns="feed", values="recall")[F].round(2))
 with open(os.path.join(R, "final", "faultloc2_confusion.md"), "w") as f:
     f.write("# Confusion matrices (rows = injected feed, columns = predicted feed; pooled over 3 seeds and 3 mechanisms; counts)\n\n")
-    for m, cm in cms.items(): cm.index = [x for x in F]; cm.columns = F; f.write(f"## {m}\n\n" + cm.to_markdown() + "\n\n")
+    for m, cm in cms.items(): cm.index = [x for x in F]; cm.columns = F; f.write(f"## {m}\n\n```\n" + cm.to_string() + "\n```\n\n")
 t = tim.groupby("method").agg(sec=("seconds", "mean"), rows=("nrows", "mean")); t["sec_per_1000_rows"] = 1000 * t.sec / t.rows; t.to_csv(os.path.join(R, "final", "faultloc2_latency.csv")); print(t.round(4))
