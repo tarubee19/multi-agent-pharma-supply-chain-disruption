@@ -23,3 +23,7 @@
 2. Early-warning (E12) exists only for clean-trained models, one seed, H30/H60; no failure-aware models, no per-type/severity breakdown, no H7/H14.
 
 **Exact next steps.** (1) Pre-register and run the coordinator-evidence experiment (G1 5 seeds + G2 3 seeds with a fresh untouched G2 split `confirm2`, generated before scoring); (2) extend early-warning event metrics to failure-aware models under the same frozen bundles if cheap; (3) statistical/reproducibility audit; (4) literature file (primary sources still unreadable); (5) manuscript, final conclusion, STOP.
+
+## Update (stopped at user request)
+Completed: coordinator-evidence experiment on G1 (5 seeds; `results/ac/`, `results/final/ac_G1_test_*.csv`): 32/32 primary cells equivalent for AC_full vs A_aug and vs D, 0 Holm-significant, max |diff| 0.0006 log loss (development evidence: reused G1 test split).
+Not run (stopped; no process was running when the stop was received, the G2 stage and early-warning extension had produced no output): G2 coordinator-evidence on `confirm2` (split generated, never scored, still untouched), `e12b_failure_aware.py` early-warning extension, final audit/manuscript documents of the plan_a_closure folder (only CONTINUATION_STATUS.md and LITERATURE_AND_NOVELTY.md written). To resume: `bash` the G2 portion of the queue script (train_ac with GEN=g2 PRE=g2_, eval_ac on test and confirm2, comparators on confirm2), then `e12b_failure_aware.py`.
