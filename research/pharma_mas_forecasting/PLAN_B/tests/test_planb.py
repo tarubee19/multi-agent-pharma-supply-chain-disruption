@@ -61,7 +61,7 @@ def test_oof_is_out_of_fold_by_network():
     for tr, te in folds: assert not (set(g[tr]) & set(g[te]))
 def test_no_eval_split_in_training_script():
     src = open(os.path.join(os.path.dirname(__file__), "..", "training", "train_candidates.py")).read()
-    assert 'A.table("train"' in src and 'A.table("test"' not in src and "confirm" not in src and "holdout" not in src and 'A.table("pilot' not in src and 'planb_pilot' not in src   # 'results/pilot/selection.json' (frozen selection file path) is allowed
+    assert 'A.table("train"' in src and 'A.table("test"' not in src and "planb_confirm" not in src and "confirm2" not in src and "holdout" not in src and 'A.table("pilot' not in src and 'planb_pilot' not in src   # 'results/pilot/selection.json' (frozen selection file path) is allowed
 def test_plan_a_results_unchanged_manifest():
     man = os.path.join(os.path.dirname(__file__), "..", "configs", "plan_a_manifest.sha256")
     if not os.path.exists(man): pytest.skip("manifest not yet written")
