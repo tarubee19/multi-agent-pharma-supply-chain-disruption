@@ -18,7 +18,7 @@ from research.pharma_mas_forecasting.src.evaluation import metrics as EM
 from research.pharma_mas_forecasting.PLAN_B.coordination import build_team as BT
 from research.pharma_mas_forecasting.PLAN_B.evaluation import val_scenarios as VS
 from research.pharma_mas_forecasting.PLAN_B.training import masking as K, specialists as SP
-CACHE = A.CACHE.replace("tables", ""); PB = os.path.join(A.PKG, "PLAN_B"); RES = os.path.join(PB, "results", "pilot"); SEEDS = [int(s) for s in os.environ.get("SEEDS", "0,1").split(",")]; PHASE = os.environ.get("PHASE", "val"); B = 500; HS = BT.HS
+CACHE = A.CACHE.replace("tables", ""); PB = os.path.join(A.PKG, "PLAN_B"); RES = os.path.join(PB, "results", "pilot"); PHASE_ = os.environ.get("PHASE", "val"); OUT = os.path.join(PB, "results", "confirmation") if PHASE_ == "confirm" else RES; SEEDS = [int(s) for s in os.environ.get("SEEDS", "0,1").split(",")]; PHASE = os.environ.get("PHASE", "val"); B = 500; HS = BT.HS; TAG = "" if PHASE != "confirm" else "_seeds" + "_".join(str(x) for x in SEEDS)
 log = lambda *a: print(time.strftime("%H:%M:%S"), "team", PHASE, *a, flush=True)
 DEG = {"deg25": 0.25, "deg50": 0.5, "deg75": 0.75}; SEL_SCEN = list(VS.AVAIL) + list(DEG); ALL_SCEN = SEL_SCEN + list(VS.COMPOUND)
 def scen_input(X, name, seed, groups, dseed):
@@ -43,21 +43,24 @@ def mean_hidden(cfg, groups):
     """ordering proxy for 'how much masking': mean over specialists of the hidden-unit share of the training mask (random distributions: their mean severity)"""
     sev = {"clean": 0.0, "rand_R1": 0.25, "rand_R2": 0.375, "rand_R3": 0.5}
     return float(np.mean([int(c[8:]) / len(K.units(groups[s])) if c.startswith("fixed") else sev[c] for s, c in cfg.items()]))
+def ece(p, y, bins=10):
+    o = np.argsort(p); b = np.array_split(o, bins); return float(sum(len(i) * abs(p[i].mean() - y[i].mean()) for i in b) / len(p))
 def metrics(S, N): return (S.sum(0) / N.sum(0))                                  # per-horizon loss
 class Scorer:
     """scores any model: fn(scn_name) -> {H: probs}; stores per-network loss sums [nn,4]."""
     def __init__(self, X): self.X = X; self.nets, self.inv = np.unique(X.scenario_id.to_numpy(), return_inverse=True); self.nn = len(self.nets); self.Y = {H: X[f"y{H}"].to_numpy() for H in HS}
     def score(self, probs):
-        S = np.zeros((self.nn, 4)); N = np.zeros((self.nn, 4)); au = np.nan
+        S = np.zeros((self.nn, 4)); N = np.zeros((self.nn, 4)); au = ec = np.nan
         for k, H in enumerate(HS):
             mk = self.Y[H] >= 0; p = EM.clip(probs[H]); ll = EM.logloss_vec(self.Y[H][mk], p[mk]); S[:, k] = np.bincount(self.inv[mk], weights=ll, minlength=self.nn); N[:, k] = np.bincount(self.inv[mk], minlength=self.nn)
-            if H == 30: au = float(roc_auc_score(self.Y[H][mk], p[mk]))
-        return dict(S=S, N=N, auroc30=au)
+            if H == 30: au = float(roc_auc_score(self.Y[H][mk], p[mk])); ec = ece(p[mk], self.Y[H][mk].astype(float))
+        return dict(S=S, N=N, auroc30=au, ece30=ec)
 def main():
-    X = A.table("val" if PHASE == "val" else "planb_pilot"); sc = Scorer(X); dseed = 5500 if PHASE == "val" else 9000; cols = A.feature_cols(X); groups, _ = A.specialist_columns(cols)
+    X = A.table({"val": "val", "pilot": "planb_pilot", "confirm": "planb_confirm"}[PHASE]); sc = Scorer(X); dseed = 5500 if PHASE == "val" else 9000                    # confirm uses the same scenario-seed offsets as the pilot (frozen); cols = A.feature_cols(X); groups, _ = A.specialist_columns(cols)
     sel = json.load(open(os.path.join(RES, "selection.json"))); T = team_defs(sel, groups); scores = {}
+    CONF = ["clean", "fixed_individual", "fixed_common_f50", "random_individual", "random_common_R2"]
+    if PHASE == "confirm": T = {k: T[k] for k in CONF}; os.makedirs(OUT, exist_ok=True)
     if PHASE == "val": json.dump({k: dict(cfg=v[0], arm=v[1]) for k, v in T.items()}, open(os.path.join(RES, "team_candidates.json"), "w"), indent=1); log("teams", len(T), list(T))
-    else: frozen = json.load(open(os.path.join(RES, "team_selection.json")))
     for seed in SEEDS:
         t0 = time.time(); bundle = joblib.load(os.path.join(CACHE, "g2_arch_bundle.joblib" if seed == 0 else f"g2_arch_bundle_seed{seed}.joblib")); sysm = bundle["sysm"]; bud = {H: bundle["choice"][H]["budget"] for H in HS}
         cands = joblib.load(os.path.join(CACHE, f"planb_g2_cands_seed{seed}.joblib")); reg = {(s, "clean"): (sysm.agents[s], sysm.oof[s]) for s in SPECS}; reg.update({(s, c): (r["agent"], r["oof"]) for (s, c), r in cands.items()})
@@ -67,8 +70,8 @@ def main():
             if key not in pc: pc[key] = reg[(s, c)][0].predict(Xs if kind == "deg" else X)
             return pc[key]
         tr = A.table("train", days=np.arange(6, 730, 14)); Ytr = SY.labels(tr); fitted = {}
-        meta_path = os.path.join(CACHE, f"planb_g2_teams_seed{seed}.joblib")
-        if PHASE == "val":
+        meta_path = os.path.join(CACHE, f"planb_g2_{'confirm_' if PHASE == 'confirm' else ''}teams_seed{seed}.joblib")
+        if PHASE in ("val", "confirm"):
             for name, (cfg, arm) in T.items():
                 t1 = time.time(); ag = {s: reg[(s, cfg[s])][0] for s in SPECS}; oo = {s: reg[(s, cfg[s])][1] for s in SPECS}
                 fitted[name] = BT.fit_team(name, ag, oo, tr, Ytr, bud, seed); log("seed", seed, "fit", name, round(time.time() - t1), "s")
@@ -81,9 +84,10 @@ def main():
         for name, t in fitted.items():
             for nm in scen: scores[(name, seed, nm)] = sc.score(team_probs(t, T[name][0], nm))
         log("seed", seed, "teams scored", round(time.time() - t0), "s")
-        if PHASE == "pilot":                                        # baselines: Plan A frozen D / A_aug / E_aug, Arm M, matched centralised A_S_aug / E_S_aug
+        if PHASE in ("pilot", "confirm"):                           # baselines: Plan A frozen D / A_aug / E_aug, Arm M, matched centralised A_S_aug / E_S_aug
             dA = BT.Team("D_planA", sysm.agents); dA.thr = sysm.thr; dA.budget = bud; dA.meta = {H: bundle["meta"][(H, f"D_b{bud[H]}")] for H in HS}
-            ea = joblib.load(os.path.join(CACHE, f"g2_e_aug_seed{seed}.joblib")); cs = joblib.load(os.path.join(CACHE, f"planb_g2_central_s_seed{seed}.joblib")); am = joblib.load(os.path.join(CACHE, f"planb_g2_armM_team_seed{seed}.joblib"))["team"]
+            ea = joblib.load(os.path.join(CACHE, f"g2_e_aug_seed{seed}.joblib")); cs = joblib.load(os.path.join(CACHE, f"planb_g2_central_s_seed{seed}.joblib")); vecM = np.array([0.75, 0.5, 0.0, 0.25, 0.75, 0.0])           # frozen Arm M profile (pilot selection)
+            am = joblib.load(os.path.join(CACHE, f"planb_g2_armM_team_seed{seed}.joblib"))["team"] if PHASE == "pilot" else BT.fit_team("M_frozen", sysm.agents, sysm.oof, tr, Ytr, bud, seed, avail_sets=BT.avail_copies(tr, seed, per_spec_p=[np.zeros(6), vecM]))
             from research.pharma_mas_forecasting.PLAN_B.baselines.central_s import CentralS
             C = CentralS(cs["cols"], cs["agent"], cs["a_models"], cs["meta"]); ev_cols = sysm.cols
             for nm in ALL_SCEN:
@@ -99,7 +103,7 @@ def main():
             log("seed", seed, "baselines scored", round(time.time() - t0), "s")
         if PHASE == "val": joblib.dump(scores, os.path.join(RES, "team_val_scores.joblib"))
     if PHASE == "val": select(scores, sc, T, groups)
-    else: joblib.dump(scores, os.path.join(RES, "pilot_scores.joblib")); flat = [dict(model=m, seed=sd, scenario=n, loss=float(metrics(v["S"], v["N"]).mean()), auroc_H30=v["auroc30"], **{f"loss_H{H}": float(metrics(v["S"], v["N"])[i]) for i, H in enumerate(HS)}) for (m, sd, n), v in scores.items()]; pd.DataFrame(flat).to_csv(os.path.join(RES, "pilot_scores.csv"), index=False); log("saved pilot scores")
+    else: joblib.dump(scores, os.path.join(OUT, f"{PHASE}_scores{TAG}.joblib")); flat = [dict(model=m, seed=sd, scenario=n, loss=float(metrics(v["S"], v["N"]).mean()), auroc_H30=v["auroc30"], ece_H30=v.get("ece30", np.nan), **{f"loss_H{H}": float(metrics(v["S"], v["N"])[i]) for i, H in enumerate(HS)}) for (m, sd, n), v in scores.items()]; pd.DataFrame(flat).to_csv(os.path.join(OUT, f"{PHASE}_scores{TAG}.csv"), index=False); log("saved pilot scores")
 def select(scores, sc, T, groups):
     rng = np.random.default_rng(0); IDX = [rng.integers(0, sc.nn, sc.nn) for _ in range(B)]; ALL = np.arange(sc.nn)
     def J(idx, name): return np.mean([np.sort([(scores[(name, sd, nm)]["S"][idx].sum(0) / scores[(name, sd, nm)]["N"][idx].sum(0)).mean() for nm in SEL_SCEN])[-2:].mean() for sd in SEEDS])
