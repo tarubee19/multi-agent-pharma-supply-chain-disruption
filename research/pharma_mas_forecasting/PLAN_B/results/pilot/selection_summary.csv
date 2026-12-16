@@ -1,0 +1,13 @@
+arm,spec,selected,best_by_J,within_1SE_least_masked,clear_winner,J_clean,J_selected,gain,eligible
+S-fixed,weather,clean,clean,clean,False,0.1770819004037467,0.1770819004037467,0.0,"clean,fixed_nh1"
+S-fixed,logistics,fixed_nh1,fixed_nh2,fixed_nh1,True,0.17765454227586286,0.1759824116481819,0.0016721306276809567,"clean,fixed_nh1,fixed_nh2"
+S-fixed,operations,fixed_nh6,fixed_nh6,fixed_nh6,True,0.180851239014027,0.172663902662731,0.00818733635129601,"clean,fixed_nh3,fixed_nh6"
+S-fixed,regulatory,fixed_nh4,fixed_nh4,fixed_nh4,True,0.18016511448991193,0.1756651613908169,0.004499953099095039,"clean,fixed_nh2,fixed_nh4"
+S-fixed,financial,fixed_nh2,fixed_nh2,fixed_nh2,True,0.18329346981868502,0.17668361088306667,0.006609858935618357,"clean,fixed_nh1,fixed_nh2,fixed_nh3"
+S-fixed,network,fixed_nh3,fixed_nh3,fixed_nh3,True,0.1783659950596246,0.1769845277492313,0.0013814673103933195,"clean,fixed_nh3,fixed_nh6"
+S-random,weather,clean,clean,clean,False,0.1770819004037467,0.1770819004037467,0.0,"clean,rand_R1,rand_R2,rand_R3"
+S-random,logistics,rand_R1,rand_R1,rand_R1,True,0.17765454227586286,0.17581204023378866,0.001842502042074201,"clean,rand_R1,rand_R2,rand_R3"
+S-random,operations,rand_R2,rand_R3,rand_R2,True,0.180851239014027,0.17255852688889084,0.008292712125136159,"clean,rand_R1,rand_R2,rand_R3"
+S-random,regulatory,rand_R2,rand_R2,rand_R2,True,0.18016511448991193,0.17532289068001689,0.0048422238098950465,"clean,rand_R1,rand_R2,rand_R3"
+S-random,financial,rand_R1,rand_R2,rand_R1,True,0.18329346981868502,0.17663761696114727,0.006655852857537753,"clean,rand_R1,rand_R2,rand_R3"
+S-random,network,rand_R1,rand_R2,rand_R1,True,0.1783659950596246,0.17713012427684596,0.0012358707827786475,"clean,rand_R1,rand_R2,rand_R3"
