@@ -56,7 +56,7 @@ class Scorer:
             if H == 30: au = float(roc_auc_score(self.Y[H][mk], p[mk])); ec = ece(p[mk], self.Y[H][mk].astype(float))
         return dict(S=S, N=N, auroc30=au, ece30=ec)
 def main():
-    X = A.table({"val": "val", "pilot": "planb_pilot", "confirm": "planb_confirm"}[PHASE]); sc = Scorer(X); dseed = 5500 if PHASE == "val" else 9000                    # confirm uses the same scenario-seed offsets as the pilot (frozen); cols = A.feature_cols(X); groups, _ = A.specialist_columns(cols)
+    X = A.table({"val": "val", "pilot": "planb_pilot", "confirm": "planb_confirm"}[PHASE]); sc = Scorer(X); dseed = 5500 if PHASE == "val" else 9000; cols = A.feature_cols(X); groups, _ = A.specialist_columns(cols)   # confirm uses the same scenario-seed offsets as the pilot (frozen)
     sel = json.load(open(os.path.join(RES, "selection.json"))); T = team_defs(sel, groups); scores = {}
     CONF = ["clean", "fixed_individual", "fixed_common_f50", "random_individual", "random_common_R2"]
     if PHASE == "confirm": T = {k: T[k] for k in CONF}; os.makedirs(OUT, exist_ok=True)
