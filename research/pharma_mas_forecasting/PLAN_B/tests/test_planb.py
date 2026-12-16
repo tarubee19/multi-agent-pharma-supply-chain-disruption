@@ -73,7 +73,7 @@ def test_plan_a_results_unchanged_manifest():
 # ---- team / comparator pipeline (no training) ----
 def _sel(fixed, rnd):
     from research.pharma_mas_forecasting.src.coordination.coordinator import SPECS
-    return {"S-fixed": {s: {"selected": fixed.get(s, "clean")} for s in SPECS}, "S-random": {s: {"selected": rnd} for s in SPECS}}
+    return {"S-fixed": {s: {"selected": fixed.get(s, "clean")} for s in SPECS}, "S-random": {s: {"selected": (rnd if isinstance(rnd, str) else rnd.get(s, "clean"))} for s in SPECS}}
 def _groups():
     import os; os.environ["GEN"] = "g2"
     from research.pharma_mas_forecasting.src.adapters import mapsc_adapter as A
@@ -81,7 +81,7 @@ def _groups():
     cols = A.feature_cols(pd.read_parquet(os.path.join(A.G2DIR, "val.parquet")).head(50)); return A.specialist_columns(cols)[0]
 def test_team_search_size_and_dedupe():
     from research.pharma_mas_forecasting.PLAN_B.coordination import team_compare as TC
-    g = _groups(); T = TC.team_defs(_sel({"operations": "fixed_nh6", "regulatory": "fixed_nh4"}, "rand_R2"), g)
+    g = _groups(); T = TC.team_defs(_sel({"operations": "fixed_nh6", "regulatory": "fixed_nh4"}, {"operations": "rand_R2", "logistics": "rand_R1"}), g)
     assert sum(v[1] in ("ref", "S-fixed") for v in T.values()) <= 12 and sum(v[1] in ("ref", "S-random") for v in T.values()) <= 12
     cfgs = [tuple(sorted(v[0].items())) for v in T.values()]; assert len(cfgs) == len(set(cfgs))                  # no duplicated team
     T2 = TC.team_defs(_sel({}, "clean"), g); assert T2["fixed_individual"][0] == T2["clean"][0]                  # all-clean individual selection == clean team config
