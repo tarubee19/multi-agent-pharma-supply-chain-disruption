@@ -16,14 +16,14 @@ from research.pharma_mas_forecasting.PLAN_B.evaluation import val_scenarios as V
 CACHE = A.CACHE.replace("tables", ""); PB = os.path.join(A.PKG, "PLAN_B"); SEEDS = [int(s) for s in os.environ.get("SEEDS", "0,1").split(",")]; GRID = (0.0, 0.25, 0.5, 0.75); REF = 0.25; B = 500
 log = lambda *a: print(time.strftime("%H:%M:%S"), "armM", *a, flush=True)
 tr = A.table("train", days=np.arange(6, 730, 14)); va = A.table("val"); Ytr = SY.labels(tr); nets, inv = np.unique(va.scenario_id.to_numpy(), return_inverse=True); nn = len(nets); Yva = {H: va[f"y{H}"].to_numpy() for H in BT.HS}
-def scen_losses(team, preds, seed):
+def scen_losses(team, preds, seed, groups):
     """per scenario: (ssum[nn,4], n[nn,4]) raw-probability log loss per horizon"""
     out = {}
     names = list(VS.AVAIL) + [f"single_{s}" for s in SPECS]
     for nm in names:
-        av = VS.availability(va, nm, seed) if nm in VS.AVAIL else SY.avail_down(va, (nm[7:],)); S = np.zeros((nn, 4)); N = np.zeros((nn, 4))
+        av = VS.availability(va, nm, seed) if nm in VS.AVAIL else SY.avail_down(va, (nm[7:],)); S = np.zeros((nn, 4)); N = np.zeros((nn, 4)); Xm = SY.mask_columns(va, av, groups)   # coordinator sees the masked table, as in Plan A inference
         for k, H in enumerate(BT.HS):
-            mk = Yva[H] >= 0; p = EM.clip(team.predict(va, av, H, preds)); ll = EM.logloss_vec(Yva[H][mk], p[mk]); S[:, k] = np.bincount(inv[mk], weights=ll, minlength=nn); N[:, k] = np.bincount(inv[mk], minlength=nn)
+            mk = Yva[H] >= 0; p = EM.clip(team.predict(Xm, av, H, preds)); ll = EM.logloss_vec(Yva[H][mk], p[mk]); S[:, k] = np.bincount(inv[mk], weights=ll, minlength=nn); N[:, k] = np.bincount(inv[mk], minlength=nn)
         out[nm] = (S, N)
     return out
 res, sel = {}, {}
@@ -35,7 +35,7 @@ for seed in SEEDS:
             if (p == REF and j > 0): res[(seed, sj, p)] = res[(seed, SPECS[0], p)]; continue          # reference team is the same for every specialist
             vec = np.full(6, REF); vec[j] = p; t0 = time.time()
             team = BT.fit_team(f"M_{sj}_{p}", agents, sysm.oof, tr, Ytr, bud, seed, avail_sets=BT.avail_copies(tr, seed, per_spec_p=[np.zeros(6), vec]))
-            res[(seed, sj, p)] = scen_losses(team, preds, seed); log("seed", seed, sj, "p", p, round(time.time() - t0), "s")
+            res[(seed, sj, p)] = scen_losses(team, preds, seed, sysm.groups); log("seed", seed, sj, "p", p, round(time.time() - t0), "s")
     # final team: pick below, refit and save
 rng = np.random.default_rng(0); IDX = [rng.integers(0, nn, nn) for _ in range(B)]; ALL = np.arange(nn); rows = []
 for j, sj in enumerate(SPECS):

@@ -68,3 +68,33 @@ def test_plan_a_results_unchanged_manifest():
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
     for line in open(man):
         h, p = line.split(None, 1); p = p.strip(); assert hashlib.sha256(open(os.path.join(root, p), "rb").read()).hexdigest() == h, p
+
+
+# ---- team / comparator pipeline (no training) ----
+def _sel(fixed, rnd):
+    from research.pharma_mas_forecasting.src.coordination.coordinator import SPECS
+    return {"S-fixed": {s: {"selected": fixed.get(s, "clean")} for s in SPECS}, "S-random": {s: {"selected": rnd} for s in SPECS}}
+def _groups():
+    import os; os.environ["GEN"] = "g2"
+    from research.pharma_mas_forecasting.src.adapters import mapsc_adapter as A
+    import pandas as pd, glob
+    cols = A.feature_cols(pd.read_parquet(os.path.join(A.G2DIR, "val.parquet")).head(50)); return A.specialist_columns(cols)[0]
+def test_team_search_size_and_dedupe():
+    from research.pharma_mas_forecasting.PLAN_B.coordination import team_compare as TC
+    g = _groups(); T = TC.team_defs(_sel({"operations": "fixed_nh6", "regulatory": "fixed_nh4"}, "rand_R2"), g)
+    assert sum(v[1] in ("ref", "S-fixed") for v in T.values()) <= 12 and sum(v[1] in ("ref", "S-random") for v in T.values()) <= 12
+    cfgs = [tuple(sorted(v[0].items())) for v in T.values()]; assert len(cfgs) == len(set(cfgs))                  # no duplicated team
+    T2 = TC.team_defs(_sel({}, "clean"), g); assert T2["fixed_individual"][0] == T2["clean"][0]                  # all-clean individual selection == clean team config
+def test_common_level_uses_same_nhide_rule():
+    from research.pharma_mas_forecasting.PLAN_B.coordination import team_compare as TC
+    g = _groups(); assert TC.cid_for("operations", g["operations"], 0.5) == "fixed_nh6" and TC.cid_for("weather", g["weather"], 0.75) == "fixed_nh1" and TC.cid_for("weather", g["weather"], 0) == "clean"
+def test_centralised_matched_stack_has_both_exposures():
+    import numpy as np, pandas as pd, os
+    from research.pharma_mas_forecasting.PLAN_B.baselines import central_s as CS
+    from research.pharma_mas_forecasting.src.adapters import mapsc_adapter as A
+    X = pd.read_parquet(os.path.join(A.G2DIR, "val.parquet")); X = X[X.scenario_id.isin(sorted(X.scenario_id.unique())[:20])].reset_index(drop=True)
+    cols = A.feature_cols(X); groups = A.specialist_columns(cols)[0]
+    st, nc = CS.stack_tables(X, groups, 0); assert nc == 6 and len(st) == 6 * len(X)
+    w = groups["weather"]; n = len(X); f = [st[w].iloc[k * n:(k + 1) * n].isna().mean().mean() for k in range(6)]
+    assert f[0] == st[w].iloc[:n].isna().mean().mean() and f[4] > 0 and f[5] >= f[3]                              # degradation copies hide more as f grows; copy 0 is the clean copy
+    st2, _ = CS.stack_tables(X, groups, 0); assert st2[w].equals(st[w]) or st2[w].isna().equals(st[w].isna())      # reproducible
