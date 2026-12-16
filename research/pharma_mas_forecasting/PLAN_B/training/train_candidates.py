@@ -17,6 +17,6 @@ if __name__ == "__main__":
     for s, c in groups_c.items():
         for cid in SP.candidate_ids(c):
             if cid == "clean": continue
-            r = SP.train_candidate(s, c, cid, tr, g, Y, SEED, hseed=10_000 + 17 * SEED + hash(s) % 997 if False else 10_000 + 17 * SEED + list(groups_c).index(s))
+            r = SP.train_candidate(s, c, cid, tr, g, Y, SEED, hseed=10_000 + 17 * SEED + list(groups_c).index(s))
             out[(s, cid)] = r; log(s, cid, r["info"], round(time.time() - t0), "s")
     joblib.dump(out, os.path.join(CACHE, f"planb_g2_cands_seed{SEED}{'_smoke' if SMOKE else ''}.joblib")); log("saved")

@@ -48,8 +48,8 @@ def test_specialist_sees_only_its_columns(X, groups):
     for view, vc in ag.views.items(): assert set(vc) <= own
     other = set(sum([v for k, v in groups.items() if k != "regulatory"], [])); assert not (own & other)
 def test_candidate_ids_dedupe(groups):
-    assert SP.candidate_ids(groups["weather"]) == ["clean", "fixed_nh1", "random"]
-    assert SP.candidate_ids(groups["logistics"]) == ["clean", "fixed_nh1", "fixed_nh2", "random"]
+    assert SP.candidate_ids(groups["weather"]) == ["clean", "fixed_nh1", "rand_R1", "rand_R2", "rand_R3"]
+    assert SP.candidate_ids(groups["logistics"]) == ["clean", "fixed_nh1", "fixed_nh2", "rand_R1", "rand_R2", "rand_R3"]
 def test_clean_candidate_equals_plan_a_oof():
     """Training with nothing masked reproduces Plan A's SpecialistAgent.fit_oof exactly (same folds, learner, seeds)."""
     t = A.table("train", days=np.arange(6, 730, 14)); t = t[t.scenario_id.isin(np.unique(t.scenario_id)[:45])].reset_index(drop=True)
