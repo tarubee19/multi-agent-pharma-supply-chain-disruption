@@ -1,0 +1,35 @@
+{
+ "fixed": {
+  "best": "fixed_individual",
+  "least_masked_within_1SE": "fixed_individual",
+  "clear_winner": true,
+  "selected": "fixed_individual",
+  "J": {
+   "clean": 0.18267001924741189,
+   "fixed_individual_minus_operations": 0.1781000642743699,
+   "fixed_individual_minus_regulatory": 0.17467443791935888,
+   "fixed_individual_minus_financial": 0.1755549440334304,
+   "fixed_individual_minus_logistics": 0.17427504462982857,
+   "fixed_common_f25": 0.17466198754916334,
+   "fixed_individual_minus_network": 0.17417604153374283,
+   "fixed_individual": 0.1739218341840923,
+   "fixed_common_f50": 0.1741249856258386,
+   "fixed_common_f75": 0.17486613776379256
+  },
+  "n_candidates": 10
+ },
+ "random": {
+  "best": "random_individual",
+  "least_masked_within_1SE": "random_individual",
+  "clear_winner": true,
+  "selected": "random_individual",
+  "J": {
+   "clean": 0.18267001924741189,
+   "random_common_R1": 0.17226063931639868,
+   "random_individual": 0.1720837498464701,
+   "random_common_R2": 0.17213406656832275,
+   "random_common_R3": 0.1723660995478294
+  },
+  "n_candidates": 5
+ }
+}

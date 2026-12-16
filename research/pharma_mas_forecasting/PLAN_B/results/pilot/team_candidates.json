@@ -1,0 +1,156 @@
+{
+ "clean": {
+  "cfg": {
+   "weather": "clean",
+   "logistics": "clean",
+   "operations": "clean",
+   "regulatory": "clean",
+   "financial": "clean",
+   "network": "clean"
+  },
+  "arm": "ref"
+ },
+ "fixed_common_f25": {
+  "cfg": {
+   "weather": "fixed_nh1",
+   "logistics": "fixed_nh1",
+   "operations": "fixed_nh3",
+   "regulatory": "fixed_nh2",
+   "financial": "fixed_nh1",
+   "network": "fixed_nh3"
+  },
+  "arm": "S-fixed"
+ },
+ "fixed_common_f50": {
+  "cfg": {
+   "weather": "fixed_nh1",
+   "logistics": "fixed_nh2",
+   "operations": "fixed_nh6",
+   "regulatory": "fixed_nh4",
+   "financial": "fixed_nh2",
+   "network": "fixed_nh6"
+  },
+  "arm": "S-fixed"
+ },
+ "fixed_common_f75": {
+  "cfg": {
+   "weather": "fixed_nh1",
+   "logistics": "fixed_nh2",
+   "operations": "fixed_nh9",
+   "regulatory": "fixed_nh6",
+   "financial": "fixed_nh3",
+   "network": "fixed_nh9"
+  },
+  "arm": "S-fixed"
+ },
+ "fixed_individual": {
+  "cfg": {
+   "weather": "clean",
+   "logistics": "fixed_nh1",
+   "operations": "fixed_nh6",
+   "regulatory": "fixed_nh4",
+   "financial": "fixed_nh2",
+   "network": "fixed_nh3"
+  },
+  "arm": "S-fixed"
+ },
+ "fixed_individual_minus_logistics": {
+  "cfg": {
+   "weather": "clean",
+   "logistics": "clean",
+   "operations": "fixed_nh6",
+   "regulatory": "fixed_nh4",
+   "financial": "fixed_nh2",
+   "network": "fixed_nh3"
+  },
+  "arm": "S-fixed"
+ },
+ "fixed_individual_minus_operations": {
+  "cfg": {
+   "weather": "clean",
+   "logistics": "fixed_nh1",
+   "operations": "clean",
+   "regulatory": "fixed_nh4",
+   "financial": "fixed_nh2",
+   "network": "fixed_nh3"
+  },
+  "arm": "S-fixed"
+ },
+ "fixed_individual_minus_regulatory": {
+  "cfg": {
+   "weather": "clean",
+   "logistics": "fixed_nh1",
+   "operations": "fixed_nh6",
+   "regulatory": "clean",
+   "financial": "fixed_nh2",
+   "network": "fixed_nh3"
+  },
+  "arm": "S-fixed"
+ },
+ "fixed_individual_minus_financial": {
+  "cfg": {
+   "weather": "clean",
+   "logistics": "fixed_nh1",
+   "operations": "fixed_nh6",
+   "regulatory": "fixed_nh4",
+   "financial": "clean",
+   "network": "fixed_nh3"
+  },
+  "arm": "S-fixed"
+ },
+ "fixed_individual_minus_network": {
+  "cfg": {
+   "weather": "clean",
+   "logistics": "fixed_nh1",
+   "operations": "fixed_nh6",
+   "regulatory": "fixed_nh4",
+   "financial": "fixed_nh2",
+   "network": "clean"
+  },
+  "arm": "S-fixed"
+ },
+ "random_common_R1": {
+  "cfg": {
+   "weather": "rand_R1",
+   "logistics": "rand_R1",
+   "operations": "rand_R1",
+   "regulatory": "rand_R1",
+   "financial": "rand_R1",
+   "network": "rand_R1"
+  },
+  "arm": "S-random"
+ },
+ "random_common_R2": {
+  "cfg": {
+   "weather": "rand_R2",
+   "logistics": "rand_R2",
+   "operations": "rand_R2",
+   "regulatory": "rand_R2",
+   "financial": "rand_R2",
+   "network": "rand_R2"
+  },
+  "arm": "S-random"
+ },
+ "random_common_R3": {
+  "cfg": {
+   "weather": "rand_R3",
+   "logistics": "rand_R3",
+   "operations": "rand_R3",
+   "regulatory": "rand_R3",
+   "financial": "rand_R3",
+   "network": "rand_R3"
+  },
+  "arm": "S-random"
+ },
+ "random_individual": {
+  "cfg": {
+   "weather": "clean",
+   "logistics": "rand_R1",
+   "operations": "rand_R2",
+   "regulatory": "rand_R2",
+   "financial": "rand_R1",
+   "network": "rand_R1"
+  },
+  "arm": "S-random"
+ }
+}
