@@ -1,0 +1,9 @@
+delta,,mechanism,headline,team_masking_helps_A,team_beats_both_matched,matched_centralised_not_beaten_C,centralised_masking_helps,neither_generalises_D,B_masking_not_beyond_training
+retro_delta_0.00173,0,corr,corr_q40,True,False,True,False,False,False
+retro_delta_0.00173,1,stale,stale_p50_L28,False,False,True,False,True,True
+retro_delta_0.00173,2,bias,bias_b30,False,False,True,False,True,True
+retro_delta_0.00173,3,noise,noise_k50,False,False,True,False,True,True
+g2_delta_0.0057,0,corr,corr_q40,False,False,True,False,True,True
+g2_delta_0.0057,1,stale,stale_p50_L28,False,False,True,False,True,True
+g2_delta_0.0057,2,bias,bias_b30,False,False,True,False,True,True
+g2_delta_0.0057,3,noise,noise_k50,False,False,True,False,True,True
