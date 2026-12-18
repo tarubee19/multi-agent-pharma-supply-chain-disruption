@@ -1,0 +1,16 @@
+scenario,mechanism,share_cells_changed,share_cells_newly_NaN,weather_units,weather_train_max_hidden,weather_mean_hidden,weather_max_hidden,weather_share_networks_beyond_train_max,logistics_units,logistics_train_max_hidden,logistics_mean_hidden,logistics_max_hidden,logistics_share_networks_beyond_train_max,operations_units,operations_train_max_hidden,operations_mean_hidden,operations_max_hidden,operations_share_networks_beyond_train_max,regulatory_units,regulatory_train_max_hidden,regulatory_mean_hidden,regulatory_max_hidden,regulatory_share_networks_beyond_train_max,financial_units,financial_train_max_hidden,financial_mean_hidden,financial_max_hidden,financial_share_networks_beyond_train_max,network_units,network_train_max_hidden,network_mean_hidden,network_max_hidden,network_share_networks_beyond_train_max
+clean,clean,0.0,0.0,2,1,,,,3,2,,,,12,9,,,,8,6,,,,4,3,,,,12,9,,,
+corr_q20,corr,0.17384666351049657,0.17384666351049657,2,1,0.42,2.0,0.21,3,2,0.615,3.0,0.0425,12,9,2.55,12.0,0.005,8,6,1.7,8.0,0.2125,4,3,0.815,4.0,0.0375,12,9,0.4225,2.0,0.0
+corr_q40,corr,0.3399729303298662,0.3399729303298662,2,1,0.715,2.0,0.3575,3,2,1.1625,3.0,0.15,12,9,5.09,12.0,0.06,8,6,3.32,8.0,0.415,4,3,1.63,4.0,0.1825,12,9,0.7725,2.0,0.0
+corr_q60,corr,0.46351878588402934,0.46351878588402934,2,1,1.195,2.0,0.5975,3,2,1.745,3.0,0.3175,12,9,6.85,12.0,0.155,8,6,4.94,8.0,0.6175,4,3,2.44,4.0,0.32,12,9,1.215,2.0,0.0
+stale_p25_L28,stale,0.1320661005866763,0.001567242957795508,2,1,,,,3,2,,,,12,9,,,,8,6,,,,4,3,,,,12,9,,,
+stale_p50_L28,stale,0.2593610322068591,0.003217995333045565,2,1,,,,3,2,,,,12,9,,,,8,6,,,,4,3,,,,12,9,,,
+stale_p75_L28,stale,0.3791863854774403,0.004703179319195548,2,1,,,,3,2,,,,12,9,,,,8,6,,,,4,3,,,,12,9,,,
+stale_p50_L14,stale,0.24257451520299278,0.0022636382518530897,2,1,,,,3,2,,,,12,9,,,,8,6,,,,4,3,,,,12,9,,,
+stale_p50_L56,stale,0.2737844103763733,0.005778539842005839,2,1,,,,3,2,,,,12,9,,,,8,6,,,,4,3,,,,12,9,,,
+bias_b15,bias,0.25950672948837555,0.0,2,1,,,,3,2,,,,12,9,,,,8,6,,,,4,3,,,,12,9,,,
+bias_b30,bias,0.25950672948837555,0.0,2,1,,,,3,2,,,,12,9,,,,8,6,,,,4,3,,,,12,9,,,
+bias_b50,bias,0.25950672948837555,0.0,2,1,,,,3,2,,,,12,9,,,,8,6,,,,4,3,,,,12,9,,,
+noise_k25,noise,0.08012621634385544,0.0,2,1,,,,3,2,,,,12,9,,,,8,6,,,,4,3,,,,12,9,,,
+noise_k50,noise,0.08010870221071148,0.0,2,1,,,,3,2,,,,12,9,,,,8,6,,,,4,3,,,,12,9,,,
+noise_k100,noise,0.08011047900682754,0.0,2,1,,,,3,2,,,,12,9,,,,8,6,,,,4,3,,,,12,9,,,

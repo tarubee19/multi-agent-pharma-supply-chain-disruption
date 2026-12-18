@@ -1,0 +1,441 @@
+{
+ "seeds": {
+  "2": {
+   "arch_bundle": {
+    "path": "data/cache/g2_arch_bundle_seed2.joblib",
+    "exists": true,
+    "sha256_16": "4fe2a610894dd4f1",
+    "size_mb": 304.0,
+    "keys": [
+     "aug_model",
+     "calib",
+     "choice",
+     "family",
+     "meta",
+     "sysm"
+    ],
+    "specialists": [
+     "financial",
+     "logistics",
+     "network",
+     "operations",
+     "regulatory",
+     "weather"
+    ],
+    "has_aug_model_H": [
+     "(14, 'plain')",
+     "(30, 'plain')",
+     "(60, 'plain')",
+     "(7, 'plain')",
+     "14",
+     "30",
+     "60",
+     "7"
+    ],
+    "budgets": {
+     "7": 3,
+     "14": 6,
+     "30": 1,
+     "60": 1
+    }
+   },
+   "e_aug": {
+    "path": "data/cache/g2_e_aug_seed2.joblib",
+    "exists": true,
+    "sha256_16": "98f557091d6def3f",
+    "size_mb": 10.3,
+    "keys": [
+     "agent",
+     "meta"
+    ]
+   },
+   "cands": {
+    "path": "data/cache/planb_g2_cands_seed2.joblib",
+    "exists": true,
+    "sha256_16": "acdb2b13e64e0bde",
+    "size_mb": 684.7,
+    "n_candidates": 17,
+    "frozen_selected_present": true,
+    "missing_selected": []
+   },
+   "central_s": {
+    "path": "data/cache/planb_g2_central_s_seed2.joblib",
+    "exists": true,
+    "sha256_16": "23efc4d8a12fa4de",
+    "size_mb": 11.9,
+    "keys": [
+     "a_models",
+     "agent",
+     "cols",
+     "meta"
+    ],
+    "n_a_models": 4
+   },
+   "confirm_teams": {
+    "path": "data/cache/planb_g2_confirm_teams_seed2.joblib",
+    "exists": true,
+    "sha256_16": "a8883dbb1e4ba125",
+    "size_mb": 7.3,
+    "teams": [
+     "clean",
+     "fixed_common_f50",
+     "fixed_individual",
+     "random_common_R2",
+     "random_individual"
+    ],
+    "horizon_meta": [
+     7,
+     14,
+     30,
+     60
+    ]
+   },
+   "loads": true,
+   "ok": true
+  },
+  "3": {
+   "arch_bundle": {
+    "path": "data/cache/g2_arch_bundle_seed3.joblib",
+    "exists": true,
+    "sha256_16": "5db1620d2102af8b",
+    "size_mb": 303.9,
+    "keys": [
+     "aug_model",
+     "calib",
+     "choice",
+     "family",
+     "meta",
+     "sysm"
+    ],
+    "specialists": [
+     "financial",
+     "logistics",
+     "network",
+     "operations",
+     "regulatory",
+     "weather"
+    ],
+    "has_aug_model_H": [
+     "(14, 'plain')",
+     "(30, 'plain')",
+     "(60, 'plain')",
+     "(7, 'plain')",
+     "14",
+     "30",
+     "60",
+     "7"
+    ],
+    "budgets": {
+     "7": 3,
+     "14": 3,
+     "30": 2,
+     "60": 1
+    }
+   },
+   "e_aug": {
+    "path": "data/cache/g2_e_aug_seed3.joblib",
+    "exists": true,
+    "sha256_16": "ee498aacbae3f830",
+    "size_mb": 10.3,
+    "keys": [
+     "agent",
+     "meta"
+    ]
+   },
+   "cands": {
+    "path": "data/cache/planb_g2_cands_seed3.joblib",
+    "exists": true,
+    "sha256_16": "c77efd791858cd8d",
+    "size_mb": 684.6,
+    "n_candidates": 17,
+    "frozen_selected_present": true,
+    "missing_selected": []
+   },
+   "central_s": {
+    "path": "data/cache/planb_g2_central_s_seed3.joblib",
+    "exists": true,
+    "sha256_16": "e50e4aa791d9f20b",
+    "size_mb": 11.9,
+    "keys": [
+     "a_models",
+     "agent",
+     "cols",
+     "meta"
+    ],
+    "n_a_models": 4
+   },
+   "confirm_teams": {
+    "path": "data/cache/planb_g2_confirm_teams_seed3.joblib",
+    "exists": true,
+    "sha256_16": "709fb05ae2044e73",
+    "size_mb": 7.3,
+    "teams": [
+     "clean",
+     "fixed_common_f50",
+     "fixed_individual",
+     "random_common_R2",
+     "random_individual"
+    ],
+    "horizon_meta": [
+     7,
+     14,
+     30,
+     60
+    ]
+   },
+   "loads": true,
+   "ok": true
+  },
+  "4": {
+   "arch_bundle": {
+    "path": "data/cache/g2_arch_bundle_seed4.joblib",
+    "exists": true,
+    "sha256_16": "6cbe1cabed8c590b",
+    "size_mb": 303.9,
+    "keys": [
+     "aug_model",
+     "calib",
+     "choice",
+     "family",
+     "meta",
+     "sysm"
+    ],
+    "specialists": [
+     "financial",
+     "logistics",
+     "network",
+     "operations",
+     "regulatory",
+     "weather"
+    ],
+    "has_aug_model_H": [
+     "(14, 'plain')",
+     "(30, 'plain')",
+     "(60, 'plain')",
+     "(7, 'plain')",
+     "14",
+     "30",
+     "60",
+     "7"
+    ],
+    "budgets": {
+     "7": 1,
+     "14": 6,
+     "30": 1,
+     "60": 2
+    }
+   },
+   "e_aug": {
+    "path": "data/cache/g2_e_aug_seed4.joblib",
+    "exists": true,
+    "sha256_16": "1f8b6334f455a758",
+    "size_mb": 10.3,
+    "keys": [
+     "agent",
+     "meta"
+    ]
+   },
+   "cands": {
+    "path": "data/cache/planb_g2_cands_seed4.joblib",
+    "exists": true,
+    "sha256_16": "2880707ee730c7ce",
+    "size_mb": 684.6,
+    "n_candidates": 17,
+    "frozen_selected_present": true,
+    "missing_selected": []
+   },
+   "central_s": {
+    "path": "data/cache/planb_g2_central_s_seed4.joblib",
+    "exists": true,
+    "sha256_16": "6698bfef0da970a8",
+    "size_mb": 11.9,
+    "keys": [
+     "a_models",
+     "agent",
+     "cols",
+     "meta"
+    ],
+    "n_a_models": 4
+   },
+   "confirm_teams": {
+    "path": "data/cache/planb_g2_confirm_teams_seed4.joblib",
+    "exists": true,
+    "sha256_16": "47091b9e29d8e97a",
+    "size_mb": 7.3,
+    "teams": [
+     "clean",
+     "fixed_common_f50",
+     "fixed_individual",
+     "random_common_R2",
+     "random_individual"
+    ],
+    "horizon_meta": [
+     7,
+     14,
+     30,
+     60
+    ]
+   },
+   "loads": true,
+   "ok": true
+  },
+  "5": {
+   "arch_bundle": {
+    "path": "data/cache/g2_arch_bundle_seed5.joblib",
+    "exists": true,
+    "sha256_16": "f87651f4a080a6f2",
+    "size_mb": 303.8,
+    "keys": [
+     "aug_model",
+     "calib",
+     "choice",
+     "family",
+     "meta",
+     "sysm"
+    ],
+    "specialists": [
+     "financial",
+     "logistics",
+     "network",
+     "operations",
+     "regulatory",
+     "weather"
+    ],
+    "has_aug_model_H": [
+     "(14, 'plain')",
+     "(30, 'plain')",
+     "(60, 'plain')",
+     "(7, 'plain')",
+     "14",
+     "30",
+     "60",
+     "7"
+    ],
+    "budgets": {
+     "7": 0,
+     "14": 3,
+     "30": 1,
+     "60": 0
+    }
+   },
+   "e_aug": {
+    "path": "data/cache/g2_e_aug_seed5.joblib",
+    "exists": true,
+    "sha256_16": "4141f95713aa5836",
+    "size_mb": 10.3,
+    "keys": [
+     "agent",
+     "meta"
+    ]
+   },
+   "cands": {
+    "path": "data/cache/planb_g2_cands_seed5.joblib",
+    "exists": true,
+    "sha256_16": "2894f695c46cfe8f",
+    "size_mb": 684.5,
+    "n_candidates": 17,
+    "frozen_selected_present": true,
+    "missing_selected": []
+   },
+   "central_s": {
+    "path": "data/cache/planb_g2_central_s_seed5.joblib",
+    "exists": true,
+    "sha256_16": "3ed8e47b9ad7068f",
+    "size_mb": 11.9,
+    "keys": [
+     "a_models",
+     "agent",
+     "cols",
+     "meta"
+    ],
+    "n_a_models": 4
+   },
+   "confirm_teams": {
+    "path": "data/cache/planb_g2_confirm_teams_seed5.joblib",
+    "exists": true,
+    "sha256_16": "8cb2883966d7e991",
+    "size_mb": 7.3,
+    "teams": [
+     "clean",
+     "fixed_common_f50",
+     "fixed_individual",
+     "random_common_R2",
+     "random_individual"
+    ],
+    "horizon_meta": [
+     7,
+     14,
+     30,
+     60
+    ]
+   },
+   "loads": true,
+   "ok": true
+  }
+ },
+ "split": {
+  "ood_rows": 201864,
+  "ood_networks": 400,
+  "ood_ids_example": "g2-20260808-00000",
+  "same_columns_as_confirm": true,
+  "id_overlap_with": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "confirm": 0,
+   "confirm2": 0,
+   "planb_pilot": 0,
+   "planb_confirm": 0
+  },
+  "regular_14d_sampling": true,
+  "rows_per_node": [
+   52
+  ],
+  "eval_rows_after_lag_filter": 186336,
+  "nan_share_clean": 0.1356186673535978,
+  "sha256": "9cac613f8de5b24a",
+  "t_range": [
+   6,
+   720
+  ]
+ },
+ "schema": {
+  "n_feature_cols": 150,
+  "specialists": {
+   "weather": 6,
+   "logistics": 17,
+   "operations": 80,
+   "regulatory": 13,
+   "financial": 22,
+   "network": 12
+  },
+  "dynamic_units": 31,
+  "ood_groups": {
+   "quality_measurement": 36,
+   "delivery_performance": 45,
+   "finance_signals": 18,
+   "external_regional": 15,
+   "alert_pipeline": 26
+  },
+  "group_cover_exact": true,
+  "groups_disjoint": true
+ },
+ "frozen_selection": {
+  "fixed": {
+   "weather": "clean",
+   "logistics": "fixed_nh1",
+   "operations": "fixed_nh6",
+   "regulatory": "fixed_nh4",
+   "financial": "fixed_nh2",
+   "network": "fixed_nh3"
+  },
+  "random": {
+   "weather": "clean",
+   "logistics": "rand_R1",
+   "operations": "rand_R2",
+   "regulatory": "rand_R2",
+   "financial": "rand_R1",
+   "network": "rand_R1"
+  }
+ }
+}

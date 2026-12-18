@@ -1,0 +1,13 @@
+{
+ "source": "G2 train split, std of <signal>__last (nan-aware), computed before any OOD scoring",
+ "scales": {
+  "otif_rate": 0.07998023182153702,
+  "lead_time_dev_days": 3.64542818069458,
+  "fulfil_cv": 0.07704322785139084,
+  "responsiveness_days": 2.10657000541687,
+  "batch_reject_rate": 0.0175120048224926,
+  "release_delay_days": 1.6573548316955566,
+  "credit_risk_score": 9.14843463897705,
+  "payment_terms_stress_days": 2.2041923999786377
+ }
+}
