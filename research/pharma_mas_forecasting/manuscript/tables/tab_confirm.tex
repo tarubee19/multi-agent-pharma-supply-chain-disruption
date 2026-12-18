@@ -1,0 +1,19 @@
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & All 10 & Feed outage & Within-feed & Compound & AUROC & ECE \\
+ & & (4) & degradation (3) & (3, held out) & (within-feed) & (within-feed) \\
+\midrule
+Clean-trained team & 0.16223 & 0.15967 & 0.16973 & 0.15813 & 0.6168 & 0.0193 \\
+S-fixed team (individual levels) & 0.16056 & 0.16014 & 0.16294 & 0.15872 & 0.6419 & 0.0090 \\
+S-random team (individual levels) & 0.15993 & 0.15986 & 0.16155 & 0.15839 & 0.6481 & 0.0035 \\
+S-fixed team (common level) & 0.16074 & 0.16032 & 0.16316 & 0.15889 & 0.6414 & 0.0088 \\
+S-random team (common level) & 0.16007 & 0.16002 & 0.16172 & 0.15850 & 0.6474 & 0.0032 \\
+Coordinator-level masking (Arm M) & 0.16740 & 0.17208 & 0.16954 & 0.15901 & 0.6175 & 0.0199 \\
+\addlinespace
+Centralised A-aug (feed-level) & 0.15981 & 0.15938 & 0.16214 & 0.15806 & 0.6432 & 0.0030 \\
+Single agent E-aug (feed-level) & 0.15967 & \textbf{0.15925} & 0.16199 & \textbf{0.15792} & 0.6453 & 0.0031 \\
+\addlinespace
+Centralised A$_S$-aug (matched) & 0.15939 & 0.15946 & 0.16049 & 0.15819 & 0.6558 & 0.0032 \\
+Single agent E$_S$-aug (matched) & \textbf{0.15928} & 0.15938 & \textbf{0.16031} & 0.15812 & \textbf{0.6570} & \textbf{0.0027} \\
+\bottomrule
+\end{tabular}

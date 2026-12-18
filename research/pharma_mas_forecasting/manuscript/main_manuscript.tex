@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,graphicx,microtype}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newcommand{\Ssel}{\textsc{S-fixed}}
+\newcommand{\Srnd}{\textsc{S-random}}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.08}
+
+\title{Robust Supply-Chain Disruption Forecasting under Partial Observability:\\ An Empirical Study of Training-Time Information Masking}
+\author{[Author names]\\ \small [Affiliations]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Supply-chain disruption forecasts are produced from information that is often late, partial or wrong: a data feed goes offline, individual indicators within a feed are missing, or several related sources fail together. We study whether \emph{training-time information masking}, that is, training forecasters on inputs from which entire indicators have been hidden at random, makes disruption forecasts more robust to such failures. Using a synthetic pharmaceutical supply-network benchmark with 150 features in six information feeds, we forecast new supplier-disruption onsets at 7, 14, 30 and 60 days. Specialist gradient-boosted models, one per feed, are trained either on clean inputs or on inputs with feed-specific levels of persistent unit-level masking, and are combined by a coordinator model. In a four-seed confirmation on 400 fresh networks, with the protocol frozen before the data were opened, masking-trained teams reduced mean log loss under within-feed degradation from 0.1697 to 0.1629 (fixed levels) and 0.1616 (randomised levels), paired differences of $-0.0068$ and $-0.0082$ (95\% CIs excluding zero, same sign in all four seeds), at a cost of at most 0.0006 on feed-outage and compound scenarios. In a separate evaluation on 400 further networks that was run only at inference, masking-trained models also lost less under correlated failure of related feed groups (mean log loss 0.1721 versus 0.1779 at group-failure probability 0.4; difference $-0.0059$, CI $[-0.0071,-0.0048]$), with improved calibration (expected calibration error at the 30-day horizon 0.005 versus 0.018). The benefit did not transfer to stale readings, systematic bias or reading noise, which affected all models equally. Multi-agent decomposition did not add predictive value: matched centralised models trained with the same masking were equivalent or marginally better (by 0.0005--0.0013 log loss). Masking is therefore best viewed as a low-cost training-time safeguard against missing information, not as a remedy for corrupted values, and the evidence comes from synthetic data only.
+\end{abstract}
+
+\section{Introduction}
+Forecasting supplier disruptions is only as reliable as the information it is based on. In practice the inputs to a disruption forecast---shipment tracking, plant quality measurements, regulatory notices, financial indicators, weather and network-topology records---arrive from separate organisations and systems, and each can fail in its own way. A feed may be unavailable for weeks; a supplier may stop reporting some of its indicators while others continue; several indicators that share an upstream source may fail together; and readings may be stale, biased or noisy. Pharmaceutical supply chains make this concrete: shortages are costly, the relevant evidence is spread across manufacturers, distributors, regulators and markets, and data sharing is partial \cite{pall2023drugshortages,tucker2022pharmareliability}. A forecaster that performs well when every feed is complete may be degraded under conditions in which it is most needed.
+
+Machine learning for supply-chain risk has been reviewed extensively \cite{baryannis2019ai,jahin2026review,ivanov2019digital}, and predictive models for supply-chain risks and drug shortages exist \cite{baryannis2019predicting,pall2023drugshortages}. In the studies we examined, missing values are typically treated during preprocessing (deletion or imputation) rather than anticipated during training; the review in \cref{sec:related} states what we did and did not find. Outside supply chains, deliberately withholding inputs during training is a standard way to make models tolerate missing inputs: dropout \cite{srivastava2014dropout,wager2013dropout}, feature deletion \cite{globerson2006nightmare}, modality and sensor dropout \cite{neverova2016moddrop,mena2024sensor,liu2017sensordropout} and recent tabular approaches to missingness shift \cite{lee2025mirrams,rockenschaub2024missingnessshift,stempfle2025avoid}. Whether this idea helps forecasting of supplier disruptions, and for which kinds of information failure, has not to our knowledge been examined systematically.
+
+This paper reports an empirical study of that question in a controlled synthetic benchmark, where the true failure mechanism of each test condition is known and the evaluation can be repeated on freshly generated networks. The study addresses five questions. \textbf{Q1:} Does training-time masking improve robustness relative to clean training? \textbf{Q2:} Is a fixed masking level preferable to randomised levels? \textbf{Q3:} Should masking levels be selected individually for each feed or shared? \textbf{Q4:} Does the benefit extend to information-failure mechanisms not used in training (correlated group failure, stale readings, bias, noise)? \textbf{Q5:} Does a multi-agent decomposition, with one specialist per information feed combined by a coordinator, add value over centralised models given the same failure-aware training? Q1 and Q4 are the primary questions; Q2, Q3 and Q5 are supporting. Our answers, in brief: masking helps under within-feed degradation and correlated group failure (Q1, Q4); randomised levels are slightly better than fixed ones and individually selected levels are not meaningfully better than a shared level (Q2, Q3); the benefit does not extend to stale, biased or noisy values (Q4); and decomposition adds nothing measurable over matched centralised models (Q5).
+
+\section{Related Work}\label{sec:related}
+\paragraph{Missing data and robustness to missingness shift.}
+Missing-data theory distinguishes mechanisms by how missingness relates to values \cite{rubin1976missing}. For supervised prediction, consistency of learners with missing values has been studied for imputation and for tree-based methods that route missing values natively \cite{josse2024consistency,lemorvan2021imputation}. Recent work addresses \emph{missingness shift}, where the pattern of missingness at deployment differs from that at training: MIRRAMS learns tabular models robust to unseen missingness shifts \cite{lee2025mirrams}, Rockenschaub et al.\ analyse prediction under missingness shifts in clinical data \cite{rockenschaub2024missingnessshift}, and Stempfle et al.\ train models that learn to avoid missing values \cite{stempfle2025avoid}. Recurrent models with explicit missingness representations have been proposed for time series \cite{che2018grud}. Our work shares the concern with missingness shift but differs in domain, in the use of feed-structured masking with persistent per-network failure, and in evaluating against a family of failure mechanisms, including non-missingness corruptions.
+
+\paragraph{Dropout-style training and modality or sensor failure.}
+Dropout and feature deletion regularise models by withholding inputs during training \cite{srivastava2014dropout,wager2013dropout,globerson2006nightmare}. Modality dropout trains multimodal networks to cope with absent modalities \cite{neverova2016moddrop,abdelaziz2020modality}; sensor dropout has been used for navigation policies \cite{liu2017sensordropout} and studied for sensor-modality importance in detection and prediction \cite{mohta2021sensor}; missing-sensor robustness in Earth observation \cite{mena2024sensor}, severely missing modalities \cite{ma2021smil}, a COVID-19 detection model robust to missing clinical inputs \cite{calli2021dfcn} and a survey of missing-modality learning \cite{wu2024missingmodality} complete the picture. These works mostly use image, audio, sensor or clinical data, and mostly consider missing inputs at test time that resemble those masked in training. We do not claim to introduce masking; our contribution is evidence on its effect in a supply-chain forecasting setting and on how far the effect transfers to other failure mechanisms.
+
+\paragraph{Supply-chain disruption prediction and pharmaceutical resilience.}
+Baryannis et al.\ survey artificial intelligence in supply-chain risk management and study the performance--interpretability trade-off of machine-learned risk predictors \cite{baryannis2019ai,baryannis2019predicting}; Ivanov et al.\ discuss digital technology and risk analytics \cite{ivanov2019digital}; Jahin et al.\ review AI-based risk assessment \cite{jahin2026review}. In pharmaceuticals, Pall et al.\ predict drug shortages from pharmacy data \cite{pall2023drugshortages} and Tucker and Daskin model supply reliability and its relation to shortages \cite{tucker2022pharmareliability}. Ducharme et al.\ address demand forecasting for customers with missing downstream data \cite{ducharme2024missing}, which is the closest treatment of missing information in a supply-chain forecasting setting that we found. Turtel et al.\ forecast supply-chain disruptions with a learning approach for language models \cite{turtel2026foresight}.
+
+\paragraph{Multi-agent systems for supply chains.}
+Recent work uses language-model agents for disruption monitoring \cite{almahri2026agentic}, consensus-seeking \cite{jannelli2025agentic}, risk assessment \cite{quan2026automars} and early-warning detection from minimally shared information \cite{hao2026early}. Our specialist--coordinator architecture is a non-LLM instance of the long-standing idea of combining specialised predictors, as in mixtures of experts and stacked generalisation \cite{jacobs1991mixtures,wolpert1992stacked}; we use it as an experimental comparison, not as a claimed contribution.
+
+\paragraph{Gap.}
+\Cref{tab:lit} summarises the closest work. Within the searches we conducted, we did not find a study that combines (i) supply-chain disruption forecasting, (ii) source-specific training-time masking, (iii) evaluation under several held-out information-failure mechanisms, and (iv) matched centralised comparators. This is a statement about our search, not an exhaustive claim about the literature.
+
+\begin{table}[t]
+\centering\small
+\caption{Closest related studies (details taken from the cited records; see references). ``Train'' denotes a training-time intervention, ``Infer'' a handling at inference or preprocessing only.}\label{tab:lit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.6cm}p{2.5cm}p{2.9cm}p{1.2cm}p{2.7cm}p{4.2cm}@{}}
+\toprule
+Study & Domain & Information failure & Stage & Model & Difference from this study \\
+\midrule
+Mena et al.\ \cite{mena2024sensor} & Earth observation & Missing sensors & Train & Deep networks & Different domain; not supply-chain forecasting or tabular feeds; no centralised-vs-decomposed comparison \\
+Rockenschaub et al.\ \cite{rockenschaub2024missingnessshift} & Clinical prediction & Missingness shift & Train & Tabular predictors & Clinical domain; missingness only \\
+Lee et al.\ (MIRRAMS) \cite{lee2025mirrams} & Tabular benchmarks & Unseen missingness shifts & Train & Tabular networks & General tabular data; not feed-structured; no supply-chain setting \\
+Stempfle et al.\ \cite{stempfle2025avoid} & Tabular benchmarks & Missing values & Train & Gradient-boosted trees & Learns to avoid missing features; not supply-chain; single model \\
+Ducharme et al.\ \cite{ducharme2024missing} & Supply-chain demand & Missing downstream data & Infer / preproc.\ & Clustering-based forecasting & Demand, not disruption; no training-time masking \\
+Pall et al.\ \cite{pall2023drugshortages} & Drug shortages & None studied & -- & Machine learning & Predicts shortages; robustness to missing inputs not the focus \\
+AlMahri et al.\ \cite{almahri2026agentic}; Hao et al.\ \cite{hao2026early} & Supply-chain monitoring & Partial information (agent settings) & Infer & LLM agents & Agent-based; no training-time masking or matched centralised models \\
+This study & Pharma supply networks (synthetic) & Feed outage; within-feed; correlated; stale; bias; noise & Train & Gradient-boosted specialists + coordinator & Source-specific masking evaluated across mechanisms against matched centralised models \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Problem Formulation}
+Let a supply network $n$ contain nodes (suppliers, manufacturers, distributors) $i$ observed every 14 days at times $t$. At each $(n,i,t)$ the full feature vector $x_{n,i,t}\in(\mathbb{R}\cup\{\mathrm{NaN}\})^{d}$, $d=150$, is partitioned into $K=6$ feeds (weather, logistics, operations, regulatory, financial, network), with column sets $\mathcal{C}_1,\dots,\mathcal{C}_K$ that are disjoint and cover all columns. Within each feed, columns that derive from the same underlying indicator (all columns sharing a name prefix, e.g.\ a signal and its rolling statistics) form a \emph{unit}; feed $k$ has $u_k$ units, and there are 41 units in total (31 dynamic, 10 static). \Cref{tab:data} gives the counts.
+
+For horizon $H\in\{7,14,30,60\}$ days the label $y^{(H)}_{n,i,t}=1$ if a new disruption \emph{onset} at node $i$ occurs in $(t,t+H]$. Rows without a valid label (for example, when the horizon extends beyond the simulated period) are excluded from scoring. The forecaster outputs $\hat p^{(H)}=f_H(\tilde x)$ from an \emph{observed} input $\tilde x = \mathcal{T}(x)$, where $\mathcal{T}$ is an information-failure transform. We evaluate probabilistic quality with mean log loss over horizons (our headline metric, lower is better), and report AUROC and expected calibration error (ECE) \cite{guo2017calibration} at $H=30$. Evaluating predictive quality under controlled input corruption follows the practice of corruption-robustness benchmarks and dataset-shift studies \cite{hendrycks2019benchmarking,ovadia2019uncertainty}.
+
+\begin{table}[t]
+\centering\small
+\caption{Benchmark composition. Feeds, their columns and indicator units. Splits are generated from disjoint random seeds; all rows in a network belong to the same split.}\label{tab:data}
+\begin{tabular}{@{}lrrl@{\hspace{1.5em}}lrrrr@{}}
+\toprule
+Feed & Columns & Units & & Split & Networks & Nodes & Rows & Role\\
+\midrule
+Weather & 6 & 2 & & Training & 1000 & 9{,}510 & 494{,}520 & fit\\
+Logistics & 17 & 3 & & Validation & 200 & 1{,}890 & 98{,}280 & selection\\
+Operations & 80 & 12 & & Pilot & 400 & 3{,}868 & 201{,}136 & exploratory\\
+Regulatory & 13 & 8 & & Confirmation & 400 & 3{,}745 & 194{,}740 & confirmatory\\
+Financial & 22 & 4 & & OOD & 400 & 3{,}882 & 201{,}864 & inference only\\
+Network & 12 & 12 & & & & & &\\
+\midrule
+Total & 150 & 41 & & & & & &\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Information-failure mechanisms.}
+We distinguish six mechanisms. (1) \emph{Feed outage}: all units of a feed are unavailable for a network (availability scenarios). (2) \emph{Within-feed degradation}: a fraction $f$ of the units of every feed is unavailable for a network. (3) \emph{Compound} scenarios combine outages of groups of feeds (external, compliance, internal). (4) \emph{Correlated group failure}: five groups of semantically related units across feeds (quality measurement, delivery performance, finance signals, external-regional, alert pipeline) fail jointly with probability $q$. (5) \emph{Stale information}: a fraction of the dynamic units is replaced by the same node's snapshot a given number of 14-day steps earlier. (6) \emph{Value corruption}: multiplicative bias on level statistics, or additive noise scaled to each signal's variability. In (1)--(4) unavailable values are set to NaN and failures are persistent over the network's history. Mechanisms (1)--(3) correspond to the families used in masking training; (4)--(6) are never seen during training.
+
+\section{Methodology}
+\subsection{Specialist--coordinator forecaster}
+\Cref{fig:framework} shows the framework. Each feed $k$ has a specialist: gradient-boosted decision trees (LightGBM \cite{ke2017lightgbm}; see also \cite{chen2016xgboost}; 200 trees, 15 leaves, learning rate 0.06) trained on that feed's columns only, in a basic and a deeper feature view, for all four horizons. Trees route NaN natively, so no imputation is used. A coordinator then combines the specialist outputs: it forms rule-based aggregate features from the specialist outputs and a gradient-boosted meta-model maps the outputs and these features to final probabilities, in the spirit of stacked generalisation \cite{wolpert1992stacked}. The meta-model is trained on out-of-fold specialist outputs obtained on \emph{clean} held-out folds, and specialists are never given indicators of how many units are missing (the specialist inputs contain only the masked columns).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figures/fig1_framework.pdf}
+\caption{Framework of the study. Six feed-specific specialists, optionally trained on masked copies of their own columns, produce horizon-specific risk estimates that a coordinator combines. Centralised comparators receive all feeds and are trained with matched failure-aware augmentation. Degradations at evaluation are applied to the input before it reaches any model.}\label{fig:framework}
+\end{figure}
+
+\subsection{Training-time unit masking}
+For specialist $k$ with $u$ units and masking level $f\in[0,1)$, define the number of hidden units
+\begin{equation}
+h(f,u)=\begin{cases}0 & f\le 0\ \text{or}\ u\le 1,\\ \min\bigl(u-1,\ \max(1,\lfloor f u+\tfrac12\rfloor)\bigr) & \text{otherwise.}\end{cases}
+\end{equation}
+For each training network $n$ a subset $\mathcal{H}_{n}$ of $h(f,u)$ units is drawn uniformly without replacement and \emph{kept fixed for every row of that network}, mimicking a persistent source failure. The masking operator sets every column of every hidden unit to NaN (never to zero):
+\begin{equation}
+\bigl[M(x_{n,i,t};\mathcal{H}_n)\bigr]_c=\begin{cases}\mathrm{NaN} & c\in \text{columns of units in }\mathcal{H}_n,\\ x_{n,i,t,c} & \text{otherwise.}\end{cases}
+\end{equation}
+Categorical columns (tier, region) are one-hot encoded and become NaN when hidden. At least one unit always remains visible.
+
+Two ways of choosing $f$ are compared. In the \emph{fixed} arm (\Ssel) each feed $k$ has a constant level $f_k$, yielding a fixed number of hidden units. In the \emph{randomised} arm (\Srnd) each training network draws its own level $f$ from a distribution over severities $\{0,.25,.5,.75\}$: R1 puts equal mass on $\{0,.25,.5\}$, R2 on $\{0,.25,.5,.75\}$ and R3 on $\{.25,.5,.75\}$. Levels are chosen per feed (``individual'') or shared (``common''). Specialists are trained on the masked copy and their out-of-fold predictions for the coordinator are produced on clean held-out folds.
+
+\paragraph{Level selection.}
+Levels were selected on the validation split only (200 networks, two seeds) using $J$, the mean of the two largest scenario log losses over a validation scenario set; among candidates within one standard error of the best $J$, the least-masked was chosen, and the weather specialist remained clean because masking did not help it. The selected \Ssel{} levels hide 1, 6, 4, 2 and 3 units for logistics, operations, regulatory, financial and network respectively, and the selected \Srnd{} distributions are R1 (logistics, financial, network) and R2 (operations, regulatory).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figures/fig2_masking_illustration.pdf}
+\caption{Masking and failure mechanisms, drawn from the same code used in the experiments. Rows are indicator units of the operations feed (panels a--c) or all 31 dynamic units (e); columns are networks; dark cells are unavailable or replaced. (a) Clean data. (b) Fixed-level masking hides the same number of units in every network. (c) Randomised masking draws a level per network. (d) Correlated group failure at $q=0.4$ removes related units together. (e) Stale units are replaced by an earlier snapshot. (f) Value corruption changes values without hiding them.}\label{fig:masking}
+\end{figure}
+
+\subsection{Centralised comparators and matched failure-aware training}
+Centralised models see all 150 columns. \emph{A} is a single gradient-boosted model and \emph{E} is a single-agent model with the same coordinator as the team. \emph{A-aug} and \emph{E-aug} are trained with feed-level outage augmentation only. To make the comparison with masking-trained teams fair, \emph{A$_S$-aug} and \emph{E$_S$-aug} (``matched'') are trained on six stacked copies of the training data: three copies with feed-level outage probability $q\in\{0,.2,.4\}$ and three with within-feed unit degradation $f\in\{.25,.5,.75\}$, thus receiving the same \emph{kinds} of failure exposure as the masked teams. \emph{Arm M} applies availability masking only at the coordinator and acts as a negative control. The clean-trained team is the same architecture trained without masking.
+
+\subsection{Evaluation protocol and statistics}
+All models are scored on identical rows. Uncertainty is computed by a two-way bootstrap that resamples seeds and then networks within seed ($B=4000$), applying the same resample to every model so that paired differences are exact. We report 95\% percentile intervals. Contrasts are classified with respect to a margin $\delta$ on mean log loss: \emph{superior} if the interval lies below $-\delta$, \emph{inferior} if above $\delta$, \emph{equivalent} if within $(-\delta,\delta)$ and \emph{inconclusive} otherwise, with Holm correction within each pre-specified family. Two margins are reported: $\delta_{\mathrm{retro}}=0.00173$, the mean of margins calibrated on an earlier benchmark and applied here \emph{retrospectively} (it is not native to the present data and was not pre-registered for it), and $\delta_{G2}=0.0057$, the analogous margin computed from the present benchmark. Conclusions that differ between margins are flagged.
+
+\section{Experimental Setup}
+\paragraph{Benchmark and lineage.}
+Data are generated by a synthetic pharmaceutical supply-network simulator (second generation, ``G2'') with 150 features, in which disruption onsets are generated by the simulator and the six feeds are observable signals related to them. An earlier benchmark (``G1'') was used for exploratory work and to set the retrospective margin; its test split was reused during development and its results are not used as confirmatory evidence here. All results in this paper come from G2 splits generated with seeds disjoint from training and validation (\cref{tab:data}).
+
+\paragraph{Design phases.}
+(i) \emph{Exploratory phase}: clean multi-agent architectures were compared against matched centralised models on G1 and then on a pre-registered G2 confirmation split with three seeds (hereafter the first phase). The finding was that failure-aware training, not decomposition, explained robustness. (ii) \emph{Masking pilot}: on a pilot split (400 networks, two seeds) the masked teams were developed and level selection was done with validation data only. (iii) \emph{Confirmation}: a pre-registered protocol, frozen and hashed before the confirmation split (400 networks, generated with a separate seed) was opened, evaluated four fresh seeds (2--5). (iv) \emph{Out-of-distribution evaluation}: a further split of 400 networks, run at inference only with no retraining and no re-selection, tested correlated, stale, biased and noisy information. \cref{tab:models} lists the model arms.
+
+\paragraph{Confirmation scenarios.}
+Ten scenarios: four feed-outage levels (availability 100\%, 75\%, 50\%, 25\% of feeds), three within-feed degradation levels (25\%, 50\%, 75\% of units hidden), and three compound scenarios (external, compliance and internal feed groups down) that were held out of training. The primary family compares each masked team with each matched centralised model on all ten scenarios.
+
+\begin{table}[t]
+\centering\small
+\caption{Model arms compared. All specialists, meta-models and centralised models are gradient-boosted trees with identical hyperparameters. ``Individual'' levels are selected per feed on validation data; ``common'' uses one level for all feeds.}\label{tab:models}
+\begin{tabular}{@{}p{3.6cm}p{2.2cm}p{9cm}@{}}
+\toprule
+Arm & Structure & Training-time failure exposure\\
+\midrule
+Clean-trained team & 6 specialists + coordinator & None\\
+\Ssel{} team (individual / common) & as above & Constant per-feed unit masking (hidden units 1/6/4/2/3 for logistics/operations/regulatory/financial/network; weather clean); common level $f=0.5$\\
+\Srnd{} team (individual / common) & as above & Per-network random severity (R1/R2 per feed; common R2)\\
+Arm M & as above & Availability masking at the coordinator only (negative control)\\
+A, E & centralised; single agent + coordinator & None\\
+A-aug, E-aug & centralised & Feed-level outage copies only\\
+A$_S$-aug, E$_S$-aug (matched) & centralised & Three feed-outage + three within-feed degradation copies\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+\subsection{Effect of masking (Q1)}\label{sec:res1}
+\Cref{tab:confirm} and \cref{fig:confirm} give the confirmation results. Under within-feed degradation (3 scenarios), the clean-trained team has a mean log loss of 0.16973. The \Ssel{} team reduces this to 0.16294 and the \Srnd{} team to 0.16155, paired differences of $-0.00678$ (95\% CI $[-0.00743,-0.00616]$) and $-0.00818$ ($[-0.00906,-0.00733]$), with the same sign in all four seeds. Both are classified \emph{superior} under both margins (\cref{tab:stats-confirm}). Discrimination also improves (AUROC at 30 days 0.617 $\to$ 0.642 and 0.648) and calibration is much better (ECE 0.0193 $\to$ 0.0090 and 0.0035). Masking is not free: under feed-outage scenarios the \Ssel{} and \Srnd{} teams cost $+0.00047$ and $+0.00019$ log loss relative to the clean team, and $+0.00060$ and $+0.00026$ on the held-out compound scenarios; with complete data the cost was $+0.00058$ and $+0.00027$. Averaged over all ten scenarios, the \Srnd{} team improves on the clean-trained team by 0.00230 ($[0.00204,0.00257]$ lower). Whether that difference counts as ``superior'' or ``equivalent'' depends on the margin (the stored analysis, using $\delta_{\mathrm{retro}}$, classified it superior; with $\delta_{G2}$ it is equivalent), so we regard the within-feed result as the substantive benefit and the average as small.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Confirmation split (400 networks, four seeds): mean log loss (lower is better) over horizons by scenario group, and AUROC and ECE at $H=30$ for the within-feed degradation group. The number of scenarios in each group is in parentheses. Bold marks the best value per column. ``Compound'' scenarios were not used in training.}\label{tab:confirm}
+\resizebox{\textwidth}{!}{\input{tables/tab_confirm}}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figures/fig3_confirmation.pdf}
+\caption{Confirmation results (four seeds, 400 networks; shaded bands and error bars are 95\% bootstrap intervals of paired differences). Negative values mean lower log loss than the clean-trained team. (a) Within-feed degradation: masked teams are better, increasingly so as more units are hidden. (b) Feed-level outage. (c) Mean over scenario groups: masked teams cost little under outages and compound scenarios.}\label{fig:confirm}
+\end{figure}
+
+\subsection{Fixed versus random masking and individual versus common levels (Q2, Q3)}
+Randomised masking is lower in log loss than fixed masking in every scenario group (\cref{tab:confirm}): over all scenarios the \Srnd{} team is $0.00063$ lower in log loss than the \Ssel{} team (CI $[0.00051,0.00075]$) and $0.00139$ lower within-feed; this is equivalent under both margins overall but is the larger difference within the degradation scenarios. Individually selected levels are almost indistinguishable from a single shared level: \Srnd{} individual versus common $-0.00014$ and \Ssel{} individual versus common $-0.00019$, both equivalent. The extra validation effort of per-feed selection therefore bought little here.
+
+\subsection{Out-of-distribution failure mechanisms (Q4)}\label{sec:ood}
+The OOD evaluation uses 400 new networks and the models of \cref{sec:res1} without retraining (\cref{tab:ood}). On clean input the clean-trained team scores 0.16506 and the \Srnd{} team 0.16531.
+
+\paragraph{Correlated group failure.}
+When related groups of units fail together, the clean-trained team degrades from 0.16506 (clean input) to 0.17792 at $q=0.4$ (\cref{fig:corr}). The \Ssel{} team achieves 0.17356 and the \Srnd{} team 0.17206, a paired difference of $-0.00586$ (95\% CI $[-0.00705,-0.00483]$, same sign in all four seeds) between the \Srnd{} and clean-trained teams. The benefit grows with failure probability: $-0.00263$ at $q=0.2$ and $-0.00966$ ($[-0.01086,-0.00852]$) at $q=0.6$. Under $\delta_{\mathrm{retro}}$ the headline contrast is \emph{superior}; under $\delta_{G2}$ it is \emph{inconclusive}, because the interval $[-0.00705,-0.00483]$ straddles $-\delta_{G2}=-0.0057$. At $q=0.6$ it is superior under both margins. AUROC at 30 days at $q=0.4$ is 0.613 for the clean-trained team and 0.645 for the \Srnd{} team, ECE is 0.018 versus 0.005, and the calibration slope is 0.84 versus 1.03, so the benefit extends beyond ranking to probability reliability. The transfer is partial rather than complete: correlated group failures hide units in feeds in amounts that sometimes exceed the maximum seen in training (for example 36\% of networks have more weather units hidden than ever seen in training and 42\% for regulatory), which we regard as a plausible limit on the size of the benefit (a hypothesis, not tested).
+
+\begin{table}[t]
+\centering\small
+\caption{OOD split (400 networks, four seeds): mean log loss by mechanism and severity. Bold marks the best value per row. Correlated failure is the only mechanism for which masking helps.}\label{tab:ood}
+\resizebox{\textwidth}{!}{\input{tables/tab_ood}}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figures/fig4_ood_correlated.pdf}
+\caption{Correlated group failure (OOD split, four seeds). (a) Mean log loss against the probability $q$ that each of five related feature groups fails. (b) Paired difference relative to the clean-trained team with 95\% bootstrap intervals; masking-trained teams lose less, and the gap widens with $q$. (c) AUROC at the 30-day horizon.}\label{fig:corr}
+\end{figure}
+
+\paragraph{Stale readings, bias and noise.}
+For these mechanisms masking neither helps nor harms materially (\cref{fig:mech}, \cref{tab:stats-ood}): \Srnd{} minus clean-trained is $+0.00005$ for stale readings (50\% of units, 28 days), $+0.00029$ for bias ($b=0.3$) and $+0.00021$ for noise ($k=0.5$), all equivalent under both margins. All models lose about the same amount: at the headline severities the clean-trained team loses 0.00747 (stale), 0.00284 (bias) and 0.00080 (noise) relative to its clean-input loss. Masking replaces values with NaN, which a tree can detect, whereas stale, biased or noisy values look like valid input, so these failures are not what masking trains for. The finding is therefore a boundary of the technique: it protects against \emph{missing} information, not \emph{wrong} information.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figures/fig5_ood_mechanisms.pdf}
+\caption{Comparison of OOD failure mechanisms at headline severities. (a) Increase in log loss over each model's own clean-input loss: correlated failure and stale readings cause the largest damage; noise the smallest. (b) Paired benefit of the masking-trained team over the clean-trained team with 95\% intervals: masking helps only under correlated failure. Bias and noise are applied to level statistics and to readings respectively.}\label{fig:mech}
+\end{figure}
+
+\subsection{Matched centralised comparison (Q5)}\label{sec:res5}
+The primary confirmation family contrasts each masked team with each matched centralised model over all ten scenarios (\cref{tab:stats-confirm}). The matched centralised models are nominally better by $0.00054$--$0.00128$ log loss ($+0.00117$ and $+0.00128$ for \Ssel{} against A$_S$-aug and E$_S$-aug; $+0.00054$ and $+0.00065$ for \Srnd{}), all with the same sign in all four seeds, and all four contrasts are classified \emph{equivalent} under both margins (Holm-adjusted equivalence $p\approx0.001$). Within-feed degradation, the scenario type most favourable to the teams, shows the same ordering: \Srnd{} minus A$_S$-aug is $+0.00106$ (equivalent under both margins), and the \Ssel{} comparison of $+0.00245$ is inferior under $\delta_{\mathrm{retro}}$ and equivalent under $\delta_{G2}$. In the OOD split, \Srnd{} minus A$_S$-aug and E$_S$-aug is $+0.00097$ and $+0.00108$ under correlated failure and $+0.00058$ to $+0.00076$, $+0.00043$ to $+0.00049$, and $-0.00021$ to $+0.00027$ under stale readings, bias and noise, all equivalent. Hence we find no multi-agent advantage, and the multi-agent teams are equivalent to, and on average marginally worse than, matched centralised models; we do not describe this equivalence as superiority in either direction. The same masking exposure also improves centralised models: A$_S$-aug is lower than A-aug (feed-level augmentation alone) by $0.00043$ overall and $0.00164$ within-feed, and in the OOD split by $0.00073$ under correlated failure.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Confirmation contrasts with 95\% two-way bootstrap intervals, same-sign seed counts and classification at the retrospective margin $\delta=0.00173$ and at the benchmark-native margin $\delta=0.0057$. Differences are first minus second model; negative favours the first. Holm correction within families.}\label{tab:stats-confirm}
+\resizebox{\textwidth}{!}{\input{tables/tab_stats_confirm}}
+\end{table}
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{OOD contrasts at headline severities (correlated failure $q=0.4$; stale 50\%, 28 days; bias $b=0.3$; noise $k=0.5$), first minus second model, with 95\% intervals and classification under the two margins.}\label{tab:stats-ood}
+\resizebox{\textwidth}{!}{\input{tables/tab_stats_ood}}
+\end{table}
+
+\subsection{Calibration and other metrics (supporting)}
+\Cref{fig:cal} summarises ECE and calibration slope. Clean-trained models become miscalibrated as information is withdrawn within feeds (ECE 0.0193 at 30 days) while masked models stay nearly calibrated (0.0035 for \Srnd{}; 0.0032 for A$_S$-aug and 0.0027 for E$_S$-aug), and the same holds under correlated failure (ECE 0.018 versus 0.005 at $q=0.4$). Stale readings, bias and noise alter calibration in the same way for every model. ECE is used as a descriptive metric only; no hypothesis test is based on it. AUROC differences mirror the log-loss differences.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figures/fig6_calibration.pdf}
+\caption{Calibration at the 30-day horizon. (a) ECE under increasing within-feed degradation (confirmation split). (b) ECE under correlated group failure (OOD split). (c) Calibration slope of the main models (1 is ideal). Masking-trained models remain close to calibrated where clean-trained models become overconfident.}\label{fig:cal}
+\end{figure}
+
+\section{Discussion}
+Taken together, the results support a narrow claim: for this benchmark, training specialists on inputs with persistently hidden units makes forecasts more robust to missing information of two kinds: units missing within feeds, which resembles the training distribution, and correlated failure of related unit groups, which does not. The size of the gain is moderate (about 0.007--0.008 log loss within-feed, 4\% to 5\% of the clean-trained loss; about 0.006 at $q=0.4$), is accompanied by a cost of at most 0.0006 on complete or feed-outage scenarios, and improves calibration substantially. The gain does not extend to stale, biased or noisy values.
+
+\paragraph{Why masking, not decomposition, explains the robustness (hypotheses).}
+The matched centralised models receive similar failure exposure and perform as well as the teams. A plausible explanation is that robustness in this setting is determined mainly by what failures the model has seen, not by how the model is organised; a single model that has seen absent inputs may learn to rely on whatever remains as readily as a coordinator can. We have not tested this explanation and do not claim it. Likewise, randomised levels may help because they expose each specialist to a range of missing-unit counts, so that no single count dominates; and individual selection may add little because the loss surface is flat near the optimum. These are hypotheses.
+
+\paragraph{Practical reading.}
+Masking is cheap (one training run per specialist), requires no change at inference and is not tied to any architecture. For deployments the sensible use is as a default safeguard for sources that may drop out or fail together. A deployment would still need separate mechanisms for detecting stale, biased or noisy inputs; masking does not provide them here.
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Synthetic data.} All results come from a simulator whose failure mechanisms and feed structure are known. Real feeds may be related in ways the simulator does not model, and effect sizes may differ. We make no claim of readiness for deployment.
+\item \textbf{Margins.} The superiority margin $\delta_{\mathrm{retro}}$ was set retrospectively from another benchmark and is not pre-registered for G2; the headline OOD correlated-failure result is superior under it but inconclusive under $\delta_{G2}$. The within-feed result is superior under both.
+\item \textbf{Within-feed degradation resembles the masks used in training.} This scenario is in-family; only the correlated, stale, bias and noise results test transfer, and only correlated failure transfers.
+\item \textbf{Seeds and splits.} Four seeds on one confirmation split and one OOD split of 400 networks each; the pilot used two seeds and is exploratory. The OOD split used the models and levels fixed earlier, but one OOD split cannot show that the result holds across data-generating seeds.
+\item \textbf{Coordinator trained on clean outputs.} The meta-model is trained on out-of-fold specialist outputs from clean inputs, which may limit the benefit of masking at the coordinator level (Arm M, which masks at the coordinator only, performed worse than clean training on feed outages).
+\item \textbf{Architectures tested.} Only gradient-boosted trees and one coordinator design were studied. Sequential or parallel agent-coordination schemes and language-model coordinators were not implemented and are not covered; ``no multi-agent advantage'' refers to the specialist--coordinator structure studied here.
+\item \textbf{Failure mechanisms.} Missingness is modelled as persistent per-network loss of units; transient and time-varying outages, adversarial corruption and missingness that depends on the label were not studied.
+\item \textbf{Literature scope.} The related-work search was not a systematic review; novelty statements are limited to the searches reported.
+\end{itemize}
+
+\section{Conclusion}
+Training specialists on inputs with randomly hidden indicator units improved the robustness of supplier-disruption forecasts on a synthetic pharmaceutical benchmark. In a pre-registered four-seed confirmation, masked teams reduced log loss under within-feed degradation by 0.007--0.008 and calibrated far better, at a cost of at most 0.0006 under feed outages. The benefit carried over to correlated failure of related feature groups (a reduction of 0.006 at $q=0.4$, 0.010 at $q=0.6$) but not to stale, biased or noisy readings. Randomised levels were slightly better than fixed ones, and per-feed selection added little over a shared level. A multi-agent decomposition offered no measured benefit over centralised models trained with matched failure exposure. These conclusions are specific to synthetic data and the architectures studied; validating them on real supply-chain feeds is the main open step.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
